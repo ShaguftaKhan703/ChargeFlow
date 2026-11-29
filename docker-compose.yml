@@ -1,8 +1,15 @@
 services:
   station-service:
     build: ./station-service
+    restart: unless-stopped
     ports:
-      - "8001:8000"
+      - "127.0.0.1:8001:8000"
+    healthcheck: &api-healthcheck
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/ready', timeout=10)"]
+      interval: 10s
+      timeout: 12s
+      retries: 3
+      start_period: 15s
     environment:
       DB_HOST: postgres
       DB_NAME: chargeflow
@@ -14,8 +21,10 @@ services:
 
   reservation-service:
     build: ./reservation-service
+    restart: unless-stopped
+    healthcheck: *api-healthcheck
     ports:
-      - "8002:8000"
+      - "127.0.0.1:8002:8000"
     environment:
       DB_HOST: postgres
       DB_NAME: chargeflow
@@ -28,8 +37,10 @@ services:
 
   queue-service:
     build: ./queue-service
+    restart: unless-stopped
+    healthcheck: *api-healthcheck
     ports:
-      - "8003:8000"
+      - "127.0.0.1:8003:8000"
     environment:
       STATION_SERVICE_URL: http://station-service:8000
       RESERVATION_SERVICE_URL: http://reservation-service:8000
@@ -41,12 +52,13 @@ services:
       postgres:
         condition: service_healthy
       station-service:
-        condition: service_started
+        condition: service_healthy
       reservation-service:
-        condition: service_started
+        condition: service_healthy
 
   postgres:
     image: postgres:16
+    restart: unless-stopped
     environment:
       POSTGRES_USER: chargeflow
       POSTGRES_PASSWORD: ${DB_PASSWORD}

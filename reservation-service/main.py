@@ -27,6 +27,7 @@ POOL_SIZE = int(os.getenv("DB_POOL_SIZE", "10"))
 POOL_WAIT_SECONDS = 5
 
 _pool = None
+_pool_lock = threading.Lock()
 # ThreadedConnectionPool raises when exhausted instead of waiting, so
 # requests queue on this semaphore for a free connection.
 _slots = threading.BoundedSemaphore(POOL_SIZE)
@@ -34,15 +35,18 @@ _slots = threading.BoundedSemaphore(POOL_SIZE)
 
 def get_pool():
     global _pool
-    if _pool is None:
-        _pool = pool.ThreadedConnectionPool(
-            1,
-            POOL_SIZE,
-            host=os.getenv("DB_HOST", "postgres"),
-            database=os.getenv("DB_NAME", "chargeflow"),
-            user=os.getenv("DB_USER", "chargeflow"),
-            password=os.environ["DB_PASSWORD"],
-        )
+    with _pool_lock:
+        if _pool is None:
+            _pool = pool.ThreadedConnectionPool(
+                1,
+                POOL_SIZE,
+                host=os.getenv("DB_HOST", "postgres"),
+                database=os.getenv("DB_NAME", "chargeflow"),
+                user=os.getenv("DB_USER", "chargeflow"),
+                password=os.environ["DB_PASSWORD"],
+                connect_timeout=2,
+                options="-c statement_timeout=3000 -c lock_timeout=2000",
+            )
     return _pool
 
 
@@ -113,21 +117,28 @@ def get_station_chargers(station_id):
     for attempt in range(3):
         try:
             response = httpx.get(url, timeout=1.0)
-            if response.status_code in (502, 503, 504):
-                raise httpx.HTTPStatusError(
-                    "Temporary upstream failure",
-                    request=response.request,
-                    response=response,
-                )
-            response.raise_for_status()
-            return response.json()["chargers"]
-        except (httpx.RequestError, httpx.HTTPStatusError):
-            if attempt == 2:
-                raise HTTPException(
-                    status_code=503,
-                    detail="Station Service temporarily unavailable",
-                )
-            time.sleep(0.2 * (attempt + 1))
+        except httpx.RequestError:
+            pass  # Only transport failures and 502/503/504 are retryable.
+        else:
+            if response.status_code == 200:
+                try:
+                    chargers = response.json()["chargers"]
+                    if not isinstance(chargers, list) or any(
+                        not isinstance(charger, dict)
+                        or "charger_id" not in charger or "status" not in charger
+                        for charger in chargers
+                    ):
+                        raise ValueError("Invalid charger list")
+                    return chargers
+                except (ValueError, KeyError, TypeError):
+                    raise HTTPException(status_code=502, detail="Invalid Station Service response")
+            if 400 <= response.status_code < 500:
+                raise HTTPException(status_code=response.status_code, detail="Station request rejected")
+            if response.status_code not in (502, 503, 504):
+                raise HTTPException(status_code=502, detail="Unexpected Station Service response")
+        if attempt == 2:
+            raise HTTPException(status_code=503, detail="Station Service temporarily unavailable")
+        time.sleep(0.2 * (attempt + 1))
 
 
 def insert_reservation(user_id, charger_id, start_time, end_time):
@@ -166,6 +177,16 @@ def home():
 @app.get("/health")
 def health():
     return {"status": "healthy", "service": "reservation"}
+
+
+@app.get("/ready")
+def ready():
+    try:
+        with db_cursor() as cursor:
+            cursor.execute("SELECT 1")
+        return {"status": "ready", "service": "reservation"}
+    except psycopg2.Error:
+        raise HTTPException(status_code=503, detail="Reservation database temporarily unavailable")
 
 
 @app.post("/reservations", status_code=201)

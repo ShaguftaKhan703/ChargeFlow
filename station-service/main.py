@@ -1,4 +1,5 @@
 from pydantic import BaseModel
+from contextlib import closing
 import os
 import psycopg2
 from fastapi import FastAPI, HTTPException
@@ -12,7 +13,9 @@ def get_db_connection():
         host=os.getenv("DB_HOST", "postgres"),
         database=os.getenv("DB_NAME", "chargeflow"),
         user=os.getenv("DB_USER", "chargeflow"),
-        password=os.environ["DB_PASSWORD"]
+        password=os.environ["DB_PASSWORD"],
+        connect_timeout=2,
+        options="-c statement_timeout=3000 -c lock_timeout=2000",
     )
 
 
@@ -26,10 +29,21 @@ def health():
     return {"status": "healthy", "service": "station"}
 
 
+@app.get("/ready")
+def ready():
+    try:
+        with closing(get_db_connection()) as conn, conn:
+            with conn.cursor() as cursor:
+                cursor.execute("SELECT 1")
+        return {"status": "ready", "service": "station"}
+    except psycopg2.Error:
+        raise HTTPException(status_code=503, detail="Station database temporarily unavailable")
+
+
 @app.get("/stations")
 def get_stations():
     try:
-        with get_db_connection() as conn:
+        with closing(get_db_connection()) as conn, conn:
             with conn.cursor() as cursor:
                 cursor.execute(
                     "SELECT station_id, name, location FROM stations ORDER BY station_id"
@@ -52,8 +66,14 @@ def get_stations():
 @app.get("/stations/{station_id}/chargers")
 def get_chargers(station_id: int):
     try:
-        with get_db_connection() as conn:
+        with closing(get_db_connection()) as conn, conn:
             with conn.cursor() as cursor:
+                cursor.execute(
+                    "SELECT station_id FROM stations WHERE station_id = %s",
+                    (station_id,),
+                )
+                if cursor.fetchone() is None:
+                    raise HTTPException(status_code=404, detail="Station not found")
                 cursor.execute(
                     """
                     SELECT charger_id, status
@@ -85,17 +105,20 @@ def update_charger_status(
     update: ChargerStatusUpdate
 ):
     allowed_statuses = {
-        "available", "reserved", "charging", "offline"
+        "available", "charging", "offline"
     }
 
     if update.status not in allowed_statuses:
         raise HTTPException(
             status_code=400,
-            detail="Invalid charger status"
+            detail=(
+                "Status must be available, charging, or offline. "
+                "Create reservations through the Reservation Service."
+            )
         )
 
     try:
-        with get_db_connection() as conn:
+        with closing(get_db_connection()) as conn, conn:
             with conn.cursor() as cursor:
                 cursor.execute(
                     """

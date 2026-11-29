@@ -1,6 +1,7 @@
 
 import os
 import time
+from contextlib import closing
 from datetime import datetime
 import httpx
 import psycopg2
@@ -33,6 +34,8 @@ def get_db_connection():
         database=os.getenv("DB_NAME", "chargeflow"),
         user=os.getenv("DB_USER", "chargeflow"),
         password=os.environ["DB_PASSWORD"],
+        connect_timeout=2,
+        options="-c statement_timeout=3000 -c lock_timeout=2000",
     )
 
 
@@ -43,23 +46,24 @@ def call_station_service(path):
         try:
             response = httpx.get(url, timeout=1.0)
 
-            if response.status_code in (502, 503, 504):
-                raise httpx.HTTPStatusError(
-                    "Temporary upstream failure",
-                    request=response.request,
-                    response=response,
-                )
-
-            response.raise_for_status()
-            return response.json()
-
-        except (httpx.RequestError, httpx.HTTPStatusError):
-            if attempt == 2:
-                raise HTTPException(
-                    status_code=503,
-                    detail="Station Service temporarily unavailable",
-                )
-            time.sleep(0.2 * (attempt + 1))
+        except httpx.RequestError:
+            pass  # Only transport failures and 502/503/504 are retryable.
+        else:
+            if response.status_code == 200:
+                try:
+                    data = response.json()
+                    if not isinstance(data, dict):
+                        raise ValueError("Expected an object")
+                    return data
+                except ValueError:
+                    raise HTTPException(status_code=502, detail="Invalid Station Service response")
+            if 400 <= response.status_code < 500:
+                raise HTTPException(status_code=response.status_code, detail="Station request rejected")
+            if response.status_code not in (502, 503, 504):
+                raise HTTPException(status_code=502, detail="Unexpected Station Service response")
+        if attempt == 2:
+            raise HTTPException(status_code=503, detail="Station Service temporarily unavailable")
+        time.sleep(0.2 * (attempt + 1))
 
 def call_reservation_service(payload):
     try:
@@ -69,15 +73,20 @@ def call_reservation_service(payload):
             timeout=5.0,
         )
         response.raise_for_status()
-        return response.json()
+        try:
+            return response.json()
+        except ValueError:
+            raise HTTPException(status_code=502, detail="Invalid Reservation Service response")
 
     except httpx.HTTPStatusError as exc:
-        if exc.response.status_code in (404, 409):
+        if exc.response.status_code in (400, 404, 409, 422):
+            try:
+                detail = exc.response.json().get("detail", "Reservation could not be created")
+            except (ValueError, AttributeError):
+                detail = "Reservation could not be created"
             raise HTTPException(
                 status_code=exc.response.status_code,
-                detail=exc.response.json().get(
-                    "detail", "Reservation could not be created"
-                ),
+                detail=detail,
             )
 
         raise HTTPException(
@@ -88,7 +97,9 @@ def call_reservation_service(payload):
     except httpx.RequestError:
         raise HTTPException(
             status_code=503,
-            detail="Reservation Service temporarily unavailable",
+            detail=(
+                "Reservation outcome unknown; check reservations before retrying assignment"
+            ),
         )
 
 @app.get("/")
@@ -101,11 +112,22 @@ def health():
     return {"status": "healthy", "service": "queue"}
 
 
+@app.get("/ready")
+def ready():
+    try:
+        with closing(get_db_connection()) as conn, conn:
+            with conn.cursor() as cursor:
+                cursor.execute("SELECT 1")
+        return {"status": "ready", "service": "queue"}
+    except psycopg2.Error:
+        raise HTTPException(status_code=503, detail="Queue database temporarily unavailable")
+
+
 @app.get("/queues")
 def get_queues():
     """List all drivers currently waiting in queues."""
     try:
-        with get_db_connection() as conn:
+        with closing(get_db_connection()) as conn, conn:
             with conn.cursor(cursor_factory=RealDictCursor) as cursor:
                 cursor.execute(
                     """
@@ -155,7 +177,7 @@ def get_station_chargers(station_id: int):
 def get_station_queue(station_id: int):
     """View waiting drivers at one station in queue order."""
     try:
-        with get_db_connection() as conn:
+        with closing(get_db_connection()) as conn, conn:
             with conn.cursor(cursor_factory=RealDictCursor) as cursor:
                 cursor.execute(
                     "SELECT station_id FROM stations WHERE station_id = %s",
@@ -205,7 +227,7 @@ def get_station_queue(station_id: int):
 def join_queue(station_id: int, request: JoinQueueRequest):
     """Add a driver to a station's waiting queue."""
     try:
-        with get_db_connection() as conn:
+        with closing(get_db_connection()) as conn, conn:
             with conn.cursor(cursor_factory=RealDictCursor) as cursor:
                 cursor.execute(
                     "SELECT station_id FROM stations WHERE station_id = %s",
@@ -258,7 +280,7 @@ def join_queue(station_id: int, request: JoinQueueRequest):
 def leave_queue(station_id: int, user_id: int):
     """Cancel a driver's waiting entry without deleting its history."""
     try:
-        with get_db_connection() as conn:
+        with closing(get_db_connection()) as conn, conn:
             with conn.cursor(cursor_factory=RealDictCursor) as cursor:
                 cursor.execute(
                     """
@@ -311,7 +333,7 @@ def assign_next_driver(
         )
 
     try:
-        with get_db_connection() as conn:
+        with closing(get_db_connection()) as conn, conn:
             with conn.cursor(cursor_factory=RealDictCursor) as cursor:
                 cursor.execute(
                     "SELECT station_id FROM stations WHERE station_id = %s",
@@ -348,7 +370,7 @@ def assign_next_driver(
             "end_time": request.end_time.isoformat(),
         })
 
-        with get_db_connection() as conn:
+        with closing(get_db_connection()) as conn, conn:
             with conn.cursor(cursor_factory=RealDictCursor) as cursor:
                 cursor.execute(
                     """
