@@ -45,6 +45,18 @@ This follow-up document distinguishes implemented behavior from plans and unmeas
 
 ## How to Run the Project
 
+For the merged team's reproducible Kubernetes baseline, use:
+
+```powershell
+python scripts/dev.py up
+python scripts/dev.py test
+```
+
+Open **http://127.0.0.1:18081**. See [shared local setup](docs/local-setup.md)
+for prerequisites, migration/seed verification, service credentials, Linux
+tests, image loading, Station checks, and separate Docker development commands.
+The commands below describe the Docker profile; it uses a separate database.
+
 **1. Install prerequisites**
 
 Install Docker Desktop and Git. Make sure Docker Desktop is running.
@@ -61,7 +73,7 @@ cd ChargeFlow
 Copy `.env.example` to `.env`:
 
 ```powershell
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
 Edit `.env` and set:
@@ -97,9 +109,11 @@ docker compose ps
 - Station listing and charger status updates working.
 - Queue Service communicates with Station Service.
 - Reservation Service implemented: create, view, list, cancel, and complete reservations. Double booking is prevented by a PostgreSQL exclusion constraint.
-- Queue join, view, leave, and assignment through Reservation are implemented; concurrent/crash-safe assignment remains a documented follow-up.
+- Queue join, view, leave, assignment IDs, and interrupted-assignment recovery are merged; run the combined Linux checks before experiments.
 - Services expose `/health` for liveness and `/ready` for database connectivity; Compose uses readiness checks.
 - Station status updates accept `available`, `charging`, and `offline`; time reservations belong to Reservation Service.
+- Shared setup applies missing migrations once, checks seed identities, and preserves existing records.
+- Station exposes per-instance `/metrics`; Kubernetes uses its own restricted database role and `/ready` readiness probe.
 
 ### Reservation Service API (http://localhost:8002/docs)
 
@@ -111,16 +125,14 @@ docker compose ps
 | `DELETE /reservations/{id}`       | Cancel (safe to repeat).                                                                                                                                                                                             |
 | `PATCH /reservations/{id}/status` | Mark a reservation `completed`.                                                                                                                                                                                      |
 
-Set up the test environment in PowerShell, then run the regression and integration checks:
+With the Docker profile running, run backend checks in Linux containers:
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r reservation-service/requirements.txt pytest
-.\.venv\Scripts\python.exe -m pytest tests/test_design_contracts.py -v
-.\.venv\Scripts\python.exe -m pytest tests/test_smoke.py tests/test_reservations.py -v
+python scripts/dev.py test --target docker --unit-only
+python scripts/dev.py test --target docker
 ```
 
-The first test command runs without Docker using simulated dependency responses. The second requires the running stack and synthetic seed data, and creates/cancels records. The smoke test expects station 1's queue to be empty. These are functional checks, not performance measurements.
+The first command uses simulated dependencies inside a Linux test container; it does not require an application database. The second checks the running Docker stack, including queue concurrency/recovery, and creates/cancels synthetic records. The smoke test expects station 1's queue to be empty. For Kubernetes, use `python scripts/dev.py test` without `--target docker`. These are functional checks, not performance measurements.
 
 **Note:** seed data includes sample users. Existing volumes are not automatically updated. Inspect the database and back up needed data before applying schema or seed changes; ordinary startup does not require deleting the volume.
 
@@ -246,7 +258,7 @@ Keep port-forward running and open **http://localhost:18081**. The Python standa
 
 For a multi-node cluster, load the image on **every** schedulable node. `ErrImageNeverPull` means the image/tag is missing from the selected node: import it there before retrying. For changes after v1, use a new version tag, update the frontend Deployment's image, load that version on the nodes (for example, `python frontend/load-image-docker-desktop.py --image chargeflow-frontend:v2`), and apply the frontend manifests. Avoid reusing a cached tag.
 
-Full functionality requires Kubernetes Services named `station-service`, `reservation-service`, and `queue-service` listening on port 8000 in `chargeflow`, with their database/schema configured. The frontend manifest uses fully qualified names such as `station-service.chargeflow.svc.cluster.local:8000` for Nginx DNS resolution. If your teammates use different names/ports or your cluster uses a different DNS domain, change only the upstream environment values in the **frontend** Deployment. The repository currently contains Kubernetes manifests for Station and PostgreSQL; Reservation and Queue Kubernetes deployments remain their owners' work. The UI displays unavailable states for those missing services. Docker and Kubernetes run separate database instances; their records may differ.
+Full functionality requires Kubernetes Services named `station-service`, `reservation-service`, and `queue-service` listening on port 8000 in `chargeflow`, with their database/schema configured. The frontend manifest uses fully qualified names such as `station-service.chargeflow.svc.cluster.local:8000` for Nginx DNS resolution. If your teammates use different names/ports or your cluster uses a different DNS domain, change only the upstream environment values in the **frontend** Deployment. All three backend manifests are now merged; `python scripts/dev.py up` prepares and deploys the combined system. Docker and Kubernetes run separate database instances; their records may differ.
 
 ### Frontend verification
 
@@ -263,8 +275,7 @@ $env:CHARGEFLOW_LIVE_UI='1'
 .\.venv\Scripts\python.exe -m pytest frontend/tests/test_browser.py -q -p no:cacheprovider
 Remove-Item Env:CHARGEFLOW_LIVE_UI
 # Existing backend checks, run separately from live browser mutations:
-.\.venv\Scripts\python.exe -m pytest tests/test_design_contracts.py -q -p no:cacheprovider
-.\.venv\Scripts\python.exe -m pytest tests/test_smoke.py tests/test_reservations.py -q -p no:cacheprovider
+python scripts/dev.py test --target docker
 ```
 
 `FRONTEND_URL` overrides the browser test URL. The fixture-based tests explicitly intercept APIs to check loading/results/errors and do not represent live integration. The opt-in live test makes real requests through Nginx and compares dashboard values with actual API responses; it also leaves desktop/mobile screenshots in the system temp directory under `chargeflow-frontend-qa`. Cancelled booking and queue history remain in the demo database.

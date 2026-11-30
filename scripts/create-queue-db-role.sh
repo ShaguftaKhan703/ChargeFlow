@@ -21,7 +21,7 @@ if ! kubectl -n "$NS" get secret "$SECRET" >/dev/null 2>&1; then
 fi
 
 password=$(kubectl -n "$NS" get secret "$SECRET" \
-    -o jsonpath='{.data.DB_PASSWORD}' | base64 -D)
+    -o jsonpath='{.data.DB_PASSWORD}' | base64 --decode)
 
 # Pass the password to psql through stdin, not a command-line argument.
 {

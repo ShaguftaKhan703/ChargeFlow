@@ -26,15 +26,19 @@ spec:
             - name: DB_NAME
               value: chargeflow
             - name: DB_USER
-              value: chargeflow
+              value: station_svc
             - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: postgres-secret
-                  key: POSTGRES_PASSWORD
+                  name: station-db-secret
+                  key: DB_PASSWORD
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sleep", "5"]
           readinessProbe:
             httpGet:
-              path: /health
+              path: /ready
               port: 8000
             initialDelaySeconds: 3
             periodSeconds: 5

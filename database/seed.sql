@@ -24,3 +24,6 @@ WHERE name IN (
 INSERT INTO users (name, email)
 SELECT 'Driver ' || n, 'driver' || n || '@example.com'
 FROM generate_series(1, 20) AS n;
+
+-- Fail setup immediately if synthetic seed counts/identities are wrong.
+\ir verify_seed.sql
