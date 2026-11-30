@@ -1,0 +1,13 @@
+{
+  "overrides": [
+    {
+      "files": "index.html",
+      "options": {
+        "tabWidth": 2,
+        "useTabs": false,
+        "htmlWhitespaceSensitivity": "ignore",
+        "endOfLine": "auto"
+      }
+    }
+  ]
+}
