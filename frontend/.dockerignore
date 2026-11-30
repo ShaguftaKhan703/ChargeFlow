@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!index.html
+!style.css
+!app.js
+!nginx.conf
+!entrypoint.sh
