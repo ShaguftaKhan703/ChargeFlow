@@ -1,0 +1,32 @@
+# Internal address for other services (Queue Service calls
+# http://reservation-service:8000).
+apiVersion: v1
+kind: Service
+metadata:
+  name: reservation-service
+  namespace: chargeflow
+spec:
+  type: ClusterIP
+  selector:
+    app: reservation-service
+  ports:
+    - port: 8000
+      targetPort: 8000
+      protocol: TCP
+---
+# Client entry point: Docker Desktop publishes LoadBalancer Services on
+# localhost, so this is http://localhost:8002. Each new connection goes to
+# any ready pod. (kubectl port-forward would pin all traffic to one pod.)
+apiVersion: v1
+kind: Service
+metadata:
+  name: reservation-public
+  namespace: chargeflow
+spec:
+  type: LoadBalancer
+  selector:
+    app: reservation-service
+  ports:
+    - port: 8002
+      targetPort: 8000
+      protocol: TCP
