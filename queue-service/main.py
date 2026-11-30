@@ -486,12 +486,24 @@ def assign_next_driver(
             reservation = call_reservation_service(reservation_payload)
 
         except HTTPException as exc:
-            # If no charger is available, release this assignment so it
-            # can be attempted again later with a new assignment ID.
-            if (
-                exc.status_code == 409
-                and "No charger at this station is free" in str(exc.detail)
-            ):
+            # Reservation Service returns 409 for two expected cases:
+            # 1. Assignment ID reused with different details.
+            # 2. No charger is available for the requested time window.
+            # Both cases release the current assignment. The next attempt
+            # will create a fresh assignment ID.
+
+            if exc.status_code == 409:
+                if "Assignment ID was already used" in str(exc.detail):
+                    print(
+                        f"Assignment ID conflict for queue entry "
+                        f"{entry['queue_id']}: {exc.detail}"
+                    )
+                else:
+                    print(
+                        f"No charger available for queue entry "
+                        f"{entry['queue_id']}: {exc.detail}"
+                    )
+
                 with get_db_connection() as conn:
                     with conn.cursor() as cursor:
                         cursor.execute(
@@ -513,8 +525,8 @@ def assign_next_driver(
                             ),
                         )
 
-            # Temporary failures and other conflicts preserve the
-            # assignment ID so that the same request can be recovered.
+            # Temporary failures preserve the assignment ID so the same
+            # idempotent reservation request can be safely recovered.
             raise
 
         # Step 3: Save the successful reservation.
