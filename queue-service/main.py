@@ -69,42 +69,65 @@ def call_station_service(path):
 
 
 def call_reservation_service(payload):
-    try:
-        response = httpx.post(
-            f"{RESERVATION_SERVICE_URL}/reservations",
-            json=payload,
-            timeout=5.0,
-        )
-        response.raise_for_status()
-        return response.json()
+    """Create a reservation with safe retries for temporary failures.
 
-    except httpx.HTTPStatusError as exc:
-        status_code = exc.response.status_code
-
-        if status_code in (404, 409):
-            try:
-                detail = exc.response.json().get(
-                    "detail",
-                    "Reservation could not be created",
-                )
-            except ValueError:
-                detail = "Reservation could not be created"
-
-            raise HTTPException(
-                status_code=status_code,
-                detail=detail,
+    The caller persists the assignment_id before calling this function.
+    Every retry sends the same payload and assignment_id, allowing the
+    Reservation Service to return the existing reservation idempotently.
+    """
+    for attempt in range(3):
+        try:
+            response = httpx.post(
+                f"{RESERVATION_SERVICE_URL}/reservations",
+                json=payload,
+                timeout=5.0,
             )
 
-        raise HTTPException(
-            status_code=503,
-            detail="Reservation Service temporarily unavailable",
-        )
+            # Retry only temporary upstream server failures.
+            if response.status_code in (502, 503, 504):
+                if attempt == 2:
+                    raise HTTPException(
+                        status_code=503,
+                        detail="Reservation Service temporarily unavailable",
+                    )
 
-    except httpx.RequestError:
-        raise HTTPException(
-            status_code=503,
-            detail="Reservation Service temporarily unavailable",
-        )
+                time.sleep(0.2 * (attempt + 1))
+                continue
+
+            response.raise_for_status()
+            return response.json()
+
+        except httpx.HTTPStatusError as exc:
+            status_code = exc.response.status_code
+
+            # Client errors are not transient; preserve the service response.
+            if status_code in (404, 409):
+                try:
+                    detail = exc.response.json().get(
+                        "detail",
+                        "Reservation could not be created",
+                    )
+                except ValueError:
+                    detail = "Reservation could not be created"
+
+                raise HTTPException(
+                    status_code=status_code,
+                    detail=detail,
+                )
+
+            raise HTTPException(
+                status_code=503,
+                detail="Reservation Service temporarily unavailable",
+            )
+
+        except httpx.RequestError:
+            if attempt == 2:
+                raise HTTPException(
+                    status_code=503,
+                    detail="Reservation Service temporarily unavailable",
+                )
+
+            time.sleep(0.2 * (attempt + 1))
 
 
 @app.get("/")
