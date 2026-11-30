@@ -6,3 +6,9 @@ __pycache__/
 .vscode/
 .DS_Store
 *.tar
+# ChargeFlow local database backups
+backups/
+*.dump
+
+# Locust generated reports and results
+results/
