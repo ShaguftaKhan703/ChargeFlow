@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chargeflow-frontend
+  namespace: chargeflow
+  labels:
+    app: chargeflow-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chargeflow-frontend
+  template:
+    metadata:
+      labels:
+        app: chargeflow-frontend
+    spec:
+      terminationGracePeriodSeconds: 15
+      containers:
+        - name: frontend
+          image: chargeflow-frontend:v1
+          # Explicitly load v1 into every local cluster node before deploying.
+          imagePullPolicy: Never
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: STATION_UPSTREAM
+              value: station-service.chargeflow.svc.cluster.local:8000
+            - name: RESERVATION_UPSTREAM
+              value: reservation-service.chargeflow.svc.cluster.local:8000
+            - name: QUEUE_UPSTREAM
+              value: queue-service.chargeflow.svc.cluster.local:8000
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 2
+            periodSeconds: 5
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 2
+          resources:
+            requests:
+              cpu: 25m
+              memory: 16Mi
+            limits:
+              cpu: 250m
+              memory: 64Mi

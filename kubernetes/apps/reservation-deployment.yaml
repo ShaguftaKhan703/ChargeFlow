@@ -1,0 +1,76 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reservation-service
+  namespace: chargeflow
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: reservation-service
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: reservation-service
+    spec:
+      # preStop (5s) + uvicorn graceful shutdown (up to 20s) must fit in here.
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: reservation-service
+          image: docker.io/library/chargeflow-reservation:v1
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
+          env:
+            - name: DB_HOST
+              value: postgres
+            - name: DB_NAME
+              value: chargeflow
+            # Own least-privilege login, created by
+            # scripts/create-reservation-db-role.sh.
+            - name: DB_USER
+              value: reservation_svc
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: reservation-db-secret
+                  key: DB_PASSWORD
+            - name: DB_POOL_SIZE
+              value: "10"
+            - name: STATION_SERVICE_URL
+              value: http://station-service:8000
+          lifecycle:
+            preStop:
+              # Keep serving while the endpoint is removed from the Service,
+              # so no new requests arrive after uvicorn starts shutting down.
+              exec:
+                command: ["sleep", "5"]
+          readinessProbe:
+            # /ready checks the database; an instance that cannot reach it
+            # stops receiving traffic.
+            httpGet:
+              path: /ready
+              port: 8000
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            failureThreshold: 2
+          livenessProbe:
+            # /health does not touch the database, so a database outage
+            # does not restart every instance.
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: "500m"
+              memory: 256Mi

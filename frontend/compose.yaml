@@ -1,0 +1,19 @@
+# Optional UI only; the existing backend Compose file stays unchanged.
+name: chargeflow-ui
+services:
+  frontend:
+    build: .
+    image: chargeflow-frontend:v1
+    ports:
+      - "127.0.0.1:18080:8080"
+    environment:
+      STATION_UPSTREAM: station-service:8000
+      RESERVATION_UPSTREAM: reservation-service:8000
+      QUEUE_UPSTREAM: queue-service:8000
+    networks:
+      - backend
+
+networks:
+  backend:
+    external: true
+    name: ${CHARGEFLOW_NETWORK:-chargeflow_default}

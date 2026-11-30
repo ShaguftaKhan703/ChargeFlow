@@ -1,0 +1,4 @@
+# Test tooling only; the frontend image has no Node/Python dependencies.
+playwright==1.65.2
+pytest>=9,<10
+httpx==0.28.1

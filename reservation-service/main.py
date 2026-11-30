@@ -4,14 +4,18 @@ import time
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from typing import Optional
+from uuid import UUID
 
 import httpx
 import psycopg2
 from psycopg2 import errors, pool
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, Header, HTTPException, Query
 from pydantic import BaseModel, model_validator
 
+import metrics
+
 app = FastAPI(title="ChargeFlow Reservation Service")
+metrics.install(app, "reservation")
 
 STATION_SERVICE_URL = os.getenv(
     "STATION_SERVICE_URL",
@@ -84,6 +88,10 @@ def row_to_dict(row):
 
 class ReservationCreate(BaseModel):
     user_id: int
+    # Idempotency key: a retry with the same ID returns the original
+    # reservation instead of booking again. The Queue Service sends this in
+    # the body; other clients may use the Idempotency-Key header instead.
+    assignment_id: Optional[UUID] = None
     # Provide exactly one: a specific charger, or a station (the service
     # picks a free charger there, used by the Queue Service).
     charger_id: Optional[int] = None
@@ -141,12 +149,44 @@ def get_station_chargers(station_id):
         time.sleep(0.2 * (attempt + 1))
 
 
-def insert_reservation(user_id, charger_id, start_time, end_time):
+def get_reservation_by_assignment_id(assignment_id):
+    """Return (reservation columns..., station_id) for an assignment ID, or None."""
+    with db_cursor() as cursor:
+        cursor.execute(
+            """
+            SELECT r.reservation_id, r.user_id, r.charger_id,
+                   r.start_time, r.end_time, r.status, c.station_id
+            FROM reservations r
+            JOIN chargers c ON c.charger_id = r.charger_id
+            WHERE r.assignment_id = %s
+            """,
+            (str(assignment_id),),
+        )
+        return cursor.fetchone()
+
+
+def validate_existing_assignment(body, row):
+    """Reject reuse of an assignment ID for a different reservation."""
+    if (
+        row[1] != body.user_id
+        or row[3] != body.start_time
+        or row[4] != body.end_time
+        or (body.charger_id is not None and row[2] != body.charger_id)
+        or (body.station_id is not None and row[6] != body.station_id)
+    ):
+        raise HTTPException(
+            status_code=409,
+            detail="Assignment ID was already used with different reservation details",
+        )
+
+
+def insert_reservation(user_id, charger_id, start_time, end_time, assignment_id=None):
     """Insert a confirmed reservation.
 
     Double booking is prevented by the database exclusion constraint
     (no_overlapping_confirmed_reservations), not by a check-then-insert,
     so it holds across concurrent requests and multiple service instances.
+    The unique assignment_id index makes a retried create apply once.
     Returns the row, or None if the charger is already booked for that time.
     """
     try:
@@ -154,13 +194,20 @@ def insert_reservation(user_id, charger_id, start_time, end_time):
             cursor.execute(
                 f"""
                 INSERT INTO reservations
-                    (user_id, charger_id, start_time, end_time, status)
-                VALUES (%s, %s, %s, %s, 'confirmed')
+                    (user_id, charger_id, start_time, end_time, status, assignment_id)
+                VALUES (%s, %s, %s, %s, 'confirmed', %s)
+                ON CONFLICT (assignment_id) WHERE assignment_id IS NOT NULL
+                DO NOTHING
                 RETURNING {COLUMNS}
                 """,
-                (user_id, charger_id, start_time, end_time),
+                (user_id, charger_id, start_time, end_time,
+                 str(assignment_id) if assignment_id else None),
             )
-            return cursor.fetchone()
+            row = cursor.fetchone()
+        if row is None and assignment_id is not None:
+            # A concurrent request with the same ID created it first.
+            return get_reservation_by_assignment_id(assignment_id)
+        return row
     except errors.ExclusionViolation:
         return None
     except errors.ForeignKeyViolation as e:
@@ -190,17 +237,39 @@ def ready():
 
 
 @app.post("/reservations", status_code=201)
-def create_reservation(body: ReservationCreate):
+def create_reservation(
+    body: ReservationCreate,
+    idempotency_key: Optional[UUID] = Header(None),
+):
+    if idempotency_key is not None:
+        if body.assignment_id not in (None, idempotency_key):
+            raise HTTPException(
+                status_code=400,
+                detail="Idempotency-Key header and assignment_id differ",
+            )
+        body.assignment_id = idempotency_key
+
     try:
+        # A retry of a completed create returns the original reservation.
+        # Checking first also lets it succeed while Station is down.
+        if body.assignment_id is not None:
+            existing = get_reservation_by_assignment_id(body.assignment_id)
+            if existing is not None:
+                validate_existing_assignment(body, existing)
+                return row_to_dict(existing)
+
         if body.charger_id is not None:
             row = insert_reservation(
-                body.user_id, body.charger_id, body.start_time, body.end_time
+                body.user_id, body.charger_id, body.start_time, body.end_time,
+                body.assignment_id,
             )
             if row is None:
                 raise HTTPException(
                     status_code=409,
                     detail="Charger is already reserved for that time period",
                 )
+            if len(row) > 6:
+                validate_existing_assignment(body, row)
             return row_to_dict(row)
 
         chargers = get_station_chargers(body.station_id)
@@ -212,9 +281,11 @@ def create_reservation(body: ReservationCreate):
                 continue
             row = insert_reservation(
                 body.user_id, charger["charger_id"],
-                body.start_time, body.end_time,
+                body.start_time, body.end_time, body.assignment_id,
             )
             if row is not None:
+                if len(row) > 6:
+                    validate_existing_assignment(body, row)
                 return row_to_dict(row)
 
         raise HTTPException(
