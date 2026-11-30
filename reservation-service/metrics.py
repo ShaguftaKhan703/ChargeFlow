@@ -9,6 +9,9 @@ GET /metrics then returns this instance's request count, error count
 (5xx only; 4xx such as a 409 conflict are expected answers), p50/p99
 latency over a rolling window, and process CPU, memory, and network bytes.
 scripts/dashboard.py polls /metrics on every pod.
+
+A request dropped because the process died is never recorded here, so
+crash errors must be counted by the client (the load generator).
 """
 import os
 import resource
@@ -19,7 +22,8 @@ from collections import deque
 
 from fastapi import Request
 
-WINDOW_SECONDS = 60
+# Short enough that a failure shows up within seconds on the dashboard.
+WINDOW_SECONDS = int(os.getenv("METRICS_WINDOW_SECONDS", "15"))
 SKIP_PATHS = {"/metrics", "/health", "/ready"}
 
 _lock = threading.Lock()

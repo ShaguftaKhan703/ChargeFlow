@@ -6,7 +6,7 @@
 
 Reads GET /metrics on each pod through the Kubernetes API proxy, so no
 port-forwards are needed. Count and errors are since the pod started;
-rps, error %, p50 and p99 cover the last 60 seconds. CPU % is of one core.
+rps, error %, p50 and p99 cover each pod's rolling window (15s default). CPU % is of one core.
 Errors are 5xx responses only. Uses only the standard library and kubectl.
 """
 import argparse
@@ -129,7 +129,7 @@ def main():
 
         rows.sort(key=lambda r: (r["service"], r["pod"]))
         lines = [
-            "ChargeFlow per-instance metrics   {}   (window 60s, errors = 5xx)".format(
+            "ChargeFlow per-instance metrics   {}   (rolling window, errors = 5xx)".format(
                 time.strftime("%H:%M:%S")),
             "",
             "{:<12} {:<38} {:<5} {:>3} {:>8} {:>6} {:>7} {:>6} {:>7} {:>7} {:>6} {:>6} {:>8}".format(

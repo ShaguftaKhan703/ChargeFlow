@@ -31,13 +31,15 @@ spec:
               value: postgres
             - name: DB_NAME
               value: chargeflow
+            # Own least-privilege login, created by
+            # scripts/create-reservation-db-role.sh.
             - name: DB_USER
-              value: chargeflow
+              value: reservation_svc
             - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: postgres-secret
-                  key: POSTGRES_PASSWORD
+                  name: reservation-db-secret
+                  key: DB_PASSWORD
             - name: DB_POOL_SIZE
               value: "10"
             - name: STATION_SERVICE_URL
