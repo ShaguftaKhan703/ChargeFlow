@@ -1,4 +1,3 @@
-
 import os
 import time
 import uuid
@@ -12,7 +11,13 @@ from psycopg2.errors import UniqueViolation
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
+import metrics
+
 app = FastAPI(title="ChargeFlow Queue Service")
+
+# Install per-instance request, latency, CPU, memory and network metrics.
+metrics.install(app, "queue")
+
 
 STATION_SERVICE_URL = os.getenv(
     "STATION_SERVICE_URL",
