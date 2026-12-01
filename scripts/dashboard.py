@@ -114,7 +114,7 @@ def main():
                     count=m["total"]["count"], errors=m["total"]["errors"],
                     rps=w["rps"], error_rate=w["error_rate"],
                     p50_ms=w["p50_ms"], p99_ms=w["p99_ms"],
-                    rss_mb=round(proc["rss_bytes"] / 2**20, 1),
+                    rss_mb=None if proc["rss_bytes"] is None else round(proc["rss_bytes"] / 2**20, 1),
                 )
                 before = previous.get(pod["name"])
                 if before:
