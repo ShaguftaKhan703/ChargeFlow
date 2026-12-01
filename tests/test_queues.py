@@ -153,6 +153,92 @@ def test_queue_assignment_creates_reservation(client, slot):
     cleanup_reservation(client, reservation["reservation_id"])
 
 
+def test_reservation_conflict_resets_queue_assignment(client, slot):
+    """A Reservation 409 must reset the queue entry to waiting."""
+
+    start, end = slot
+
+    station_url = os.getenv(
+        "STATION_URL",
+        "http://localhost:8001",
+    )
+
+    chargers_response = client.get(
+        f"{station_url}/stations/1/chargers"
+    )
+    assert chargers_response.status_code == 200, chargers_response.text
+
+    chargers = chargers_response.json()["chargers"]
+
+    available_chargers = [
+        charger
+        for charger in chargers
+        if charger["status"] != "offline"
+    ]
+
+    assert available_chargers, "Station 1 has no online chargers"
+
+    created_reservations = []
+    entry = None
+
+    try:
+        # Occupy every online charger for the test time window.
+        # The API requires exactly one of charger_id or station_id.
+        for charger in available_chargers:
+            response = client.post(
+                f"{RESERVATION_URL}/reservations",
+                json={
+                    "user_id": 1,
+                    "charger_id": charger["charger_id"],
+                    "start_time": start.isoformat(),
+                    "end_time": end.isoformat(),
+                },
+            )
+
+            assert response.status_code == 201, response.text
+
+            created_reservations.append(
+                response.json()["reservation_id"]
+            )
+
+        # Add a different driver to the waiting queue.
+        entry = join_test_queue(client, user_id=2)
+
+        # All online chargers are occupied, so assignment
+        # should receive a real HTTP 409 from Reservation Service.
+        response = assign(client, slot)
+
+        assert response.status_code == 409, response.text
+
+        # Verify that the failed assignment returned the entry
+        # to waiting and cleared all assignment-related fields.
+        saved = get_queue_entry(entry["queue_id"])
+
+        assert saved is not None
+        assert saved[0] == "waiting"
+        assert saved[1] is None, "assignment_id was not cleared"
+        assert saved[2] is None, "reservation_id was not cleared"
+        assert saved[3] is None, "assignment_start_time was not cleared"
+        assert saved[4] is None, "assignment_end_time was not cleared"
+
+    finally:
+        # Remove the test queue entry.
+        if entry is not None:
+            with get_db_connection() as conn:
+                with conn.cursor() as cursor:
+                    cursor.execute(
+                        """
+                        DELETE FROM queue_entries
+                        WHERE queue_id = %s
+                        """,
+                        (entry["queue_id"],),
+                    )
+
+        # Remove reservations created by this test.
+        for reservation_id in created_reservations:
+            cleanup_reservation(client, reservation_id)
+
+
 def test_interrupted_assignment_recovers_existing_reservation(client, slot):
     entry = join_test_queue(client)
 
