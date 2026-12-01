@@ -302,7 +302,20 @@ def prepare(args, kind):
         raise SystemExit(f"Locust file not found: {args.locustfile} (set --locustfile)")
     out = ROOT / "results" / f"{datetime.now():%Y%m%d-%H%M%S}-{kind}"
     out.mkdir(parents=True)
-    (out / "settings.json").write_text(json.dumps(vars(args), indent=2, default=str))
+    settings = dict(vars(args))
+    settings["git_commit"] = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True
+    ).stdout.strip()
+    settings["git_dirty"] = bool(subprocess.run(
+        ["git", "status", "--porcelain", "--untracked-files=no"],
+        cwd=ROOT, capture_output=True, text=True,
+    ).stdout.strip())
+    settings["images"] = kubectl(
+        "get", "deploy", "-o",
+        "jsonpath={range .items[*]}{.metadata.name}={.spec.template.spec.containers[0].image}{'\\n'}{end}",
+        check=False,
+    ).splitlines()
+    (out / "settings.json").write_text(json.dumps(settings, indent=2, default=str))
     print(f"Writing to {out.relative_to(ROOT)}", flush=True)
     return out, Events(out / "events.csv")
 

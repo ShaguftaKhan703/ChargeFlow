@@ -1,0 +1,19 @@
+{
+  "command": "failure",
+  "mode": "crash",
+  "users": 20,
+  "baseline": 120,
+  "after": 180,
+  "url": "http://127.0.0.1:18081",
+  "locustfile": "/Users/evan/Desktop/cs218/ChargeFlow/load-test/locustfile.py",
+  "slo_ms": 500,
+  "slo_target": 0.99,
+  "git_commit": "4508a4e80b9c3f30f8bb4e7a4f6ba8244981582b",
+  "git_dirty": true,
+  "images": [
+    "chargeflow-frontend=chargeflow-frontend:dev-6d124cb6a40f",
+    "queue-service=chargeflow-queue:dev-e4ce444a2ddb",
+    "reservation-service=chargeflow-reservation:dev-0f088d663b47",
+    "station-service=chargeflow-station:dev-b9c5aad91bf0"
+  ]
+}

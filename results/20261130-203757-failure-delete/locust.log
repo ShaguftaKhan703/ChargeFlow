@@ -1,0 +1,49 @@
+[2026-11-30 20:37:58,233] evanair/INFO/locust.main: Starting Locust 2.47.0
+[2026-11-30 20:37:58,235] evanair/INFO/locust.main: Run time limit set to 300 seconds
+[2026-11-30 20:37:58,235] evanair/INFO/locust.runners: Ramping to 20 users at a rate of 20.00 per second
+[2026-11-30 20:37:58,236] evanair/INFO/locust.runners: All users spawned: {"ChargeFlowUser": 20} (20 total users)
+[2026-11-30 20:42:58,007] evanair/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-30 20:42:58,080] evanair/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /api/queue/queues/[station_id]                                                 12793     0(0.00%) |     11       1     275      4 |   42.67        0.00
+POST     /api/queue/queues/[station_id]/join                                             9619     0(0.00%) |     12       1     263      4 |   32.08        0.00
+DELETE   /api/queue/queues/[station_id]/leave                                            9607     0(0.00%) |     11       1     270      4 |   32.04        0.00
+DELETE   /api/queue/queues/[station_id]/leave [cleanup]                                    12     0(0.00%) |     26       8      34     32 |    0.04        0.00
+GET      /api/reservation/reservations                                                  12782     0(0.00%) |     11       1     272      4 |   42.63        0.00
+POST     /api/reservation/reservations [POST]                                           19046     0(0.00%) |     31       8     487     16 |   63.52        0.00
+PATCH    /api/reservation/reservations/[id]/status                                       5830     0(0.00%) |     13       1     389      5 |   19.44        0.00
+PATCH    /api/station/chargers/[id]/status                                               6399     0(0.00%) |     16       3     240      7 |   21.34        0.00
+GET      /api/station/stations/[id]/chargers                                            51189     0(0.00%) |     15       3     256      7 |  170.72        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    127277     0(0.00%) |     16       1     487      7 |  424.48        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /api/queue/queues/[station_id]                                                          4      5      8     12     35     51     66     79    180    260    280  12793
+POST     /api/queue/queues/[station_id]/join                                                     4      7     10     16     38     54     69     83    160    260    260   9619
+DELETE   /api/queue/queues/[station_id]/leave                                                    4      6      8     13     36     53     68     80    200    270    270   9607
+DELETE   /api/queue/queues/[station_id]/leave [cleanup]                                         32     32     33     33     33     34     34     34     34     34     34     12
+GET      /api/reservation/reservations                                                           4      6      9     14     35     53     71     91    180    250    270  12782
+POST     /api/reservation/reservations [POST]                                                   16     28     41     49     66     84    150    180    330    470    490  19046
+PATCH    /api/reservation/reservations/[id]/status                                               5      7     10     15     37     55     77     93    240    390    390   5830
+PATCH    /api/station/chargers/[id]/status                                                       7     10     19     27     45     57     71     86    180    240    240   6399
+GET      /api/station/stations/[id]/chargers                                                     7     10     18     25     42     54     68     79    160    230    260  51189
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                              7     12     18     26     45     60     77    110    230    380    490 127277
+
+
+
+=======================================================
+CHARGEFLOW EXPECTED BUSINESS CONFLICT SUMMARY
+=======================================================
+Reservation creation: 12991
+Total expected HTTP 409 conflicts: 12991
+Queue leave - entry already absent: 0
+Queue cleanup successes: 12
+Queue cleanup failures: 0
+=======================================================
+Conflict report saved to: /Users/evan/Desktop/cs218/ChargeFlow/results/20261130-203757-failure-delete/expected-conflicts.csv
+These are business outcomes, not system failures.
+=======================================================

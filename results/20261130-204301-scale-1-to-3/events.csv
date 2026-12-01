@@ -1,0 +1,8 @@
+time,event,detail
+1796100181.189,prepare,scaling reservation-service to 1
+1796100186.303,load-start,users=20 booking_date=2030-06-01 replicas=1
+1796100306.307,scale,1 -> 3
+1796100312.748,scaled,ready=3/3
+1796100486.655,load-end,locust exit=0
+1796100489.008,queue-cleanup,left=0
+1796100489.238,data-check,overlapping_confirmed_pairs=0 duplicate_assignment_ids=0 confirmed_reservations=8471
