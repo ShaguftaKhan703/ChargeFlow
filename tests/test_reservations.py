@@ -201,3 +201,16 @@ def test_assignment_id_reuse_with_different_user_conflicts(client, slot):
     client.delete(
         f"/reservations/{first.json()['reservation_id']}"
     )
+
+
+def test_idempotency_key_header_applies_once(client, slot):
+    """A client retry with the same Idempotency-Key books once."""
+    headers = {"Idempotency-Key": str(uuid.uuid4())}
+
+    first = client.post("/reservations", json=body(slot), headers=headers)
+    retry = client.post("/reservations", json=body(slot), headers=headers)
+
+    assert first.status_code == retry.status_code == 201
+    assert first.json()["reservation_id"] == retry.json()["reservation_id"]
+
+    client.delete(f"/reservations/{first.json()['reservation_id']}")

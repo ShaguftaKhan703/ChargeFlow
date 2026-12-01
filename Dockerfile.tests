@@ -1,0 +1,11 @@
+FROM python:3.12-slim
+WORKDIR /workspace
+COPY reservation-service/requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt pytest==9.2.0
+COPY station-service/ station-service/
+COPY reservation-service/ reservation-service/
+COPY queue-service/ queue-service/
+COPY tests/ tests/
+COPY scripts/ scripts/
+COPY database/ database/
+CMD ["python", "-m", "pytest", "tests", "-q", "-p", "no:cacheprovider"]
