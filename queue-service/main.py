@@ -1,11 +1,14 @@
+
 import os
 import time
 import uuid
+import threading
 from datetime import datetime
 from contextlib import contextmanager
 
 import httpx
 import psycopg2
+from psycopg2 import pool
 from psycopg2.extras import RealDictCursor
 from psycopg2.errors import UniqueViolation
 from fastapi import FastAPI, HTTPException
@@ -38,24 +41,56 @@ class AssignQueueRequest(BaseModel):
     end_time: datetime
 
 
-def get_db_connection():
-    return psycopg2.connect(
-        host=os.getenv("DB_HOST", "postgres"),
-        database=os.getenv("DB_NAME", "chargeflow"),
-        user=os.getenv("DB_USER", "chargeflow"),
-        password=os.environ["DB_PASSWORD"],
-    )
+# Reusable PostgreSQL connection pool.
+POOL_SIZE = int(os.getenv("DB_POOL_SIZE", "10"))
+POOL_WAIT_SECONDS = 5
+
+_db_pool = None
+_pool_lock = threading.Lock()
+_pool_slots = threading.BoundedSemaphore(POOL_SIZE)
+
+
+def get_db_pool():
+    """Create the process-wide PostgreSQL connection pool lazily."""
+    global _db_pool
+
+    with _pool_lock:
+        if _db_pool is None:
+            _db_pool = pool.ThreadedConnectionPool(
+                1,
+                POOL_SIZE,
+                host=os.getenv("DB_HOST", "postgres"),
+                database=os.getenv("DB_NAME", "chargeflow"),
+                user=os.getenv("DB_USER", "chargeflow"),
+                password=os.environ["DB_PASSWORD"],
+                connect_timeout=2,
+                options="-c statement_timeout=3000 -c lock_timeout=2000",
+            )
+
+    return _db_pool
 
 
 @contextmanager
 def managed_db_connection():
-    """Manage a PostgreSQL transaction and always close its connection."""
-    conn = get_db_connection()
+    """Borrow a pooled connection for one transaction, then return it."""
+    if not _pool_slots.acquire(timeout=POOL_WAIT_SECONDS):
+        raise HTTPException(
+            status_code=503,
+            detail="Queue Service busy, please retry",
+        )
+
     try:
-        with conn:
-            yield conn
+        connection_pool = get_db_pool()
+        conn = connection_pool.getconn()
+
+        try:
+            with conn:
+                yield conn
+        finally:
+            connection_pool.putconn(conn)
+
     finally:
-        conn.close()
+        _pool_slots.release()
 
 
 def call_station_service(path):
@@ -66,7 +101,6 @@ def call_station_service(path):
         try:
             response = httpx.get(url, timeout=1.0)
 
-            # Retry temporary upstream failures.
             if response.status_code in (502, 503, 504):
                 if attempt == 2:
                     raise HTTPException(
@@ -77,21 +111,18 @@ def call_station_service(path):
                 time.sleep(0.2 * (attempt + 1))
                 continue
 
-            # Unexpected server errors are mapped to 502.
             if response.status_code >= 500:
                 raise HTTPException(
                     status_code=502,
                     detail="Station Service returned an unexpected server error",
                 )
 
-            # Client errors are not retried.
             if response.status_code >= 400:
                 raise HTTPException(
                     status_code=response.status_code,
                     detail="Station Service request failed",
                 )
 
-            # Validate the response body.
             try:
                 return response.json()
             except ValueError:
@@ -125,7 +156,6 @@ def call_reservation_service(payload):
                 timeout=5.0,
             )
 
-            # Retry only temporary upstream server failures.
             if response.status_code in (502, 503, 504):
                 if attempt == 2:
                     raise HTTPException(
@@ -138,7 +168,6 @@ def call_reservation_service(payload):
 
             response.raise_for_status()
 
-            # A successful HTTP response must contain valid JSON.
             try:
                 return response.json()
             except ValueError:
@@ -150,7 +179,6 @@ def call_reservation_service(payload):
         except httpx.HTTPStatusError as exc:
             status_code = exc.response.status_code
 
-            # Preserve all client errors; they are not transient.
             if 400 <= status_code < 500:
                 try:
                     detail = exc.response.json().get(
@@ -165,7 +193,6 @@ def call_reservation_service(payload):
                     detail=detail,
                 )
 
-            # Other upstream server errors are reported as unavailable.
             raise HTTPException(
                 status_code=503,
                 detail="Reservation Service temporarily unavailable",
@@ -194,14 +221,11 @@ def health():
 @app.get("/ready")
 def readiness():
     """Report ready only when the Queue Service can reach PostgreSQL."""
-    conn = None
-
     try:
-        conn = get_db_connection()
-
-        with conn.cursor() as cursor:
-            cursor.execute("SELECT 1")
-            cursor.fetchone()
+        with managed_db_connection() as conn:
+            with conn.cursor() as cursor:
+                cursor.execute("SELECT 1")
+                cursor.fetchone()
 
         return {"status": "ready", "service": "queue"}
 
@@ -210,10 +234,6 @@ def readiness():
             status_code=503,
             detail="Queue Service database unavailable",
         )
-
-    finally:
-        if conn is not None:
-            conn.close()
 
 
 @app.get("/queues")
@@ -562,12 +582,8 @@ def assign_next_driver(
             reservation = call_reservation_service(reservation_payload)
 
         except HTTPException as exc:
-            # Reservation Service returns 409 for two expected cases:
-            # 1. Assignment ID reused with different details.
-            # 2. No charger is available for the requested time window.
-            # Both cases release the current assignment. The next attempt
-            # will create a fresh assignment ID.
-
+            # Expected conflicts release the current assignment.
+            # Temporary failures preserve the assignment for safe retry.
             if exc.status_code == 409:
                 if "Assignment ID was already used" in str(exc.detail):
                     print(
@@ -601,8 +617,6 @@ def assign_next_driver(
                             ),
                         )
 
-            # Temporary failures preserve the assignment ID so the same
-            # idempotent reservation request can be safely recovered.
             raise
 
         # Step 3: Save the successful reservation.
