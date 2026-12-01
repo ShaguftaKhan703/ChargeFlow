@@ -83,6 +83,12 @@ SELECT EXISTS (SELECT FROM schema_migrations WHERE version = '002_queue_assignme
     INSERT INTO schema_migrations (version) VALUES ('002_queue_assignment_times');
 \endif
 
+-- Migration 003 only adds an index with IF NOT EXISTS, so it is safe to run
+-- whether or not it was applied before.
+\ir migrations/003_reservation_user_index.sql
+INSERT INTO schema_migrations (version) VALUES ('003_reservation_user_index')
+ON CONFLICT DO NOTHING;
+
 \ir verify_seed.sql
 SELECT version, adopted FROM schema_migrations ORDER BY version;
 SELECT pg_advisory_unlock(2182026);

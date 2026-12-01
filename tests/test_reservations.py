@@ -214,3 +214,36 @@ def test_idempotency_key_header_applies_once(client, slot):
     assert first.json()["reservation_id"] == retry.json()["reservation_id"]
 
     client.delete(f"/reservations/{first.json()['reservation_id']}")
+
+
+def test_complete_frees_slot_and_cannot_be_cancelled(client, slot):
+    """Completing ends the booking: the slot frees up and state is final."""
+    first = client.post("/reservations", json=body(slot))
+    rid = first.json()["reservation_id"]
+
+    done = client.patch(f"/reservations/{rid}/status", json={"status": "completed"})
+    assert done.status_code == 200
+    assert done.json()["status"] == "completed"
+    # Repeating the same transition is a safe retry.
+    assert client.patch(f"/reservations/{rid}/status", json={"status": "completed"}).status_code == 200
+    # A completed reservation cannot be cancelled afterwards.
+    assert client.delete(f"/reservations/{rid}").status_code == 409
+
+    # Only confirmed reservations block the charger.
+    again = client.post("/reservations", json=body(slot, user_id=2))
+    assert again.status_code == 201
+    client.delete(f"/reservations/{again.json()['reservation_id']}")
+
+
+def test_idempotency_key_reuse_with_different_details_conflicts(client, slot):
+    """The same Idempotency-Key cannot book a different time."""
+    start, end = slot
+    headers = {"Idempotency-Key": str(uuid.uuid4())}
+
+    first = client.post("/reservations", json=body(slot), headers=headers)
+    later = (end + timedelta(hours=1), end + timedelta(hours=2))
+    reused = client.post("/reservations", json=body(later), headers=headers)
+
+    assert first.status_code == 201
+    assert reused.status_code == 409
+    client.delete(f"/reservations/{first.json()['reservation_id']}")

@@ -14,13 +14,17 @@ A request dropped because the process died is never recorded here, so
 crash errors must be counted by the client (the load generator).
 """
 import os
-import resource
 import socket
 import threading
 import time
 from collections import deque
 
 from fastapi import Request
+
+try:
+    import resource  # Unix only; Windows can still import this module.
+except ImportError:
+    resource = None
 
 # Short enough that a failure shows up within seconds on the dashboard.
 WINDOW_SECONDS = int(os.getenv("METRICS_WINDOW_SECONDS", "15"))
@@ -58,7 +62,9 @@ def _rss_bytes():
     try:
         with open("/proc/self/statm") as f:
             return int(f.read().split()[1]) * os.sysconf("SC_PAGE_SIZE")
-    except OSError:  # not Linux; fall back to peak RSS
+    except OSError:  # not Linux; fall back to peak RSS where available
+        if resource is None:
+            return None
         return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024
 
 

@@ -38,12 +38,12 @@ def main():
         else: raise RuntimeError("Disposable PostgreSQL did not become ready")
         bootstrap = expand_sql(DATABASE / "bootstrap.sql")
         sql("chargeflow", bootstrap)
-        assert sql("chargeflow", "SELECT count(*) FROM schema_migrations") == "2"
+        assert sql("chargeflow", "SELECT count(*) FROM schema_migrations") == "3"
         sql("chargeflow", "INSERT INTO users(name,email) VALUES ('Preserve me','preserve@example.com')")
         sql("chargeflow", bootstrap)
         assert sql("chargeflow", "SELECT count(*) FROM users") == "21"
         assert sql("chargeflow", "SELECT count(*) FROM stations") == "3"
-        assert sql("chargeflow", "SELECT count(*) FROM schema_migrations") == "2"
+        assert sql("chargeflow", "SELECT count(*) FROM schema_migrations") == "3"
         print("PASS: fresh schema and seed; repeat startup preserves records and runs migrations once.", flush=True)
 
         sql("chargeflow", "CREATE DATABASE legacy")
