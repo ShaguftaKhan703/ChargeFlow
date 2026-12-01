@@ -1,0 +1,151 @@
+LAST SEEN   TYPE      REASON                 OBJECT                                      MESSAGE
+15m         Normal    SuccessfulCreate       replicaset/reservation-service-6f84994cc6   Created pod: reservation-service-6f84994cc6-f2pq4
+15m         Normal    Scheduled              pod/reservation-service-6f84994cc6-f2pq4    Successfully assigned chargeflow/reservation-service-6f84994cc6-f2pq4 to desktop-control-plane
+15m         Normal    ScalingReplicaSet      deployment/reservation-service              Scaled up replica set reservation-service-6f84994cc6 from 0 to 1
+15m         Normal    Pulled                 pod/reservation-service-6f84994cc6-f2pq4    Container image "chargeflow-reservation:dev-60716b018ca1" already present on machine and can be accessed by the pod
+15m         Normal    Created                pod/reservation-service-6f84994cc6-f2pq4    Container created
+15m         Normal    Started                pod/reservation-service-6f84994cc6-f2pq4    Container started
+14m         Normal    Scheduled              pod/reservation-service-6f84994cc6-g6g7m    Successfully assigned chargeflow/reservation-service-6f84994cc6-g6g7m to desktop-control-plane
+14m         Normal    Killing                pod/reservation-service-7444649bcb-zn7t6    Stopping container reservation-service
+14m         Normal    ScalingReplicaSet      deployment/reservation-service              Scaled up replica set reservation-service-6f84994cc6 from 1 to 2
+14m         Normal    ScalingReplicaSet      deployment/reservation-service              Scaled down replica set reservation-service-7444649bcb from 2 to 1
+14m         Normal    SuccessfulCreate       replicaset/reservation-service-6f84994cc6   Created pod: reservation-service-6f84994cc6-g6g7m
+14m         Normal    SuccessfulDelete       replicaset/reservation-service-7444649bcb   Deleted pod: reservation-service-7444649bcb-zn7t6
+14m         Normal    Created                pod/reservation-service-6f84994cc6-g6g7m    Container created
+14m         Normal    Pulled                 pod/reservation-service-6f84994cc6-g6g7m    Container image "chargeflow-reservation:dev-60716b018ca1" already present on machine and can be accessed by the pod
+14m         Normal    Started                pod/reservation-service-6f84994cc6-g6g7m    Container started
+14m         Warning   Unhealthy              pod/reservation-service-7444649bcb-zn7t6    Readiness probe failed: Get "http://10.244.0.16:8000/ready": dial tcp 10.244.0.16:8000: connect: connection refused
+14m         Normal    ScalingReplicaSet      deployment/reservation-service              Scaled down replica set reservation-service-7444649bcb from 1 to 0
+14m         Normal    SuccessfulDelete       replicaset/reservation-service-7444649bcb   Deleted pod: reservation-service-7444649bcb-g7ttt
+14m         Normal    Killing                pod/reservation-service-7444649bcb-g7ttt    Stopping container reservation-service
+14m         Warning   Unhealthy              pod/reservation-service-7444649bcb-g7ttt    Readiness probe failed: Get "http://10.244.0.15:8000/ready": dial tcp 10.244.0.15:8000: connect: connection refused
+14m         Normal    ScalingReplicaSet      deployment/queue-service                    Scaled up replica set queue-service-545745d8d5 from 0 to 1
+14m         Normal    SuccessfulCreate       replicaset/queue-service-545745d8d5         Created pod: queue-service-545745d8d5-sw4wn
+14m         Normal    Scheduled              pod/queue-service-545745d8d5-sw4wn          Successfully assigned chargeflow/queue-service-545745d8d5-sw4wn to desktop-control-plane
+14m         Normal    Started                pod/queue-service-545745d8d5-sw4wn          Container started
+14m         Normal    Created                pod/queue-service-545745d8d5-sw4wn          Container created
+14m         Normal    Pulled                 pod/queue-service-545745d8d5-sw4wn          Container image "chargeflow-queue:dev-e33faac69f7b" already present on machine and can be accessed by the pod
+14m         Normal    ScalingReplicaSet      deployment/queue-service                    Scaled up replica set queue-service-545745d8d5 from 1 to 2
+14m         Normal    ScalingReplicaSet      deployment/queue-service                    Scaled down replica set queue-service-657c68cfcd from 2 to 1
+14m         Normal    Scheduled              pod/queue-service-545745d8d5-rz2d6          Successfully assigned chargeflow/queue-service-545745d8d5-rz2d6 to desktop-control-plane
+14m         Normal    SuccessfulDelete       replicaset/queue-service-657c68cfcd         Deleted pod: queue-service-657c68cfcd-x9s77
+14m         Normal    Killing                pod/queue-service-657c68cfcd-x9s77          Stopping container queue-service
+14m         Normal    SuccessfulCreate       replicaset/queue-service-545745d8d5         Created pod: queue-service-545745d8d5-rz2d6
+14m         Normal    Pulled                 pod/queue-service-545745d8d5-rz2d6          Container image "chargeflow-queue:dev-e33faac69f7b" already present on machine and can be accessed by the pod
+14m         Normal    Created                pod/queue-service-545745d8d5-rz2d6          Container created
+14m         Normal    Started                pod/queue-service-545745d8d5-rz2d6          Container started
+14m         Warning   Unhealthy              pod/queue-service-657c68cfcd-x9s77          Readiness probe failed: Get "http://10.244.0.18:8000/ready": dial tcp 10.244.0.18:8000: connect: connection refused
+14m         Normal    Killing                pod/queue-service-657c68cfcd-n4sjm          Stopping container queue-service
+14m         Normal    SuccessfulDelete       replicaset/queue-service-657c68cfcd         Deleted pod: queue-service-657c68cfcd-n4sjm
+14m         Normal    ScalingReplicaSet      deployment/queue-service                    Scaled down replica set queue-service-657c68cfcd from 1 to 0
+14m         Warning   Unhealthy              pod/queue-service-657c68cfcd-n4sjm          Readiness probe failed: Get "http://10.244.0.17:8000/ready": dial tcp 10.244.0.17:8000: connect: connection refused
+14m         Normal    SuccessfulCreate       replicaset/chargeflow-frontend-7b4d846c97   Created pod: chargeflow-frontend-7b4d846c97-z6h7k
+14m         Normal    Scheduled              pod/chargeflow-frontend-7b4d846c97-z6h7k    Successfully assigned chargeflow/chargeflow-frontend-7b4d846c97-z6h7k to desktop-control-plane
+14m         Normal    ScalingReplicaSet      deployment/chargeflow-frontend              Scaled up replica set chargeflow-frontend-7b4d846c97 from 0 to 1
+14m         Normal    Pulled                 pod/chargeflow-frontend-7b4d846c97-z6h7k    Container image "chargeflow-frontend:dev-e1a31109620d" already present on machine and can be accessed by the pod
+14m         Normal    Started                pod/chargeflow-frontend-7b4d846c97-z6h7k    Container started
+14m         Normal    Created                pod/chargeflow-frontend-7b4d846c97-z6h7k    Container created
+14m         Normal    Killing                pod/chargeflow-frontend-76fc6565b-sv7dc     Stopping container frontend
+14m         Normal    SuccessfulDelete       replicaset/chargeflow-frontend-76fc6565b    Deleted pod: chargeflow-frontend-76fc6565b-sv7dc
+14m         Normal    ScalingReplicaSet      deployment/chargeflow-frontend              Scaled down replica set chargeflow-frontend-76fc6565b from 1 to 0
+12m         Normal    SuccessfulCreate       job/chargeflow-check-8fc3f5                 Created pod: chargeflow-check-8fc3f5-ld6bg
+12m         Normal    Scheduled              pod/chargeflow-check-8fc3f5-ld6bg           Successfully assigned chargeflow/chargeflow-check-8fc3f5-ld6bg to desktop-control-plane
+12m         Normal    Started                pod/chargeflow-check-8fc3f5-ld6bg           Container started
+12m         Normal    Pulled                 pod/chargeflow-check-8fc3f5-ld6bg           Container image "chargeflow-tests:dev-7e9e19eb1d3f" already present on machine and can be accessed by the pod
+12m         Normal    Created                pod/chargeflow-check-8fc3f5-ld6bg           Container created
+12m         Warning   BackoffLimitExceeded   job/chargeflow-check-8fc3f5                 Job has reached the specified backoff limit
+6m51s       Normal    SuccessfulDelete       statefulset/postgres                        Delete Pod postgres-0 in StatefulSet postgres successful
+6m51s       Normal    Killing                pod/postgres-0                              Stopping container postgres
+6m50s       Warning   Unhealthy              pod/postgres-0                              Readiness probe failed:
+6m49s       Normal    Scheduled              pod/postgres-0                              Successfully assigned chargeflow/postgres-0 to desktop-control-plane
+6m49s       Warning   Unhealthy              pod/queue-service-545745d8d5-rz2d6          Readiness probe failed: HTTP probe failed with statuscode: 503
+6m49s       Normal    SuccessfulCreate       statefulset/postgres                        Create Pod postgres-0 in StatefulSet postgres successful
+6m48s       Normal    Pulling                pod/postgres-0                              Pulling image "postgres:16@sha256:9e2cf6287f25c3151f4c9421ccce2b17f3e60061c111a29165e0d2cdd9ff0a97"
+6m48s       Warning   Unhealthy              pod/reservation-service-6f84994cc6-g6g7m    Readiness probe failed: HTTP probe failed with statuscode: 503
+6m47s       Warning   Unhealthy              pod/reservation-service-6f84994cc6-f2pq4    Readiness probe failed: HTTP probe failed with statuscode: 503
+6m46s       Warning   Unhealthy              pod/queue-service-545745d8d5-sw4wn          Readiness probe failed: HTTP probe failed with statuscode: 503
+6m5s        Normal    Pulled                 pod/postgres-0                              Successfully pulled image "postgres:16@sha256:9e2cf6287f25c3151f4c9421ccce2b17f3e60061c111a29165e0d2cdd9ff0a97" in 42.93s (42.93s including waiting). Image size: 160313036 bytes.
+6m1s        Warning   Unhealthy              pod/reservation-service-6f84994cc6-g6g7m    Readiness probe failed: Get "http://10.244.0.22:8000/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+6m1s        Warning   Unhealthy              pod/queue-service-545745d8d5-rz2d6          Readiness probe failed: Get "http://10.244.0.24:8000/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+6m1s        Warning   Unhealthy              pod/station-service-57c795dbbf-vcvf5        Readiness probe failed: Get "http://10.244.0.14:8000/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+6m          Warning   Unhealthy              pod/reservation-service-6f84994cc6-f2pq4    Readiness probe failed: Get "http://10.244.0.21:8000/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+5m59s       Warning   Unhealthy              pod/queue-service-545745d8d5-sw4wn          Readiness probe failed: Get "http://10.244.0.23:8000/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+5m58s       Warning   Unhealthy              pod/station-service-57c795dbbf-bf7rb        Readiness probe failed: Get "http://10.244.0.13:8000/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+5m22s       Normal    Scheduled              pod/station-service-69d4c8f446-qh2cg        Successfully assigned chargeflow/station-service-69d4c8f446-qh2cg to desktop-control-plane
+5m22s       Normal    ScalingReplicaSet      deployment/station-service                  Scaled up replica set station-service-69d4c8f446 from 0 to 1
+5m22s       Normal    SuccessfulCreate       replicaset/station-service-69d4c8f446       Created pod: station-service-69d4c8f446-qh2cg
+5m21s       Normal    Started                pod/station-service-69d4c8f446-qh2cg        Container started
+5m21s       Normal    Created                pod/station-service-69d4c8f446-qh2cg        Container created
+5m21s       Normal    Pulled                 pod/station-service-69d4c8f446-qh2cg        Container image "chargeflow-station:dev-f4c9a285a419" already present on machine and can be accessed by the pod
+5m15s       Normal    SuccessfulDelete       replicaset/station-service-57c795dbbf       Deleted pod: station-service-57c795dbbf-bf7rb
+5m15s       Normal    SuccessfulCreate       replicaset/station-service-69d4c8f446       Created pod: station-service-69d4c8f446-dtw7x
+5m15s       Normal    Scheduled              pod/station-service-69d4c8f446-dtw7x        Successfully assigned chargeflow/station-service-69d4c8f446-dtw7x to desktop-control-plane
+5m15s       Normal    ScalingReplicaSet      deployment/station-service                  Scaled up replica set station-service-69d4c8f446 from 1 to 2
+5m15s       Normal    ScalingReplicaSet      deployment/station-service                  Scaled down replica set station-service-57c795dbbf from 2 to 1
+5m15s       Normal    Killing                pod/station-service-57c795dbbf-bf7rb        Stopping container station-service
+5m14s       Normal    Pulled                 pod/station-service-69d4c8f446-dtw7x        Container image "chargeflow-station:dev-f4c9a285a419" already present on machine and can be accessed by the pod
+5m14s       Normal    Created                pod/station-service-69d4c8f446-dtw7x        Container created
+5m14s       Normal    Started                pod/station-service-69d4c8f446-dtw7x        Container started
+5m9s        Warning   Unhealthy              pod/station-service-57c795dbbf-bf7rb        Readiness probe failed: Get "http://10.244.0.13:8000/ready": dial tcp 10.244.0.13:8000: connect: connection refused
+5m7s        Normal    SuccessfulDelete       replicaset/station-service-57c795dbbf       Deleted pod: station-service-57c795dbbf-vcvf5
+5m7s        Normal    Killing                pod/station-service-57c795dbbf-vcvf5        Stopping container station-service
+5m7s        Normal    ScalingReplicaSet      deployment/station-service                  Scaled down replica set station-service-57c795dbbf from 1 to 0
+5m2s        Warning   Unhealthy              pod/station-service-57c795dbbf-vcvf5        Readiness probe failed: Get "http://10.244.0.14:8000/ready": dial tcp 10.244.0.14:8000: connect: connection refused
+4m52s       Normal    ScalingReplicaSet      deployment/reservation-service              Scaled up replica set reservation-service-557554cfc5 from 0 to 1
+4m52s       Normal    SuccessfulCreate       replicaset/reservation-service-557554cfc5   Created pod: reservation-service-557554cfc5-wbxjh
+4m52s       Normal    Scheduled              pod/reservation-service-557554cfc5-wbxjh    Successfully assigned chargeflow/reservation-service-557554cfc5-wbxjh to desktop-control-plane
+4m51s       Normal    Created                pod/reservation-service-557554cfc5-wbxjh    Container created
+4m51s       Normal    Pulled                 pod/reservation-service-557554cfc5-wbxjh    Container image "chargeflow-reservation:dev-d400ffe764d3" already present on machine and can be accessed by the pod
+4m50s       Normal    Started                pod/reservation-service-557554cfc5-wbxjh    Container started
+4m44s       Normal    ScalingReplicaSet      deployment/reservation-service              Scaled up replica set reservation-service-557554cfc5 from 1 to 2
+4m44s       Normal    Killing                pod/reservation-service-6f84994cc6-f2pq4    Stopping container reservation-service
+4m44s       Normal    SuccessfulCreate       replicaset/reservation-service-557554cfc5   Created pod: reservation-service-557554cfc5-4mbjf
+4m44s       Normal    ScalingReplicaSet      deployment/reservation-service              Scaled down replica set reservation-service-6f84994cc6 from 2 to 1
+4m44s       Normal    SuccessfulDelete       replicaset/reservation-service-6f84994cc6   Deleted pod: reservation-service-6f84994cc6-f2pq4
+4m44s       Normal    Scheduled              pod/reservation-service-557554cfc5-4mbjf    Successfully assigned chargeflow/reservation-service-557554cfc5-4mbjf to desktop-control-plane
+4m43s       Normal    Pulled                 pod/reservation-service-557554cfc5-4mbjf    Container image "chargeflow-reservation:dev-d400ffe764d3" already present on machine and can be accessed by the pod
+4m43s       Normal    Created                pod/reservation-service-557554cfc5-4mbjf    Container created
+4m42s       Normal    Started                pod/reservation-service-557554cfc5-4mbjf    Container started
+4m35s       Normal    SuccessfulDelete       replicaset/reservation-service-6f84994cc6   Deleted pod: reservation-service-6f84994cc6-g6g7m
+4m35s       Normal    Killing                pod/reservation-service-6f84994cc6-g6g7m    Stopping container reservation-service
+4m35s       Normal    ScalingReplicaSet      deployment/reservation-service              Scaled down replica set reservation-service-6f84994cc6 from 1 to 0
+4m21s       Normal    ScalingReplicaSet      deployment/queue-service                    Scaled up replica set queue-service-6b5d9c65d5 from 0 to 1
+4m21s       Normal    Scheduled              pod/queue-service-6b5d9c65d5-qn8np          Successfully assigned chargeflow/queue-service-6b5d9c65d5-qn8np to desktop-control-plane
+4m21s       Normal    SuccessfulCreate       replicaset/queue-service-6b5d9c65d5         Created pod: queue-service-6b5d9c65d5-qn8np
+4m21s       Normal    Pulled                 pod/queue-service-6b5d9c65d5-qn8np          Container image "chargeflow-queue:dev-4ea683688427" already present on machine and can be accessed by the pod
+4m21s       Normal    Created                pod/queue-service-6b5d9c65d5-qn8np          Container created
+4m20s       Normal    Started                pod/queue-service-6b5d9c65d5-qn8np          Container started
+4m14s       Normal    Killing                pod/queue-service-545745d8d5-sw4wn          Stopping container queue-service
+4m14s       Normal    ScalingReplicaSet      deployment/queue-service                    Scaled up replica set queue-service-6b5d9c65d5 from 1 to 2
+4m14s       Normal    ScalingReplicaSet      deployment/queue-service                    Scaled down replica set queue-service-545745d8d5 from 2 to 1
+4m14s       Normal    Scheduled              pod/queue-service-6b5d9c65d5-rvf89          Successfully assigned chargeflow/queue-service-6b5d9c65d5-rvf89 to desktop-control-plane
+4m14s       Normal    SuccessfulDelete       replicaset/queue-service-545745d8d5         Deleted pod: queue-service-545745d8d5-sw4wn
+4m14s       Normal    SuccessfulCreate       replicaset/queue-service-6b5d9c65d5         Created pod: queue-service-6b5d9c65d5-rvf89
+4m12s       Normal    Pulled                 pod/queue-service-6b5d9c65d5-rvf89          Container image "chargeflow-queue:dev-4ea683688427" already present on machine and can be accessed by the pod
+4m12s       Normal    Created                pod/queue-service-6b5d9c65d5-rvf89          Container created
+4m12s       Normal    Started                pod/queue-service-6b5d9c65d5-rvf89          Container started
+4m6s        Normal    Scheduled              pod/chargeflow-frontend-64d6b97db-59fzk     Successfully assigned chargeflow/chargeflow-frontend-64d6b97db-59fzk to desktop-control-plane
+4m6s        Normal    Killing                pod/queue-service-545745d8d5-rz2d6          Stopping container queue-service
+4m6s        Normal    SuccessfulDelete       replicaset/queue-service-545745d8d5         Deleted pod: queue-service-545745d8d5-rz2d6
+4m6s        Normal    SuccessfulCreate       replicaset/chargeflow-frontend-64d6b97db    Created pod: chargeflow-frontend-64d6b97db-59fzk
+4m6s        Normal    ScalingReplicaSet      deployment/chargeflow-frontend              Scaled up replica set chargeflow-frontend-64d6b97db from 0 to 1
+4m6s        Normal    ScalingReplicaSet      deployment/queue-service                    Scaled down replica set queue-service-545745d8d5 from 1 to 0
+4m5s        Normal    Pulled                 pod/chargeflow-frontend-64d6b97db-59fzk     Container image "chargeflow-frontend:dev-6a429b7d7dfb" already present on machine and can be accessed by the pod
+4m5s        Normal    Started                pod/chargeflow-frontend-64d6b97db-59fzk     Container started
+4m5s        Normal    Created                pod/chargeflow-frontend-64d6b97db-59fzk     Container created
+3m59s       Normal    ScalingReplicaSet      deployment/chargeflow-frontend              Scaled down replica set chargeflow-frontend-7b4d846c97 from 1 to 0
+3m59s       Normal    SuccessfulDelete       replicaset/chargeflow-frontend-7b4d846c97   Deleted pod: chargeflow-frontend-7b4d846c97-z6h7k
+3m59s       Normal    Killing                pod/chargeflow-frontend-7b4d846c97-z6h7k    Stopping container frontend
+3m17s       Warning   Unhealthy              pod/postgres-0                              Liveness probe failed: command timed out: "sh -c pg_isready -U chargeflow -d chargeflow" timed out after 1s
+3m17s       Normal    Killing                pod/postgres-0                              Container postgres failed liveness probe, will be restarted
+3m16s       Warning   Unhealthy              pod/queue-service-6b5d9c65d5-rvf89          Readiness probe failed: HTTP probe failed with statuscode: 503
+3m15s       Normal    Started                pod/postgres-0                              Container started
+3m15s       Normal    Created                pod/postgres-0                              Container created
+3m15s       Normal    Pulled                 pod/postgres-0                              Container image "postgres:16@sha256:9e2cf6287f25c3151f4c9421ccce2b17f3e60061c111a29165e0d2cdd9ff0a97" already present on machine and can be accessed by the pod
+3m12s       Warning   Unhealthy              pod/station-service-69d4c8f446-dtw7x        Readiness probe failed: Get "http://10.244.0.29:8000/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+3m10s       Warning   Unhealthy              pod/station-service-69d4c8f446-qh2cg        Readiness probe failed: Get "http://10.244.0.28:8000/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+3m9s        Warning   Unhealthy              pod/queue-service-6b5d9c65d5-rvf89          Readiness probe failed: Get "http://10.244.0.33:8000/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+3m8s        Warning   Unhealthy              pod/reservation-service-557554cfc5-wbxjh    Readiness probe failed: Get "http://10.244.0.30:8000/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+3m8s        Warning   Unhealthy              pod/reservation-service-557554cfc5-4mbjf    Readiness probe failed: Get "http://10.244.0.31:8000/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+3m7s        Warning   Unhealthy              pod/queue-service-6b5d9c65d5-qn8np          Readiness probe failed: Get "http://10.244.0.32:8000/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2m52s       Warning   Unhealthy              pod/postgres-0                              Readiness probe failed: command timed out: "sh -c pg_isready -U chargeflow -d chargeflow" timed out after 1s

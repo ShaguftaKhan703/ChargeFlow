@@ -1,0 +1,50 @@
+{
+  "users": 18,
+  "user_ids": [
+    1,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "preserved_active_users": [
+    2,
+    3
+  ],
+  "locust_exit": 0,
+  "client_failures_in_window": 0,
+  "booking_date": "2042-10-11",
+  "seconds": 46.38813066482544,
+  "client_requests": 2171,
+  "client_rps": 46.800764956157124,
+  "cpu_cores": 1.9892371770820858,
+  "memory_gib_two_samples": 0.30016326904296875,
+  "cpu_usd_per_core_second": 1.1244e-05,
+  "memory_usd_per_gib_second": 1.235e-06,
+  "usage_reference_usd_per_1000": 0.0004858400173091115,
+  "capacity_compute_usd_per_hour": 0.2098242,
+  "capacity_compute_usd_per_1000": 0.0012453749432215651,
+  "git_commit": "d90a89e9b3aa1cd1d360ef6bf7994ba8a01f87cd",
+  "git_dirty": true,
+  "model": "Usage-based reference only, not a Fargate invoice; excludes provisioned idle capacity, storage, control plane and egress. Local demo has no cloud bill.",
+  "original_active_queue_preserved": true,
+  "reservation_slo_common_window": {
+    "requests": 664,
+    "bad": 325,
+    "budget": 6,
+    "met": false
+  }
+}

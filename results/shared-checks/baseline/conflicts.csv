@@ -1,0 +1,6 @@
+Operation,Count,Classification
+Reservation creation,150,Expected HTTP 409 business conflict
+Total expected conflicts,150,Expected business outcomes
+Queue leave - entry already absent,1,Expected queue-entry-already-absent outcome
+Queue cleanup successes,7,Successful cleanup operations
+Queue cleanup failures,0,Unexpected cleanup failures

@@ -11,4 +11,6 @@ backups/
 *.dump
 
 # Locust generated reports and results
-results/
+results/*
+!results/shared-checks/
+!results/shared-checks/**

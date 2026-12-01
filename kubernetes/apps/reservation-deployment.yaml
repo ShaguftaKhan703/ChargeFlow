@@ -51,6 +51,7 @@ spec:
               exec:
                 command: ["sleep", "5"]
           readinessProbe:
+            timeoutSeconds: 5
             # /ready checks the database; an instance that cannot reach it
             # stops receiving traffic.
             httpGet:
@@ -60,6 +61,7 @@ spec:
             periodSeconds: 5
             failureThreshold: 2
           livenessProbe:
+            timeoutSeconds: 3
             # /health does not touch the database, so a database outage
             # does not restart every instance.
             httpGet:

@@ -1,0 +1,4 @@
+[2026-12-01 00:12:27,963] LAPTOP-DVGN5ALU/INFO/locust.main: Starting Locust 2.47.0
+[2026-12-01 00:12:27,971] LAPTOP-DVGN5ALU/INFO/locust.main: Run time limit set to 75 seconds
+[2026-12-01 00:12:27,978] LAPTOP-DVGN5ALU/INFO/locust.runners: Ramping to 18 users at a rate of 18.00 per second
+[2026-12-01 00:12:27,983] LAPTOP-DVGN5ALU/INFO/locust.runners: All users spawned: {"ChargeFlowUser": 18} (18 total users)

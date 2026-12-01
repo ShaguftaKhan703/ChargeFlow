@@ -49,3 +49,15 @@ def test_manifest_parser_accepts_consecutive_json_resources():
 
 def test_manifest_parser_preserves_a_single_deployment():
     assert setup.manifest_documents('{"kind":"Deployment"}') == {"kind": "Deployment"}
+
+
+@pytest.mark.parametrize("count", ["1", "3"])
+def test_live_tests_refuse_nonempty_or_claimed_station_queue(monkeypatch, count):
+    monkeypatch.setattr(setup, "k", lambda *args, **kwargs: count)
+    with pytest.raises(RuntimeError, match="No integration tests were started"):
+        setup.check_test_queue("kubernetes")
+
+
+def test_live_tests_accept_empty_station_queue(monkeypatch):
+    monkeypatch.setattr(setup, "k", lambda *args, **kwargs: "0\n")
+    setup.check_test_queue("kubernetes")

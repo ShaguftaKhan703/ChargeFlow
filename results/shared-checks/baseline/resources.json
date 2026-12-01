@@ -1,0 +1,705 @@
+{
+  "captured_at_utc": "2026-12-01T08:23:53.938682+00:00",
+  "first": [
+    {
+      "name": "chargeflow-frontend-64d6b97db-59fzk",
+      "app": "chargeflow-frontend",
+      "uid": "cde0a54d-d27d-4fc9-b3ab-46862e649f65",
+      "restart_count": 0,
+      "time": 1796113385.1200628,
+      "cpu_usec": 3898326,
+      "memory_bytes": 12124160,
+      "rx_bytes": 2612260,
+      "tx_bytes": 3636234
+    },
+    {
+      "name": "postgres-0",
+      "app": "postgres",
+      "uid": "f888c1fc-41cf-4af2-8cef-cbb30262b902",
+      "restart_count": 0,
+      "time": 1796113385.5411272,
+      "cpu_usec": 21038368,
+      "memory_bytes": 45920256,
+      "rx_bytes": 675681,
+      "tx_bytes": 821704
+    },
+    {
+      "name": "queue-service-5d7484c787-2pdpj",
+      "app": "queue-service",
+      "uid": "1591d515-ea92-48a2-9a82-3b395d5a69ae",
+      "restart_count": 0,
+      "time": 1796113384.5613568,
+      "cpu_usec": 2842278,
+      "memory_bytes": 38182912,
+      "rx_bytes": 100810,
+      "tx_bytes": 94567,
+      "metrics": {
+        "service": "queue",
+        "instance": "queue-service-5d7484c787-2pdpj",
+        "uptime_seconds": 70.7,
+        "total": {
+          "count": 36,
+          "errors": 0
+        },
+        "window": {
+          "seconds": 15,
+          "count": 36,
+          "rps": 2.4,
+          "errors": 0,
+          "error_rate": 0.0,
+          "p50_ms": 247.3,
+          "p99_ms": 871.3
+        },
+        "routes": {
+          "GET /queues/{station_id}": {
+            "count": 12,
+            "errors": 0
+          },
+          "POST /queues/{station_id}/join": {
+            "count": 16,
+            "errors": 0
+          },
+          "DELETE /queues/{station_id}/leave": {
+            "count": 8,
+            "errors": 0
+          }
+        },
+        "process": {
+          "cpu_seconds": 2.809,
+          "rss_bytes": 55042048,
+          "net_rx_bytes": 109985,
+          "net_tx_bytes": 101550
+        }
+      }
+    },
+    {
+      "name": "queue-service-5d7484c787-rfswd",
+      "app": "queue-service",
+      "uid": "cb9cd70f-fc15-47d6-8d28-f0664a0b2948",
+      "restart_count": 0,
+      "time": 1796113384.702325,
+      "cpu_usec": 3830877,
+      "memory_bytes": 37871616,
+      "rx_bytes": 106063,
+      "tx_bytes": 101587,
+      "metrics": {
+        "service": "queue",
+        "instance": "queue-service-5d7484c787-rfswd",
+        "uptime_seconds": 61.1,
+        "total": {
+          "count": 43,
+          "errors": 0
+        },
+        "window": {
+          "seconds": 15,
+          "count": 43,
+          "rps": 2.87,
+          "errors": 0,
+          "error_rate": 0.0,
+          "p50_ms": 283.3,
+          "p99_ms": 820.4
+        },
+        "routes": {
+          "POST /queues/{station_id}/join": {
+            "count": 12,
+            "errors": 0
+          },
+          "GET /queues/{station_id}": {
+            "count": 17,
+            "errors": 0
+          },
+          "DELETE /queues/{station_id}/leave": {
+            "count": 14,
+            "errors": 0
+          }
+        },
+        "process": {
+          "cpu_seconds": 3.779,
+          "rss_bytes": 54755328,
+          "net_rx_bytes": 109547,
+          "net_tx_bytes": 104770
+        }
+      }
+    },
+    {
+      "name": "reservation-service-cbcb87b49-65s8p",
+      "app": "reservation-service",
+      "uid": "1a75b96b-9f17-4020-b80e-2772077d3a51",
+      "restart_count": 0,
+      "time": 1796113384.8068755,
+      "cpu_usec": 5499156,
+      "memory_bytes": 48738304,
+      "rx_bytes": 161300,
+      "tx_bytes": 153823,
+      "metrics": {
+        "service": "reservation",
+        "instance": "reservation-service-cbcb87b49-65s8p",
+        "uptime_seconds": 92.4,
+        "total": {
+          "count": 45,
+          "errors": 0
+        },
+        "window": {
+          "seconds": 15,
+          "count": 45,
+          "rps": 3.0,
+          "errors": 0,
+          "error_rate": 0.0,
+          "p50_ms": 584.1,
+          "p99_ms": 1477.3
+        },
+        "routes": {
+          "GET /reservations": {
+            "count": 14,
+            "errors": 0
+          },
+          "POST /reservations": {
+            "count": 27,
+            "errors": 0
+          },
+          "PATCH /reservations/{reservation_id}/status": {
+            "count": 4,
+            "errors": 0
+          }
+        },
+        "process": {
+          "cpu_seconds": 5.808,
+          "rss_bytes": 67092480,
+          "net_rx_bytes": 172625,
+          "net_tx_bytes": 164428
+        }
+      }
+    },
+    {
+      "name": "reservation-service-cbcb87b49-rrfhl",
+      "app": "reservation-service",
+      "uid": "8e2adf72-7012-4fd7-a805-e2ce9ddf0e67",
+      "restart_count": 0,
+      "time": 1796113384.6276257,
+      "cpu_usec": 4039994,
+      "memory_bytes": 47865856,
+      "rx_bytes": 145876,
+      "tx_bytes": 141152,
+      "metrics": {
+        "service": "reservation",
+        "instance": "reservation-service-cbcb87b49-rrfhl",
+        "uptime_seconds": 100.6,
+        "total": {
+          "count": 41,
+          "errors": 0
+        },
+        "window": {
+          "seconds": 15,
+          "count": 41,
+          "rps": 2.73,
+          "errors": 0,
+          "error_rate": 0.0,
+          "p50_ms": 577.0,
+          "p99_ms": 1526.5
+        },
+        "routes": {
+          "GET /reservations": {
+            "count": 12,
+            "errors": 0
+          },
+          "POST /reservations": {
+            "count": 23,
+            "errors": 0
+          },
+          "PATCH /reservations/{reservation_id}/status": {
+            "count": 6,
+            "errors": 0
+          }
+        },
+        "process": {
+          "cpu_seconds": 3.979,
+          "rss_bytes": 66146304,
+          "net_rx_bytes": 149545,
+          "net_tx_bytes": 145446
+        }
+      }
+    },
+    {
+      "name": "station-service-7f4c57b4fb-z7cdv",
+      "app": "station-service",
+      "uid": "b0b7358e-6c23-4d42-894e-7b4cde571b6b",
+      "restart_count": 0,
+      "time": 1796113384.7679267,
+      "cpu_usec": 4613276,
+      "memory_bytes": 36937728,
+      "rx_bytes": 345626,
+      "tx_bytes": 277533,
+      "metrics": {
+        "service": "station",
+        "instance": "station-service-7f4c57b4fb-z7cdv",
+        "uptime_seconds": 130.3,
+        "total": {
+          "count": 99,
+          "errors": 0
+        },
+        "window": {
+          "seconds": 15,
+          "count": 99,
+          "rps": 6.6,
+          "errors": 0,
+          "error_rate": 0.0,
+          "p50_ms": 273.1,
+          "p99_ms": 499.1
+        },
+        "routes": {
+          "GET /stations/{station_id}/chargers": {
+            "count": 89,
+            "errors": 0
+          },
+          "PATCH /chargers/{charger_id}/status": {
+            "count": 10,
+            "errors": 0
+          }
+        },
+        "process": {
+          "cpu_seconds": 4.628,
+          "rss_bytes": 52367360,
+          "net_rx_bytes": 369753,
+          "net_tx_bytes": 295926
+        }
+      }
+    },
+    {
+      "name": "station-service-7f4c57b4fb-zwwzg",
+      "app": "station-service",
+      "uid": "9dabd747-d8a2-456b-98aa-e62dca18322f",
+      "restart_count": 0,
+      "time": 1796113384.7996309,
+      "cpu_usec": 5755169,
+      "memory_bytes": 36892672,
+      "rx_bytes": 390242,
+      "tx_bytes": 313149,
+      "metrics": {
+        "service": "station",
+        "instance": "station-service-7f4c57b4fb-zwwzg",
+        "uptime_seconds": 121.6,
+        "total": {
+          "count": 113,
+          "errors": 0
+        },
+        "window": {
+          "seconds": 15,
+          "count": 113,
+          "rps": 7.53,
+          "errors": 0,
+          "error_rate": 0.0,
+          "p50_ms": 291.8,
+          "p99_ms": 589.4
+        },
+        "routes": {
+          "GET /stations": {
+            "count": 1,
+            "errors": 0
+          },
+          "GET /stations/{station_id}/chargers": {
+            "count": 104,
+            "errors": 0
+          },
+          "PATCH /chargers/{charger_id}/status": {
+            "count": 8,
+            "errors": 0
+          }
+        },
+        "process": {
+          "cpu_seconds": 5.733,
+          "rss_bytes": 52752384,
+          "net_rx_bytes": 397651,
+          "net_tx_bytes": 318896
+        }
+      }
+    }
+  ],
+  "last": [
+    {
+      "name": "chargeflow-frontend-64d6b97db-59fzk",
+      "app": "chargeflow-frontend",
+      "uid": "cde0a54d-d27d-4fc9-b3ab-46862e649f65",
+      "restart_count": 0,
+      "time": 1796113432.3536835,
+      "cpu_usec": 6747138,
+      "memory_bytes": 12406784,
+      "rx_bytes": 5378583,
+      "tx_bytes": 7359581
+    },
+    {
+      "name": "postgres-0",
+      "app": "postgres",
+      "uid": "f888c1fc-41cf-4af2-8cef-cbb30262b902",
+      "restart_count": 0,
+      "time": 1796113432.8068008,
+      "cpu_usec": 67945790,
+      "memory_bytes": 51671040,
+      "rx_bytes": 4284397,
+      "tx_bytes": 5368396
+    },
+    {
+      "name": "queue-service-5d7484c787-2pdpj",
+      "app": "queue-service",
+      "uid": "1591d515-ea92-48a2-9a82-3b395d5a69ae",
+      "restart_count": 0,
+      "time": 1796113432.1498687,
+      "cpu_usec": 5894621,
+      "memory_bytes": 39145472,
+      "rx_bytes": 661773,
+      "tx_bytes": 657434,
+      "metrics": {
+        "service": "queue",
+        "instance": "queue-service-5d7484c787-2pdpj",
+        "uptime_seconds": 118.6,
+        "total": {
+          "count": 303,
+          "errors": 0
+        },
+        "window": {
+          "seconds": 15,
+          "count": 82,
+          "rps": 5.47,
+          "errors": 0,
+          "error_rate": 0.0,
+          "p50_ms": 188.0,
+          "p99_ms": 719.0
+        },
+        "routes": {
+          "GET /queues/{station_id}": {
+            "count": 125,
+            "errors": 0
+          },
+          "POST /queues/{station_id}/join": {
+            "count": 91,
+            "errors": 0
+          },
+          "DELETE /queues/{station_id}/leave": {
+            "count": 87,
+            "errors": 0
+          }
+        },
+        "process": {
+          "cpu_seconds": 5.668,
+          "rss_bytes": 55697408,
+          "net_rx_bytes": 662803,
+          "net_tx_bytes": 658192
+        }
+      }
+    },
+    {
+      "name": "queue-service-5d7484c787-rfswd",
+      "app": "queue-service",
+      "uid": "cb9cd70f-fc15-47d6-8d28-f0664a0b2948",
+      "restart_count": 0,
+      "time": 1796113432.2321095,
+      "cpu_usec": 6757365,
+      "memory_bytes": 38825984,
+      "rx_bytes": 649877,
+      "tx_bytes": 648141,
+      "metrics": {
+        "service": "queue",
+        "instance": "queue-service-5d7484c787-rfswd",
+        "uptime_seconds": 109.1,
+        "total": {
+          "count": 306,
+          "errors": 0
+        },
+        "window": {
+          "seconds": 15,
+          "count": 86,
+          "rps": 5.73,
+          "errors": 0,
+          "error_rate": 0.0,
+          "p50_ms": 146.8,
+          "p99_ms": 637.7
+        },
+        "routes": {
+          "POST /queues/{station_id}/join": {
+            "count": 91,
+            "errors": 0
+          },
+          "GET /queues/{station_id}": {
+            "count": 127,
+            "errors": 0
+          },
+          "DELETE /queues/{station_id}/leave": {
+            "count": 88,
+            "errors": 0
+          }
+        },
+        "process": {
+          "cpu_seconds": 6.659,
+          "rss_bytes": 55672832,
+          "net_rx_bytes": 655052,
+          "net_tx_bytes": 653015
+        }
+      }
+    },
+    {
+      "name": "reservation-service-cbcb87b49-65s8p",
+      "app": "reservation-service",
+      "uid": "1a75b96b-9f17-4020-b80e-2772077d3a51",
+      "restart_count": 0,
+      "time": 1796113432.1373768,
+      "cpu_usec": 14677606,
+      "memory_bytes": 59596800,
+      "rx_bytes": 1301211,
+      "tx_bytes": 1284249,
+      "metrics": {
+        "service": "reservation",
+        "instance": "reservation-service-cbcb87b49-65s8p",
+        "uptime_seconds": 139.4,
+        "total": {
+          "count": 368,
+          "errors": 0
+        },
+        "window": {
+          "seconds": 15,
+          "count": 99,
+          "rps": 6.6,
+          "errors": 0,
+          "error_rate": 0.0,
+          "p50_ms": 322.3,
+          "p99_ms": 1557.8
+        },
+        "routes": {
+          "GET /reservations": {
+            "count": 108,
+            "errors": 0
+          },
+          "POST /reservations": {
+            "count": 198,
+            "errors": 0
+          },
+          "PATCH /reservations/{reservation_id}/status": {
+            "count": 62,
+            "errors": 0
+          }
+        },
+        "process": {
+          "cpu_seconds": 14.591,
+          "rss_bytes": 78090240,
+          "net_rx_bytes": 1317738,
+          "net_tx_bytes": 1293693
+        }
+      }
+    },
+    {
+      "name": "reservation-service-cbcb87b49-rrfhl",
+      "app": "reservation-service",
+      "uid": "8e2adf72-7012-4fd7-a805-e2ce9ddf0e67",
+      "restart_count": 0,
+      "time": 1796113432.400479,
+      "cpu_usec": 14088467,
+      "memory_bytes": 63385600,
+      "rx_bytes": 1372373,
+      "tx_bytes": 1347231,
+      "metrics": {
+        "service": "reservation",
+        "instance": "reservation-service-cbcb87b49-rrfhl",
+        "uptime_seconds": 148.7,
+        "total": {
+          "count": 388,
+          "errors": 0
+        },
+        "window": {
+          "seconds": 15,
+          "count": 112,
+          "rps": 7.47,
+          "errors": 0,
+          "error_rate": 0.0,
+          "p50_ms": 548.0,
+          "p99_ms": 1573.1
+        },
+        "routes": {
+          "GET /reservations": {
+            "count": 106,
+            "errors": 0
+          },
+          "POST /reservations": {
+            "count": 217,
+            "errors": 0
+          },
+          "PATCH /reservations/{reservation_id}/status": {
+            "count": 65,
+            "errors": 0
+          }
+        },
+        "process": {
+          "cpu_seconds": 14.01,
+          "rss_bytes": 80908288,
+          "net_rx_bytes": 1379942,
+          "net_tx_bytes": 1354127
+        }
+      }
+    },
+    {
+      "name": "station-service-7f4c57b4fb-z7cdv",
+      "app": "station-service",
+      "uid": "b0b7358e-6c23-4d42-894e-7b4cde571b6b",
+      "restart_count": 0,
+      "time": 1796113431.9292579,
+      "cpu_usec": 14299394,
+      "memory_bytes": 37625856,
+      "rx_bytes": 2380384,
+      "tx_bytes": 1904453,
+      "metrics": {
+        "service": "station",
+        "instance": "station-service-7f4c57b4fb-z7cdv",
+        "uptime_seconds": 178.0,
+        "total": {
+          "count": 787,
+          "errors": 0
+        },
+        "window": {
+          "seconds": 15,
+          "count": 225,
+          "rps": 15.0,
+          "errors": 0,
+          "error_rate": 0.0,
+          "p50_ms": 195.7,
+          "p99_ms": 504.5
+        },
+        "routes": {
+          "GET /stations/{station_id}/chargers": {
+            "count": 732,
+            "errors": 0
+          },
+          "PATCH /chargers/{charger_id}/status": {
+            "count": 55,
+            "errors": 0
+          }
+        },
+        "process": {
+          "cpu_seconds": 14.131,
+          "rss_bytes": 53284864,
+          "net_rx_bytes": 2395335,
+          "net_tx_bytes": 1916118
+        }
+      }
+    },
+    {
+      "name": "station-service-7f4c57b4fb-zwwzg",
+      "app": "station-service",
+      "uid": "9dabd747-d8a2-456b-98aa-e62dca18322f",
+      "restart_count": 0,
+      "time": 1796113432.0679367,
+      "cpu_usec": 15263084,
+      "memory_bytes": 37404672,
+      "rx_bytes": 2388327,
+      "tx_bytes": 1914577,
+      "metrics": {
+        "service": "station",
+        "instance": "station-service-7f4c57b4fb-zwwzg",
+        "uptime_seconds": 169.3,
+        "total": {
+          "count": 793,
+          "errors": 0
+        },
+        "window": {
+          "seconds": 15,
+          "count": 206,
+          "rps": 13.73,
+          "errors": 0,
+          "error_rate": 0.0,
+          "p50_ms": 204.7,
+          "p99_ms": 472.6
+        },
+        "routes": {
+          "GET /stations": {
+            "count": 1,
+            "errors": 0
+          },
+          "GET /stations/{station_id}/chargers": {
+            "count": 735,
+            "errors": 0
+          },
+          "PATCH /chargers/{charger_id}/status": {
+            "count": 57,
+            "errors": 0
+          }
+        },
+        "process": {
+          "cpu_seconds": 15.188,
+          "rss_bytes": 53538816,
+          "net_rx_bytes": 2407153,
+          "net_tx_bytes": 1929165
+        }
+      }
+    }
+  ],
+  "per_pod": [
+    {
+      "pod": "chargeflow-frontend-64d6b97db-59fzk",
+      "app": "chargeflow-frontend",
+      "seconds": 47.23362064361572,
+      "cpu_cores": 0.060313225223505205,
+      "memory_bytes_mean_of_two": 12265472.0,
+      "rx_bytes_per_second": 58566.820885324334,
+      "tx_bytes_per_second": 78828.32078644096
+    },
+    {
+      "pod": "postgres-0",
+      "app": "postgres",
+      "seconds": 47.26567363739014,
+      "cpu_cores": 0.9924204690249725,
+      "memory_bytes_mean_of_two": 48795648.0,
+      "rx_bytes_per_second": 76349.61531882785,
+      "tx_bytes_per_second": 96194.37638572614
+    },
+    {
+      "pod": "queue-service-5d7484c787-2pdpj",
+      "app": "queue-service",
+      "seconds": 47.58851194381714,
+      "cpu_cores": 0.06414033293588982,
+      "memory_bytes_mean_of_two": 38664192.0,
+      "rx_bytes_per_second": 11787.781905479022,
+      "tx_bytes_per_second": 11827.79156163822
+    },
+    {
+      "pod": "queue-service-5d7484c787-rfswd",
+      "app": "queue-service",
+      "seconds": 47.52978444099426,
+      "cpu_cores": 0.06157166573379018,
+      "memory_bytes_mean_of_two": 38348800.0,
+      "rx_bytes_per_second": 11441.541475432454,
+      "tx_bytes_per_second": 11499.189538267698
+    },
+    {
+      "pod": "reservation-service-cbcb87b49-65s8p",
+      "app": "reservation-service",
+      "seconds": 47.330501317977905,
+      "cpu_cores": 0.19392251813131925,
+      "memory_bytes_mean_of_two": 54167552.0,
+      "rx_bytes_per_second": 24084.067741894356,
+      "tx_bytes_per_second": 23883.668427797144
+    },
+    {
+      "pod": "reservation-service-cbcb87b49-rrfhl",
+      "app": "reservation-service",
+      "seconds": 47.7728533744812,
+      "cpu_cores": 0.21033855610909746,
+      "memory_bytes_mean_of_two": 55625728.0,
+      "rx_bytes_per_second": 25673.513582823947,
+      "tx_bytes_per_second": 25246.116043054917
+    },
+    {
+      "pod": "station-service-7f4c57b4fb-z7cdv",
+      "app": "station-service",
+      "seconds": 47.16133117675781,
+      "cpu_cores": 0.20538262509378746,
+      "memory_bytes_mean_of_two": 37281792.0,
+      "rx_bytes_per_second": 43144.626100010835,
+      "tx_bytes_per_second": 34496.90582105077
+    },
+    {
+      "pod": "station-service-7f4c57b4fb-zwwzg",
+      "app": "station-service",
+      "seconds": 47.26830577850342,
+      "cpu_cores": 0.20114778482972387,
+      "memory_bytes_mean_of_two": 37148672.0,
+      "rx_bytes_per_second": 42271.13637968985,
+      "tx_bytes_per_second": 33879.53034543274
+    }
+  ]
+}

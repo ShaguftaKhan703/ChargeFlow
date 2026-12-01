@@ -1,0 +1,12 @@
+[
+  {
+    "path": "1/chargers",
+    "expected": 200,
+    "observed": 200
+  },
+  {
+    "path": "1%20OR%201%3D1/chargers",
+    "expected": 422,
+    "observed": 422
+  }
+]

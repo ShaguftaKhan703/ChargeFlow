@@ -1,4 +1,4 @@
-FROM nginx:1.28.0-alpine
+FROM nginx:1.28.0-alpine@sha256:30f1c0d78e0ad60901648be663a710bdadf19e4c10ac6782c235200619158284
 
 ENV STATION_UPSTREAM=station-service:8000 \
     RESERVATION_UPSTREAM=reservation-service:8000 \

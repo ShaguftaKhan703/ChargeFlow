@@ -1,0 +1,1666 @@
+time,method,name,status,ms,outcome
+1796112748.093,POST,/api/queue/queues/[station_id]/join,201,71.4,ok
+1796112748.096,GET,/api/station/stations/[id]/chargers,200,72.5,ok
+1796112748.116,GET,/api/queue/queues/[station_id],200,96.2,ok
+1796112748.118,GET,/api/station/stations/[id]/chargers,200,67.7,ok
+1796112748.170,GET,/api/station/stations/[id]/chargers,200,144.2,ok
+1796112748.172,POST,/api/queue/queues/[station_id]/join,201,157.9,ok
+1796112748.173,GET,/api/reservation/reservations,200,120.4,ok
+1796112748.199,GET,/api/station/stations/[id]/chargers,200,178.2,ok
+1796112748.204,GET,/api/queue/queues/[station_id],200,44.4,ok
+1796112748.207,GET,/api/station/stations/[id]/chargers,200,91.1,ok
+1796112748.212,GET,/api/station/stations/[id]/chargers,200,71.5,ok
+1796112748.267,GET,/api/station/stations/[id]/chargers,200,128.4,ok
+1796112748.277,POST,/api/queue/queues/[station_id]/join,201,62.8,ok
+1796112748.283,GET,/api/queue/queues/[station_id],200,18.4,ok
+1796112748.298,GET,/api/reservation/reservations,200,68.9,ok
+1796112748.304,GET,/api/station/stations/[id]/chargers,200,73.3,ok
+1796112748.306,GET,/api/station/stations/[id]/chargers,200,90.9,ok
+1796112748.324,GET,/api/station/stations/[id]/chargers,200,68.7,ok
+1796112748.405,GET,/api/station/stations/[id]/chargers,200,104.5,ok
+1796112748.464,GET,/api/station/stations/[id]/chargers,200,136.7,ok
+1796112748.468,GET,/api/station/stations/[id]/chargers,200,170.5,ok
+1796112748.504,DELETE,/api/queue/queues/[station_id]/leave,200,151.4,ok
+1796112748.522,POST,/api/queue/queues/[station_id]/join,201,168.6,ok
+1796112748.562,GET,/api/queue/queues/[station_id],200,28.5,ok
+1796112748.665,GET,/api/station/stations/[id]/chargers,200,159.5,ok
+1796112748.752,GET,/api/station/stations/[id]/chargers,200,38.0,ok
+1796112748.818,GET,/api/station/stations/[id]/chargers,200,28.2,ok
+1796112748.854,GET,/api/reservation/reservations,200,368.5,ok
+1796112748.897,GET,/api/station/stations/[id]/chargers,200,34.2,ok
+1796112748.939,GET,/api/station/stations/[id]/chargers,200,29.8,ok
+1796112748.975,GET,/api/station/stations/[id]/chargers,200,44.7,ok
+1796112749.048,POST,/api/reservation/reservations [POST],201,1065.8,ok
+1796112749.052,POST,/api/reservation/reservations [POST],201,962.2,ok
+1796112749.052,POST,/api/reservation/reservations [POST],201,733.8,ok
+1796112749.056,POST,/api/reservation/reservations [POST],201,457.9,ok
+1796112749.059,POST,/api/reservation/reservations [POST],201,626.6,ok
+1796112749.097,POST,/api/queue/queues/[station_id]/join,201,66.9,ok
+1796112749.119,POST,/api/queue/queues/[station_id]/join,201,30.8,ok
+1796112749.119,GET,/api/station/stations/[id]/chargers,200,28.4,ok
+1796112749.126,GET,/api/queue/queues/[station_id],200,37.2,ok
+1796112749.138,DELETE,/api/queue/queues/[station_id]/leave,200,26.9,ok
+1796112749.148,GET,/api/queue/queues/[station_id],200,35.7,ok
+1796112749.162,POST,/api/reservation/reservations [POST],201,612.1,ok
+1796112749.169,GET,/api/reservation/reservations,200,76.2,ok
+1796112749.200,DELETE,/api/queue/queues/[station_id]/leave,200,28.7,ok
+1796112749.265,POST,/api/reservation/reservations [POST],201,294.0,ok
+1796112749.266,GET,/api/reservation/reservations,200,80.0,ok
+1796112749.301,GET,/api/reservation/reservations,200,131.4,ok
+1796112749.321,GET,/api/station/stations/[id]/chargers,200,156.8,ok
+1796112749.363,GET,/api/station/stations/[id]/chargers,200,202.3,ok
+1796112749.460,POST,/api/reservation/reservations [POST],201,298.6,ok
+1796112749.501,DELETE,/api/queue/queues/[station_id]/leave,200,95.9,ok
+1796112749.501,PATCH,/api/station/chargers/[id]/status,200,353.7,ok
+1796112749.510,GET,/api/station/stations/[id]/chargers,200,219.0,ok
+1796112749.510,GET,/api/station/stations/[id]/chargers,200,219.1,ok
+1796112749.602,GET,/api/station/stations/[id]/chargers,200,272.8,ok
+1796112749.604,GET,/api/station/stations/[id]/chargers,200,366.7,ok
+1796112749.604,GET,/api/queue/queues/[station_id],200,58.2,ok
+1796112749.674,GET,/api/station/stations/[id]/chargers,200,300.2,ok
+1796112749.700,GET,/api/queue/queues/[station_id],200,62.5,ok
+1796112749.705,GET,/api/station/stations/[id]/chargers,200,185.5,ok
+1796112749.707,GET,/api/station/stations/[id]/chargers,200,152.9,ok
+1796112749.711,GET,/api/station/stations/[id]/chargers,200,176.1,ok
+1796112749.763,POST,/api/reservation/reservations [POST],201,260.7,ok
+1796112749.797,GET,/api/station/stations/[id]/chargers,200,158.3,ok
+1796112749.862,GET,/api/station/stations/[id]/chargers,200,141.4,ok
+1796112749.902,GET,/api/queue/queues/[station_id],200,51.7,ok
+1796112749.908,GET,/api/station/stations/[id]/chargers,200,186.5,ok
+1796112749.909,GET,/api/station/stations/[id]/chargers,200,145.4,ok
+1796112749.911,GET,/api/station/stations/[id]/chargers,200,132.1,ok
+1796112750.013,GET,/api/station/stations/[id]/chargers,200,114.4,ok
+1796112750.015,POST,/api/reservation/reservations [POST],201,291.7,ok
+1796112750.015,GET,/api/station/stations/[id]/chargers,200,93.1,ok
+1796112750.099,GET,/api/station/stations/[id]/chargers,200,136.4,ok
+1796112750.101,GET,/api/station/stations/[id]/chargers,200,176.8,ok
+1796112750.109,POST,/api/reservation/reservations [POST],201,371.8,ok
+1796112750.110,GET,/api/reservation/reservations,200,187.0,ok
+1796112750.110,POST,/api/queue/queues/[station_id]/join,201,71.0,ok
+1796112750.202,POST,/api/reservation/reservations [POST],201,2184.8,ok
+1796112750.203,POST,/api/queue/queues/[station_id]/join,201,69.8,ok
+1796112750.206,POST,/api/queue/queues/[station_id]/join,201,165.0,ok
+1796112750.209,POST,/api/reservation/reservations [POST],201,144.0,ok
+1796112750.263,GET,/api/station/stations/[id]/chargers,200,134.2,ok
+1796112750.267,GET,/api/station/stations/[id]/chargers,200,136.6,ok
+1796112750.270,GET,/api/station/stations/[id]/chargers,200,137.7,ok
+1796112750.303,POST,/api/reservation/reservations [POST],201,2098.2,ok
+1796112750.304,GET,/api/station/stations/[id]/chargers,200,158.8,ok
+1796112750.305,POST,/api/reservation/reservations [POST],201,2259.1,ok
+1796112750.307,POST,/api/reservation/reservations [POST],201,2297.1,ok
+1796112750.309,POST,/api/reservation/reservations [POST],201,1957.7,ok
+1796112750.314,POST,/api/reservation/reservations [POST],201,2287.4,ok
+1796112750.363,POST,/api/reservation/reservations [POST],201,2346.2,ok
+1796112750.375,POST,/api/reservation/reservations [POST],201,2350.7,ok
+1796112750.376,POST,/api/reservation/reservations [POST],201,2363.6,ok
+1796112750.405,GET,/api/reservation/reservations,200,97.6,ok
+1796112750.406,GET,/api/queue/queues/[station_id],200,100.6,ok
+1796112750.407,POST,/api/reservation/reservations [POST],201,2391.6,ok
+1796112750.463,GET,/api/station/stations/[id]/chargers,200,227.3,ok
+1796112750.473,GET,/api/station/stations/[id]/chargers,200,235.9,ok
+1796112750.506,GET,/api/reservation/reservations,200,86.3,ok
+1796112750.507,GET,/api/station/stations/[id]/chargers,200,208.3,ok
+1796112750.508,GET,/api/station/stations/[id]/chargers,200,273.3,ok
+1796112750.564,POST,/api/queue/queues/[station_id]/join,201,236.2,ok
+1796112750.566,GET,/api/station/stations/[id]/chargers,200,236.2,ok
+1796112750.601,GET,/api/reservation/reservations,200,63.9,ok
+1796112750.601,POST,/api/queue/queues/[station_id]/join,201,202.7,ok
+1796112750.604,GET,/api/station/stations/[id]/chargers,200,272.3,ok
+1796112750.605,GET,/api/queue/queues/[station_id],200,153.8,ok
+1796112750.605,GET,/api/queue/queues/[station_id],200,251.0,ok
+1796112750.666,GET,/api/station/stations/[id]/chargers,200,309.5,ok
+1796112750.705,GET,/api/station/stations/[id]/chargers,200,287.7,ok
+1796112750.707,DELETE,/api/queue/queues/[station_id]/leave,200,55.6,ok
+1796112750.769,POST,/api/reservation/reservations [POST],201,1098.7,ok
+1796112750.802,DELETE,/api/queue/queues/[station_id]/leave,200,174.8,ok
+1796112750.802,PATCH,/api/station/chargers/[id]/status,200,402.5,ok
+1796112750.804,GET,/api/station/stations/[id]/chargers,200,302.6,ok
+1796112750.804,GET,/api/station/stations/[id]/chargers,200,249.2,ok
+1796112750.804,PATCH,/api/reservation/reservations/[id]/status,200,119.5,ok
+1796112750.807,POST,/api/reservation/reservations [POST],201,451.5,ok
+1796112750.864,GET,/api/station/stations/[id]/chargers,200,261.3,ok
+1796112750.906,GET,/api/station/stations/[id]/chargers,200,253.8,ok
+1796112750.907,GET,/api/station/stations/[id]/chargers,200,305.1,ok
+1796112750.908,GET,/api/station/stations/[id]/chargers,200,280.5,ok
+1796112750.908,PATCH,/api/station/chargers/[id]/status,200,370.5,ok
+1796112750.910,PATCH,/api/station/chargers/[id]/status,200,407.3,ok
+1796112750.911,PATCH,/api/station/chargers/[id]/status,200,258.9,ok
+1796112750.911,GET,/api/station/stations/[id]/chargers,200,156.3,ok
+1796112751.003,GET,/api/queue/queues/[station_id],200,64.9,ok
+1796112751.065,GET,/api/station/stations/[id]/chargers,200,228.6,ok
+1796112751.102,DELETE,/api/queue/queues/[station_id]/leave,200,198.3,ok
+1796112751.105,GET,/api/station/stations/[id]/chargers,200,176.3,ok
+1796112751.105,GET,/api/station/stations/[id]/chargers,200,242.8,ok
+1796112751.105,GET,/api/station/stations/[id]/chargers,200,259.4,ok
+1796112751.105,POST,/api/reservation/reservations [POST],201,871.1,ok
+1796112751.105,POST,/api/reservation/reservations [POST],201,682.5,ok
+1796112751.105,GET,/api/reservation/reservations,200,288.7,ok
+1796112751.161,GET,/api/station/stations/[id]/chargers,200,322.2,ok
+1796112751.170,GET,/api/station/stations/[id]/chargers,200,246.9,ok
+1796112751.201,DELETE,/api/queue/queues/[station_id]/leave,200,274.1,ok
+1796112751.204,GET,/api/station/stations/[id]/chargers,200,244.1,ok
+1796112751.264,POST,/api/reservation/reservations [POST],201,470.4,ok
+1796112751.303,POST,/api/reservation/reservations [POST],201,571.2,ok
+1796112751.305,PATCH,/api/station/chargers/[id]/status,200,264.8,ok
+1796112751.361,GET,/api/station/stations/[id]/chargers,200,209.5,ok
+1796112751.366,GET,/api/station/stations/[id]/chargers,200,228.8,ok
+1796112751.368,GET,/api/station/stations/[id]/chargers,200,266.1,ok
+1796112751.401,GET,/api/station/stations/[id]/chargers,200,204.4,ok
+1796112751.404,GET,/api/station/stations/[id]/chargers,200,249.2,ok
+1796112751.413,GET,/api/reservation/reservations,200,11.3,ok
+1796112751.461,GET,/api/station/stations/[id]/chargers,200,344.6,ok
+1796112751.501,GET,/api/queue/queues/[station_id],200,31.4,ok
+1796112751.503,GET,/api/station/stations/[id]/chargers,200,262.0,ok
+1796112751.505,GET,/api/station/stations/[id]/chargers,200,117.0,ok
+1796112751.601,GET,/api/queue/queues/[station_id],200,51.6,ok
+1796112751.603,GET,/api/station/stations/[id]/chargers,200,150.8,ok
+1796112751.604,GET,/api/station/stations/[id]/chargers,200,181.9,ok
+1796112751.604,POST,/api/reservation/reservations [POST],201,275.2,ok
+1796112751.604,GET,/api/station/stations/[id]/chargers,200,155.0,ok
+1796112751.607,POST,/api/queue/queues/[station_id]/join,201,456.0,ok
+1796112751.607,DELETE,/api/queue/queues/[station_id]/leave,200,305.4,ok
+1796112751.703,GET,/api/station/stations/[id]/chargers,200,151.7,ok
+1796112751.704,POST,/api/queue/queues/[station_id]/join,201,376.1,ok
+1796112751.705,POST,/api/reservation/reservations [POST],201,867.2,ok
+1796112751.707,GET,/api/station/stations/[id]/chargers,200,166.1,ok
+1796112751.707,POST,/api/reservation/reservations [POST],201,771.3,ok
+1796112751.763,GET,/api/station/stations/[id]/chargers,200,139.8,ok
+1796112751.803,GET,/api/station/stations/[id]/chargers,200,166.7,ok
+1796112751.805,DELETE,/api/queue/queues/[station_id]/leave,200,59.7,ok
+1796112751.805,GET,/api/station/stations/[id]/chargers,200,166.9,ok
+1796112751.861,GET,/api/station/stations/[id]/chargers,200,195.2,ok
+1796112751.863,GET,/api/station/stations/[id]/chargers,200,223.0,ok
+1796112751.898,PATCH,/api/station/chargers/[id]/status,200,260.5,ok
+1796112751.905,GET,/api/station/stations/[id]/chargers,200,159.8,ok
+1796112751.905,GET,/api/station/stations/[id]/chargers,200,162.3,ok
+1796112751.940,GET,/api/reservation/reservations,200,11.4,ok
+1796112751.971,PATCH,/api/reservation/reservations/[id]/status,200,742.9,ok
+1796112751.973,GET,/api/reservation/reservations,200,488.6,ok
+1796112751.974,POST,/api/reservation/reservations [POST],201,846.9,ok
+1796112751.975,POST,/api/reservation/reservations [POST],201,1034.6,ok
+1796112752.009,GET,/api/station/stations/[id]/chargers,200,253.5,ok
+1796112752.011,GET,/api/station/stations/[id]/chargers,200,180.6,ok
+1796112752.100,GET,/api/station/stations/[id]/chargers,200,260.7,ok
+1796112752.106,GET,/api/queue/queues/[station_id],200,311.6,ok
+1796112752.107,GET,/api/queue/queues/[station_id],200,278.2,ok
+1796112752.199,GET,/api/queue/queues/[station_id],200,312.4,ok
+1796112752.311,PATCH,/api/reservation/reservations/[id]/status,200,290.1,ok
+1796112752.313,GET,/api/station/stations/[id]/chargers,200,305.4,ok
+1796112752.365,PATCH,/api/reservation/reservations/[id]/status,200,713.9,ok
+1796112752.369,POST,/api/reservation/reservations [POST],201,1216.4,ok
+1796112752.372,POST,/api/reservation/reservations [POST],201,616.1,ok
+1796112752.382,GET,/api/reservation/reservations,200,468.2,ok
+1796112752.505,PATCH,/api/station/chargers/[id]/status,200,343.7,ok
+1796112752.625,PATCH,/api/reservation/reservations/[id]/status,200,569.0,ok
+1796112752.626,POST,/api/queue/queues/[station_id]/join,201,217.8,ok
+1796112752.630,POST,/api/reservation/reservations [POST],201,668.9,ok
+1796112752.707,GET,/api/station/stations/[id]/chargers,200,296.4,ok
+1796112752.784,POST,/api/queue/queues/[station_id]/join,201,777.5,ok
+1796112752.784,POST,/api/queue/queues/[station_id]/join,201,744.3,ok
+1796112752.788,POST,/api/queue/queues/[station_id]/join,201,658.2,ok
+1796112752.804,GET,/api/station/stations/[id]/chargers,200,421.2,ok
+1796112752.836,POST,/api/reservation/reservations [POST],201,873.9,ok
+1796112752.838,POST,/api/reservation/reservations [POST],201,1632.3,ok
+1796112752.911,PATCH,/api/station/chargers/[id]/status,200,545.1,ok
+1796112753.148,GET,/api/station/stations/[id]/chargers,200,474.4,ok
+1796112753.183,PATCH,/api/reservation/reservations/[id]/status,200,745.1,ok
+1796112753.184,POST,/api/reservation/reservations [POST],201,961.8,ok
+1796112753.203,POST,/api/queue/queues/[station_id]/join,201,869.9,ok
+1796112753.205,POST,/api/queue/queues/[station_id]/join,201,1059.0,ok
+1796112753.212,POST,/api/queue/queues/[station_id]/join,201,555.6,ok
+1796112753.309,GET,/api/reservation/reservations,200,653.7,ok
+1796112753.310,DELETE,/api/queue/queues/[station_id]/leave,200,487.4,ok
+1796112753.331,GET,/api/reservation/reservations,200,1336.4,ok
+1796112753.333,POST,/api/reservation/reservations [POST],201,1392.1,ok
+1796112753.519,DELETE,/api/queue/queues/[station_id]/leave,200,697.8,ok
+1796112753.520,POST,/api/queue/queues/[station_id]/join,201,323.5,ok
+1796112753.524,GET,/api/queue/queues/[station_id],200,803.1,ok
+1796112753.582,PATCH,/api/reservation/reservations/[id]/status,200,760.3,ok
+1796112753.680,GET,/api/station/stations/[id]/chargers,200,815.7,ok
+1796112753.681,DELETE,/api/queue/queues/[station_id]/leave,200,131.7,ok
+1796112753.682,GET,/api/station/stations/[id]/chargers,200,461.5,ok
+1796112753.688,DELETE,/api/queue/queues/[station_id]/leave,200,459.0,ok
+1796112753.690,GET,/api/station/stations/[id]/chargers,200,740.2,ok
+1796112753.721,PATCH,/api/station/chargers/[id]/status,200,512.2,ok
+1796112753.780,GET,/api/station/stations/[id]/chargers,200,534.3,ok
+1796112753.816,DELETE,/api/queue/queues/[station_id]/leave,200,66.6,ok
+1796112753.865,POST,/api/queue/queues/[station_id]/join,201,149.0,ok
+1796112753.904,GET,/api/station/stations/[id]/chargers,200,573.1,ok
+1796112753.965,GET,/api/station/stations/[id]/chargers,200,721.6,ok
+1796112754.017,GET,/api/station/stations/[id]/chargers,200,385.9,ok
+1796112754.063,POST,/api/reservation/reservations [POST],201,1518.7,ok
+1796112754.065,GET,/api/station/stations/[id]/chargers,200,711.9,ok
+1796112754.099,PATCH,/api/station/chargers/[id]/status,200,730.1,ok
+1796112754.107,GET,/api/reservation/reservations,200,528.9,ok
+1796112754.110,POST,/api/reservation/reservations [POST],201,740.9,ok
+1796112754.114,POST,/api/reservation/reservations [POST],201,1309.5,ok
+1796112754.203,GET,/api/station/stations/[id]/chargers,200,485.8,ok
+1796112754.262,GET,/api/station/stations/[id]/chargers,200,539.3,ok
+1796112754.302,GET,/api/station/stations/[id]/chargers,200,495.1,ok
+1796112754.462,PATCH,/api/station/chargers/[id]/status,200,740.1,ok
+1796112754.463,GET,/api/station/stations/[id]/chargers,200,558.6,ok
+1796112754.471,POST,/api/reservation/reservations [POST],201,1605.8,ok
+1796112754.473,DELETE,/api/queue/queues/[station_id]/leave,200,528.9,ok
+1796112754.500,GET,/api/station/stations/[id]/chargers,200,645.6,ok
+1796112754.503,GET,/api/station/stations/[id]/chargers,200,402.3,ok
+1796112754.563,POST,/api/reservation/reservations [POST],201,830.6,ok
+1796112754.597,GET,/api/station/stations/[id]/chargers,200,458.9,ok
+1796112754.601,DELETE,/api/queue/queues/[station_id]/leave,200,547.3,ok
+1796112754.603,GET,/api/queue/queues/[station_id],200,475.9,ok
+1796112754.604,GET,/api/station/stations/[id]/chargers,200,463.8,ok
+1796112754.604,GET,/api/queue/queues/[station_id],200,530.6,ok
+1796112754.705,GET,/api/station/stations/[id]/chargers,200,220.1,ok
+1796112754.705,POST,/api/queue/queues/[station_id]/join,201,57.4,ok
+1796112754.798,GET,/api/station/stations/[id]/chargers,200,151.4,ok
+1796112754.801,POST,/api/reservation/reservations [POST],201,1249.0,ok
+1796112754.803,GET,/api/station/stations/[id]/chargers,200,155.8,ok
+1796112754.902,POST,/api/reservation/reservations [POST],201,891.6,ok
+1796112754.915,GET,/api/station/stations/[id]/chargers,200,194.4,ok
+1796112754.916,PATCH,/api/reservation/reservations/[id]/status,200,399.8,ok
+1796112754.918,GET,/api/reservation/reservations,200,398.3,ok
+1796112755.001,GET,/api/reservation/reservations,200,31.7,ok
+1796112755.003,GET,/api/station/stations/[id]/chargers,200,185.6,ok
+1796112755.005,POST,/api/reservation/reservations [POST],201,441.6,ok
+1796112755.008,POST,/api/reservation/reservations [POST],201,661.5,ok
+1796112755.102,GET,/api/station/stations/[id]/chargers,200,268.2,ok
+1796112755.107,GET,/api/station/stations/[id]/chargers,200,189.0,ok
+1796112755.201,GET,/api/station/stations/[id]/chargers,200,265.3,ok
+1796112755.203,POST,/api/reservation/reservations [POST],201,369.8,ok
+1796112755.207,GET,/api/station/stations/[id]/chargers,200,271.1,ok
+1796112755.207,GET,/api/station/stations/[id]/chargers,200,170.5,ok
+1796112755.300,GET,/api/station/stations/[id]/chargers,200,244.7,ok
+1796112755.306,GET,/api/queue/queues/[station_id],200,48.5,ok
+1796112755.364,GET,/api/reservation/reservations,200,35.2,ok
+1796112755.400,POST,/api/reservation/reservations [POST],201,262.6,ok
+1796112755.401,POST,/api/queue/queues/[station_id]/join,201,1263.7,ok
+1796112755.407,GET,/api/station/stations/[id]/chargers,200,148.7,ok
+1796112755.410,GET,/api/station/stations/[id]/chargers,200,150.4,ok
+1796112755.412,POST,/api/queue/queues/[station_id]/join,201,1156.4,ok
+1796112755.413,DELETE,/api/queue/queues/[station_id]/leave,200,1111.6,ok
+1796112755.417,POST,/api/queue/queues/[station_id]/join,201,902.3,ok
+1796112755.417,GET,/api/queue/queues/[station_id],200,830.1,ok
+1796112755.419,POST,/api/queue/queues/[station_id]/join,201,919.2,ok
+1796112755.419,POST,/api/queue/queues/[station_id]/join,201,792.3,ok
+1796112755.498,GET,/api/station/stations/[id]/chargers,200,168.7,ok
+1796112755.501,DELETE,/api/queue/queues/[station_id]/leave,200,51.1,ok
+1796112755.510,DELETE,/api/queue/queues/[station_id]/leave,200,766.9,ok
+1796112755.514,POST,/api/queue/queues/[station_id]/join,201,884.3,ok
+1796112755.516,POST,/api/queue/queues/[station_id]/join,201,460.6,ok
+1796112755.516,POST,/api/queue/queues/[station_id]/join,201,462.3,ok
+1796112755.599,GET,/api/station/stations/[id]/chargers,200,141.2,ok
+1796112755.603,GET,/api/station/stations/[id]/chargers,200,150.5,ok
+1796112755.606,GET,/api/station/stations/[id]/chargers,200,146.7,ok
+1796112755.606,GET,/api/queue/queues/[station_id],200,40.2,ok
+1796112755.608,DELETE,/api/queue/queues/[station_id]/leave,200,383.8,ok
+1796112755.609,GET,/api/station/stations/[id]/chargers,200,176.8,ok
+1796112755.610,POST,/api/reservation/reservations [POST],201,448.9,ok
+1796112755.703,GET,/api/station/stations/[id]/chargers,200,241.6,ok
+1796112755.714,GET,/api/station/stations/[id]/chargers,200,256.5,ok
+1796112755.714,GET,/api/reservation/reservations,200,264.9,ok
+1796112755.715,GET,/api/reservation/reservations,200,198.5,ok
+1796112755.763,GET,/api/station/stations/[id]/chargers,200,310.9,ok
+1796112755.807,GET,/api/station/stations/[id]/chargers,200,239.8,ok
+1796112755.866,GET,/api/station/stations/[id]/chargers,200,234.1,ok
+1796112755.901,GET,/api/station/stations/[id]/chargers,200,260.3,ok
+1796112755.901,GET,/api/station/stations/[id]/chargers,200,269.6,ok
+1796112755.965,POST,/api/queue/queues/[station_id]/join,201,228.7,ok
+1796112756.004,GET,/api/station/stations/[id]/chargers,200,354.7,ok
+1796112756.006,DELETE,/api/queue/queues/[station_id]/leave,200,85.6,ok
+1796112756.007,GET,/api/station/stations/[id]/chargers,200,287.1,ok
+1796112756.103,POST,/api/queue/queues/[station_id]/join,201,184.8,ok
+1796112756.105,GET,/api/queue/queues/[station_id],200,341.2,ok
+1796112756.198,GET,/api/reservation/reservations,200,581.6,ok
+1796112756.199,GET,/api/reservation/reservations,200,648.6,ok
+1796112756.200,GET,/api/station/stations/[id]/chargers,200,158.2,ok
+1796112756.202,GET,/api/station/stations/[id]/chargers,200,142.9,ok
+1796112756.205,GET,/api/station/stations/[id]/chargers,200,160.7,ok
+1796112756.263,POST,/api/reservation/reservations [POST],201,629.8,ok
+1796112756.265,POST,/api/reservation/reservations [POST],201,857.7,ok
+1796112756.272,POST,/api/reservation/reservations [POST],201,736.9,ok
+1796112756.272,PATCH,/api/reservation/reservations/[id]/status,200,331.1,ok
+1796112756.302,POST,/api/queue/queues/[station_id]/join,201,149.4,ok
+1796112756.312,GET,/api/queue/queues/[station_id],200,89.5,ok
+1796112756.399,POST,/api/reservation/reservations [POST],201,606.2,ok
+1796112756.402,GET,/api/queue/queues/[station_id],200,162.8,ok
+1796112756.406,GET,/api/station/stations/[id]/chargers,200,158.0,ok
+1796112756.410,GET,/api/station/stations/[id]/chargers,200,123.5,ok
+1796112756.502,PATCH,/api/station/chargers/[id]/status,200,263.6,ok
+1796112756.507,GET,/api/station/stations/[id]/chargers,200,190.1,ok
+1796112756.508,DELETE,/api/queue/queues/[station_id]/leave,200,154.5,ok
+1796112756.514,GET,/api/station/stations/[id]/chargers,200,226.5,ok
+1796112756.561,GET,/api/station/stations/[id]/chargers,200,249.4,ok
+1796112756.564,GET,/api/queue/queues/[station_id],200,151.7,ok
+1796112756.598,GET,/api/queue/queues/[station_id],200,50.0,ok
+1796112756.604,PATCH,/api/station/chargers/[id]/status,200,183.1,ok
+1796112756.607,GET,/api/reservation/reservations,200,169.2,ok
+1796112756.609,POST,/api/reservation/reservations [POST],201,1157.9,ok
+1796112756.612,POST,/api/reservation/reservations [POST],201,387.7,ok
+1796112756.614,GET,/api/reservation/reservations,200,866.0,ok
+1796112756.663,GET,/api/reservation/reservations,200,11.5,ok
+1796112756.708,GET,/api/station/stations/[id]/chargers,200,184.1,ok
+1796112756.798,GET,/api/station/stations/[id]/chargers,200,183.6,ok
+1796112756.799,GET,/api/station/stations/[id]/chargers,200,177.1,ok
+1796112756.802,GET,/api/station/stations/[id]/chargers,200,177.4,ok
+1796112756.806,GET,/api/station/stations/[id]/chargers,200,141.9,ok
+1796112756.807,GET,/api/queue/queues/[station_id],200,168.4,ok
+1796112756.807,POST,/api/reservation/reservations [POST],201,1168.5,ok
+1796112756.807,POST,/api/reservation/reservations [POST],201,945.4,ok
+1796112756.809,POST,/api/reservation/reservations [POST],201,1258.2,ok
+1796112756.811,GET,/api/reservation/reservations,200,479.0,ok
+1796112756.899,GET,/api/queue/queues/[station_id],200,60.8,ok
+1796112756.899,GET,/api/station/stations/[id]/chargers,200,196.9,ok
+1796112756.901,POST,/api/queue/queues/[station_id]/join,201,250.1,ok
+1796112756.904,GET,/api/reservation/reservations,200,768.5,ok
+1796112756.906,GET,/api/station/stations/[id]/chargers,200,151.4,ok
+1796112756.908,POST,/api/reservation/reservations [POST],201,890.7,ok
+1796112756.910,GET,/api/reservation/reservations,200,464.4,ok
+1796112756.998,POST,/api/reservation/reservations [POST],409,435.9,conflict
+1796112757.002,GET,/api/station/stations/[id]/chargers,200,147.4,ok
+1796112757.004,GET,/api/station/stations/[id]/chargers,200,165.5,ok
+1796112757.005,GET,/api/station/stations/[id]/chargers,200,159.6,ok
+1796112757.021,POST,/api/reservation/reservations [POST],201,430.5,ok
+1796112757.102,DELETE,/api/queue/queues/[station_id]/leave,200,45.6,ok
+1796112757.103,DELETE,/api/queue/queues/[station_id]/leave,200,62.7,ok
+1796112757.103,GET,/api/station/stations/[id]/chargers,200,157.4,ok
+1796112757.104,GET,/api/station/stations/[id]/chargers,200,182.3,ok
+1796112757.109,PATCH,/api/station/chargers/[id]/status,200,164.0,ok
+1796112757.162,GET,/api/station/stations/[id]/chargers,200,202.4,ok
+1796112757.165,POST,/api/reservation/reservations [POST],201,603.1,ok
+1796112757.198,GET,/api/reservation/reservations,200,75.0,ok
+1796112757.198,GET,/api/station/stations/[id]/chargers,200,241.2,ok
+1796112757.201,POST,/api/queue/queues/[station_id]/join,201,18.6,ok
+1796112757.204,GET,/api/station/stations/[id]/chargers,200,177.2,ok
+1796112757.205,GET,/api/station/stations/[id]/chargers,200,187.6,ok
+1796112757.207,POST,/api/reservation/reservations [POST],201,360.4,ok
+1796112757.255,GET,/api/queue/queues/[station_id],200,13.1,ok
+1796112757.301,POST,/api/reservation/reservations [POST],201,354.4,ok
+1796112757.398,GET,/api/station/stations/[id]/chargers,200,205.8,ok
+1796112757.497,GET,/api/station/stations/[id]/chargers,200,279.4,ok
+1796112757.502,GET,/api/queue/queues/[station_id],200,55.0,ok
+1796112757.502,GET,/api/station/stations/[id]/chargers,200,253.3,ok
+1796112757.505,POST,/api/reservation/reservations [POST],201,356.3,ok
+1796112757.509,POST,/api/reservation/reservations [POST],201,697.9,ok
+1796112757.511,GET,/api/station/stations/[id]/chargers,200,268.7,ok
+1796112757.562,GET,/api/station/stations/[id]/chargers,200,316.2,ok
+1796112757.562,GET,/api/station/stations/[id]/chargers,200,230.4,ok
+1796112757.564,GET,/api/queue/queues/[station_id],200,17.1,ok
+1796112757.576,POST,/api/reservation/reservations [POST],201,437.3,ok
+1796112757.600,DELETE,/api/queue/queues/[station_id]/leave,200,51.0,ok
+1796112757.606,GET,/api/queue/queues/[station_id],200,14.2,ok
+1796112757.613,GET,/api/station/stations/[id]/chargers,200,60.6,ok
+1796112757.666,GET,/api/reservation/reservations,200,525.5,ok
+1796112757.671,POST,/api/reservation/reservations [POST],201,429.2,ok
+1796112757.712,GET,/api/reservation/reservations,200,421.5,ok
+1796112757.714,GET,/api/reservation/reservations,200,566.6,ok
+1796112757.771,PATCH,/api/reservation/reservations/[id]/status,200,170.5,ok
+1796112757.801,GET,/api/station/stations/[id]/chargers,200,143.2,ok
+1796112757.811,POST,/api/reservation/reservations [POST],201,973.7,ok
+1796112757.813,POST,/api/reservation/reservations [POST],201,787.3,ok
+1796112757.813,DELETE,/api/queue/queues/[station_id]/leave,200,72.4,ok
+1796112757.815,POST,/api/reservation/reservations [POST],201,872.0,ok
+1796112757.818,POST,/api/reservation/reservations [POST],201,963.7,ok
+1796112757.863,GET,/api/reservation/reservations,200,269.5,ok
+1796112757.864,GET,/api/queue/queues/[station_id],200,12.1,ok
+1796112757.899,GET,/api/reservation/reservations,200,66.4,ok
+1796112757.902,GET,/api/queue/queues/[station_id],200,100.1,ok
+1796112757.907,POST,/api/queue/queues/[station_id]/join,201,166.1,ok
+1796112757.940,POST,/api/reservation/reservations [POST],201,1088.3,ok
+1796112758.003,GET,/api/reservation/reservations,200,47.1,ok
+1796112758.005,GET,/api/station/stations/[id]/chargers,200,169.4,ok
+1796112758.102,GET,/api/station/stations/[id]/chargers,200,218.3,ok
+1796112758.103,GET,/api/station/stations/[id]/chargers,200,251.1,ok
+1796112758.205,GET,/api/station/stations/[id]/chargers,200,185.1,ok
+1796112758.207,GET,/api/station/stations/[id]/chargers,200,319.6,ok
+1796112758.208,POST,/api/reservation/reservations [POST],409,372.6,conflict
+1796112758.210,PATCH,/api/station/chargers/[id]/status,200,287.7,ok
+1796112758.211,GET,/api/station/stations/[id]/chargers,200,274.9,ok
+1796112758.265,POST,/api/reservation/reservations [POST],201,719.5,ok
+1796112758.306,GET,/api/queue/queues/[station_id],200,64.8,ok
+1796112758.363,DELETE,/api/queue/queues/[station_id]/leave,200,239.4,ok
+1796112758.401,PATCH,/api/station/chargers/[id]/status,200,463.4,ok
+1796112758.402,PATCH,/api/station/chargers/[id]/status,200,336.6,ok
+1796112758.411,GET,/api/station/stations/[id]/chargers,200,168.2,ok
+1796112758.563,PATCH,/api/reservation/reservations/[id]/status,200,318.9,ok
+1796112758.564,PATCH,/api/reservation/reservations/[id]/status,200,318.3,ok
+1796112758.566,GET,/api/station/stations/[id]/chargers,200,123.4,ok
+1796112758.601,POST,/api/reservation/reservations [POST],201,462.0,ok
+1796112758.605,GET,/api/station/stations/[id]/chargers,200,194.8,ok
+1796112758.611,POST,/api/reservation/reservations [POST],201,776.3,ok
+1796112758.612,POST,/api/reservation/reservations [POST],201,321.0,ok
+1796112758.660,GET,/api/station/stations/[id]/chargers,200,216.2,ok
+1796112758.703,GET,/api/station/stations/[id]/chargers,200,257.1,ok
+1796112758.703,POST,/api/queue/queues/[station_id]/join,201,64.6,ok
+1796112758.707,POST,/api/queue/queues/[station_id]/join,201,76.5,ok
+1796112758.798,GET,/api/station/stations/[id]/chargers,200,162.2,ok
+1796112758.801,PATCH,/api/reservation/reservations/[id]/status,200,200.4,ok
+1796112758.803,GET,/api/station/stations/[id]/chargers,200,106.1,ok
+1796112758.804,GET,/api/station/stations/[id]/chargers,200,62.2,ok
+1796112758.804,DELETE,/api/queue/queues/[station_id]/leave,200,38.6,ok
+1796112758.804,PATCH,/api/reservation/reservations/[id]/status,200,1106.7,ok
+1796112758.808,GET,/api/reservation/reservations,200,160.3,ok
+1796112758.812,POST,/api/reservation/reservations [POST],409,1264.0,conflict
+1796112758.813,POST,/api/reservation/reservations [POST],201,1115.0,ok
+1796112758.817,POST,/api/reservation/reservations [POST],201,1190.6,ok
+1796112758.818,GET,/api/reservation/reservations,200,454.5,ok
+1796112758.818,GET,/api/reservation/reservations,200,570.8,ok
+1796112758.862,GET,/api/reservation/reservations,200,28.7,ok
+1796112758.865,POST,/api/reservation/reservations [POST],201,1241.3,ok
+1796112758.898,POST,/api/reservation/reservations [POST],201,1253.2,ok
+1796112758.902,POST,/api/reservation/reservations [POST],201,316.2,ok
+1796112758.904,PATCH,/api/station/chargers/[id]/status,200,151.9,ok
+1796112758.904,GET,/api/station/stations/[id]/chargers,200,73.4,ok
+1796112758.904,POST,/api/reservation/reservations [POST],201,1353.2,ok
+1796112758.907,POST,/api/reservation/reservations [POST],201,320.4,ok
+1796112759.006,DELETE,/api/queue/queues/[station_id]/leave,200,175.3,ok
+1796112759.063,GET,/api/station/stations/[id]/chargers,200,195.6,ok
+1796112759.099,GET,/api/station/stations/[id]/chargers,200,263.3,ok
+1796112759.101,GET,/api/queue/queues/[station_id],200,171.4,ok
+1796112759.101,GET,/api/station/stations/[id]/chargers,200,239.3,ok
+1796112759.107,GET,/api/station/stations/[id]/chargers,200,240.7,ok
+1796112759.109,GET,/api/station/stations/[id]/chargers,200,177.9,ok
+1796112759.110,DELETE,/api/queue/queues/[station_id]/leave,200,191.5,ok
+1796112759.111,POST,/api/reservation/reservations [POST],201,280.3,ok
+1796112759.112,POST,/api/queue/queues/[station_id]/join,201,248.6,ok
+1796112759.202,GET,/api/station/stations/[id]/chargers,200,293.6,ok
+1796112759.260,DELETE,/api/queue/queues/[station_id]/leave,200,148.6,ok
+1796112759.262,GET,/api/queue/queues/[station_id],200,304.1,ok
+1796112759.304,GET,/api/station/stations/[id]/chargers,200,150.3,ok
+1796112759.306,GET,/api/station/stations/[id]/chargers,200,167.8,ok
+1796112759.309,GET,/api/station/stations/[id]/chargers,200,269.0,ok
+1796112759.405,GET,/api/station/stations/[id]/chargers,200,251.8,ok
+1796112759.409,POST,/api/reservation/reservations [POST],201,572.0,ok
+1796112759.506,GET,/api/station/stations/[id]/chargers,200,215.5,ok
+1796112759.508,GET,/api/queue/queues/[station_id],200,355.0,ok
+1796112759.509,GET,/api/station/stations/[id]/chargers,200,263.5,ok
+1796112759.509,POST,/api/queue/queues/[station_id]/join,201,371.9,ok
+1796112759.510,POST,/api/queue/queues/[station_id]/join,201,203.8,ok
+1796112759.601,GET,/api/station/stations/[id]/chargers,200,238.2,ok
+1796112759.605,GET,/api/station/stations/[id]/chargers,200,277.5,ok
+1796112759.616,POST,/api/queue/queues/[station_id]/join,201,296.3,ok
+1796112759.668,POST,/api/queue/queues/[station_id]/join,201,146.9,ok
+1796112759.669,POST,/api/reservation/reservations [POST],201,752.6,ok
+1796112759.679,POST,/api/reservation/reservations [POST],201,527.1,ok
+1796112759.683,POST,/api/reservation/reservations [POST],201,736.7,ok
+1796112759.703,GET,/api/station/stations/[id]/chargers,200,149.5,ok
+1796112759.708,GET,/api/station/stations/[id]/chargers,200,189.7,ok
+1796112759.714,GET,/api/queue/queues/[station_id],200,158.5,ok
+1796112759.722,GET,/api/station/stations/[id]/chargers,200,285.7,ok
+1796112759.726,POST,/api/reservation/reservations [POST],201,886.0,ok
+1796112759.730,POST,/api/reservation/reservations [POST],201,886.7,ok
+1796112759.730,POST,/api/reservation/reservations [POST],201,570.1,ok
+1796112759.731,GET,/api/reservation/reservations,200,213.2,ok
+1796112759.770,POST,/api/reservation/reservations [POST],201,681.9,ok
+1796112759.801,POST,/api/reservation/reservations [POST],201,856.3,ok
+1796112759.861,PATCH,/api/reservation/reservations/[id]/status,200,402.3,ok
+1796112759.864,GET,/api/station/stations/[id]/chargers,200,215.9,ok
+1796112759.903,GET,/api/reservation/reservations,200,29.0,ok
+1796112759.903,GET,/api/station/stations/[id]/chargers,200,254.7,ok
+1796112759.905,GET,/api/reservation/reservations,200,109.9,ok
+1796112759.907,PATCH,/api/reservation/reservations/[id]/status,200,197.8,ok
+1796112760.006,GET,/api/station/stations/[id]/chargers,200,301.2,ok
+1796112760.011,GET,/api/queue/queues/[station_id],200,266.4,ok
+1796112760.016,GET,/api/station/stations/[id]/chargers,200,248.4,ok
+1796112760.017,GET,/api/station/stations/[id]/chargers,200,245.8,ok
+1796112760.018,GET,/api/queue/queues/[station_id],200,275.5,ok
+1796112760.065,GET,/api/station/stations/[id]/chargers,200,111.0,ok
+1796112760.102,GET,/api/station/stations/[id]/chargers,200,163.6,ok
+1796112760.199,POST,/api/reservation/reservations [POST],201,552.6,ok
+1796112760.202,GET,/api/station/stations/[id]/chargers,200,176.0,ok
+1796112760.205,GET,/api/station/stations/[id]/chargers,200,149.2,ok
+1796112760.206,GET,/api/reservation/reservations,200,78.6,ok
+1796112760.210,GET,/api/station/stations/[id]/chargers,200,121.6,ok
+1796112760.299,DELETE,/api/queue/queues/[station_id]/leave,200,581.7,ok
+1796112760.312,DELETE,/api/queue/queues/[station_id]/leave,200,394.8,ok
+1796112760.315,POST,/api/queue/queues/[station_id]/join,201,558.5,ok
+1796112760.316,DELETE,/api/queue/queues/[station_id]/leave,200,396.9,ok
+1796112760.322,GET,/api/queue/queues/[station_id],200,281.9,ok
+1796112760.357,DELETE,/api/queue/queues/[station_id]/leave,200,15.1,ok
+1796112760.366,DELETE,/api/queue/queues/[station_id]/leave,200,651.0,ok
+1796112760.369,DELETE,/api/queue/queues/[station_id]/leave,200,637.5,ok
+1796112760.380,GET,/api/queue/queues/[station_id],200,534.1,ok
+1796112760.381,DELETE,/api/queue/queues/[station_id]/leave,200,614.2,ok
+1796112760.381,GET,/api/queue/queues/[station_id],200,610.0,ok
+1796112760.401,GET,/api/station/stations/[id]/chargers,200,168.6,ok
+1796112760.504,GET,/api/station/stations/[id]/chargers,200,234.0,ok
+1796112760.563,GET,/api/station/stations/[id]/chargers,200,219.9,ok
+1796112760.599,GET,/api/station/stations/[id]/chargers,200,242.5,ok
+1796112760.604,GET,/api/reservation/reservations,200,201.6,ok
+1796112760.606,PATCH,/api/station/chargers/[id]/status,200,205.2,ok
+1796112760.665,PATCH,/api/reservation/reservations/[id]/status,200,261.5,ok
+1796112760.700,GET,/api/queue/queues/[station_id],200,659.4,ok
+1796112760.703,DELETE,/api/queue/queues/[station_id]/leave,200,773.2,ok
+1796112760.705,GET,/api/station/stations/[id]/chargers,200,114.4,ok
+1796112760.705,POST,/api/queue/queues/[station_id]/join,201,458.8,ok
+1796112760.707,DELETE,/api/queue/queues/[station_id]/leave,200,649.3,ok
+1796112760.708,POST,/api/queue/queues/[station_id]/join,201,295.0,ok
+1796112760.708,POST,/api/queue/queues/[station_id]/join,201,369.4,ok
+1796112760.712,POST,/api/queue/queues/[station_id]/join,201,353.1,ok
+1796112760.713,DELETE,/api/queue/queues/[station_id]/leave,200,306.8,ok
+1796112760.799,POST,/api/queue/queues/[station_id]/join,201,394.5,ok
+1796112760.801,GET,/api/station/stations/[id]/chargers,200,165.7,ok
+1796112760.804,GET,/api/station/stations/[id]/chargers,200,172.1,ok
+1796112760.805,POST,/api/queue/queues/[station_id]/join,201,175.0,ok
+1796112760.861,POST,/api/reservation/reservations [POST],201,632.4,ok
+1796112760.867,GET,/api/reservation/reservations,200,323.8,ok
+1796112760.900,GET,/api/reservation/reservations,200,166.4,ok
+1796112760.902,GET,/api/queue/queues/[station_id],200,38.9,ok
+1796112760.904,DELETE,/api/queue/queues/[station_id]/leave,200,57.2,ok
+1796112760.904,GET,/api/station/stations/[id]/chargers,200,153.4,ok
+1796112761.037,POST,/api/reservation/reservations [POST],409,793.2,conflict
+1796112761.044,GET,/api/reservation/reservations,200,144.0,ok
+1796112761.047,PATCH,/api/reservation/reservations/[id]/status,200,92.0,ok
+1796112761.096,PATCH,/api/reservation/reservations/[id]/status,200,173.0,ok
+1796112761.105,GET,/api/reservation/reservations,200,15.9,ok
+1796112761.113,DELETE,/api/queue/queues/[station_id]/leave,200,24.3,ok
+1796112761.115,GET,/api/queue/queues/[station_id],200,39.7,ok
+1796112761.144,DELETE,/api/queue/queues/[station_id]/leave,200,16.6,ok
+1796112761.147,GET,/api/queue/queues/[station_id],200,13.5,ok
+1796112761.184,GET,/api/reservation/reservations,200,15.2,ok
+1796112761.185,GET,/api/reservation/reservations,200,13.9,ok
+1796112761.625,GET,/api/station/stations/[id]/chargers,200,898.4,ok
+1796112761.686,GET,/api/queue/queues/[station_id],200,12.5,ok
+1796112761.699,GET,/api/station/stations/[id]/chargers,200,835.9,ok
+1796112761.711,GET,/api/station/stations/[id]/chargers,200,830.9,ok
+1796112761.763,GET,/api/station/stations/[id]/chargers,200,842.1,ok
+1796112761.771,GET,/api/station/stations/[id]/chargers,200,527.2,ok
+1796112761.777,GET,/api/reservation/reservations,200,42.6,ok
+1796112761.780,GET,/api/station/stations/[id]/chargers,200,1330.1,ok
+1796112761.783,GET,/api/station/stations/[id]/chargers,200,1057.3,ok
+1796112761.815,POST,/api/reservation/reservations [POST],201,980.7,ok
+1796112761.822,POST,/api/reservation/reservations [POST],201,1093.2,ok
+1796112761.860,PATCH,/api/station/chargers/[id]/status,200,691.3,ok
+1796112761.904,POST,/api/queue/queues/[station_id]/join,201,119.4,ok
+1796112761.917,POST,/api/queue/queues/[station_id]/join,201,80.8,ok
+1796112761.940,GET,/api/station/stations/[id]/chargers,200,1188.4,ok
+1796112761.940,GET,/api/station/stations/[id]/chargers,200,1210.2,ok
+1796112761.944,PATCH,/api/station/chargers/[id]/status,200,1194.8,ok
+1796112761.960,GET,/api/station/stations/[id]/chargers,200,1226.4,ok
+1796112762.099,GET,/api/station/stations/[id]/chargers,200,277.0,ok
+1796112762.103,GET,/api/station/stations/[id]/chargers,200,1167.8,ok
+1796112762.112,GET,/api/reservation/reservations,200,205.2,ok
+1796112762.164,PATCH,/api/station/chargers/[id]/status,200,426.8,ok
+1796112762.165,GET,/api/station/stations/[id]/chargers,200,313.3,ok
+1796112762.203,GET,/api/reservation/reservations,200,266.1,ok
+1796112762.207,GET,/api/reservation/reservations,200,277.9,ok
+1796112762.210,GET,/api/station/stations/[id]/chargers,200,364.9,ok
+1796112762.214,GET,/api/station/stations/[id]/chargers,200,370.4,ok
+1796112762.268,PATCH,/api/station/chargers/[id]/status,200,418.0,ok
+1796112762.302,GET,/api/station/stations/[id]/chargers,200,439.8,ok
+1796112762.403,POST,/api/reservation/reservations [POST],409,1191.2,conflict
+1796112762.405,GET,/api/station/stations/[id]/chargers,200,443.6,ok
+1796112762.406,GET,/api/station/stations/[id]/chargers,200,423.2,ok
+1796112762.411,GET,/api/station/stations/[id]/chargers,200,416.5,ok
+1796112762.500,GET,/api/station/stations/[id]/chargers,200,358.6,ok
+1796112762.501,GET,/api/station/stations/[id]/chargers,200,269.4,ok
+1796112762.503,DELETE,/api/queue/queues/[station_id]/leave,200,244.1,ok
+1796112762.604,GET,/api/station/stations/[id]/chargers,200,400.9,ok
+1796112762.663,GET,/api/queue/queues/[station_id],200,455.5,ok
+1796112762.704,GET,/api/station/stations/[id]/chargers,200,158.4,ok
+1796112762.715,GET,/api/station/stations/[id]/chargers,200,280.9,ok
+1796112762.803,GET,/api/station/stations/[id]/chargers,200,277.5,ok
+1796112762.807,GET,/api/station/stations/[id]/chargers,200,265.9,ok
+1796112762.901,POST,/api/reservation/reservations [POST],201,784.1,ok
+1796112762.904,GET,/api/station/stations/[id]/chargers,200,182.1,ok
+1796112762.906,DELETE,/api/queue/queues/[station_id]/leave,200,676.1,ok
+1796112762.912,GET,/api/queue/queues/[station_id],200,669.6,ok
+1796112762.913,POST,/api/queue/queues/[station_id]/join,201,483.8,ok
+1796112762.965,DELETE,/api/queue/queues/[station_id]/leave,200,532.3,ok
+1796112762.967,GET,/api/reservation/reservations,200,507.7,ok
+1796112763.005,GET,/api/queue/queues/[station_id],200,360.4,ok
+1796112763.006,GET,/api/station/stations/[id]/chargers,200,261.5,ok
+1796112763.102,GET,/api/station/stations/[id]/chargers,200,271.8,ok
+1796112763.108,GET,/api/queue/queues/[station_id],200,94.0,ok
+1796112763.161,GET,/api/station/stations/[id]/chargers,200,224.2,ok
+1796112763.198,GET,/api/station/stations/[id]/chargers,200,265.3,ok
+1796112763.200,DELETE,/api/queue/queues/[station_id]/leave,200,70.5,ok
+1796112763.308,GET,/api/station/stations/[id]/chargers,200,358.7,ok
+1796112763.362,POST,/api/queue/queues/[station_id]/join,201,159.7,ok
+1796112763.363,GET,/api/station/stations/[id]/chargers,200,367.7,ok
+1796112763.365,GET,/api/station/stations/[id]/chargers,200,335.8,ok
+1796112763.404,GET,/api/reservation/reservations,200,1101.1,ok
+1796112763.413,POST,/api/reservation/reservations [POST],409,2282.6,conflict
+1796112763.419,POST,/api/reservation/reservations [POST],201,2709.3,ok
+1796112763.420,POST,/api/reservation/reservations [POST],201,1261.9,ok
+1796112763.421,GET,/api/reservation/reservations,200,1082.1,ok
+1796112763.497,GET,/api/queue/queues/[station_id],200,60.8,ok
+1796112763.509,GET,/api/station/stations/[id]/chargers,200,469.0,ok
+1796112763.510,GET,/api/station/stations/[id]/chargers,200,259.1,ok
+1796112763.563,DELETE,/api/queue/queues/[station_id]/leave,200,149.0,ok
+1796112763.603,GET,/api/queue/queues/[station_id],200,68.2,ok
+1796112763.605,PATCH,/api/station/chargers/[id]/status,200,443.8,ok
+1796112763.607,POST,/api/reservation/reservations [POST],201,1625.0,ok
+1796112763.610,GET,/api/station/stations/[id]/chargers,200,248.8,ok
+1796112763.611,POST,/api/reservation/reservations [POST],201,369.8,ok
+1796112763.765,GET,/api/station/stations/[id]/chargers,200,313.6,ok
+1796112763.797,GET,/api/station/stations/[id]/chargers,200,376.5,ok
+1796112763.814,GET,/api/station/stations/[id]/chargers,200,350.3,ok
+1796112763.814,GET,/api/station/stations/[id]/chargers,200,335.6,ok
+1796112763.867,POST,/api/queue/queues/[station_id]/join,201,260.1,ok
+1796112763.899,GET,/api/station/stations/[id]/chargers,200,484.7,ok
+1796112763.903,GET,/api/reservation/reservations,200,53.6,ok
+1796112763.963,POST,/api/queue/queues/[station_id]/join,201,339.2,ok
+1796112763.963,POST,/api/reservation/reservations [POST],409,1259.7,conflict
+1796112763.968,POST,/api/reservation/reservations [POST],201,1138.4,ok
+1796112763.968,POST,/api/reservation/reservations [POST],201,1005.5,ok
+1796112764.061,GET,/api/station/stations/[id]/chargers,200,214.4,ok
+1796112764.105,DELETE,/api/queue/queues/[station_id]/leave,200,120.6,ok
+1796112764.108,GET,/api/station/stations/[id]/chargers,200,308.2,ok
+1796112764.207,GET,/api/station/stations/[id]/chargers,200,195.4,ok
+1796112764.211,GET,/api/station/stations/[id]/chargers,200,294.8,ok
+1796112764.267,GET,/api/queue/queues/[station_id],200,625.6,ok
+1796112764.286,POST,/api/reservation/reservations [POST],201,912.7,ok
+1796112764.288,POST,/api/reservation/reservations [POST],201,1355.1,ok
+1796112764.289,GET,/api/reservation/reservations,200,616.7,ok
+1796112764.301,GET,/api/reservation/reservations,200,33.8,ok
+1796112764.313,PATCH,/api/station/chargers/[id]/status,200,299.5,ok
+1796112764.318,GET,/api/station/stations/[id]/chargers,200,155.3,ok
+1796112764.373,POST,/api/queue/queues/[station_id]/join,201,250.2,ok
+1796112764.422,POST,/api/queue/queues/[station_id]/join,201,781.5,ok
+1796112764.426,GET,/api/station/stations/[id]/chargers,200,199.5,ok
+1796112764.428,GET,/api/queue/queues/[station_id],200,512.8,ok
+1796112764.429,GET,/api/queue/queues/[station_id],200,785.3,ok
+1796112764.503,PATCH,/api/reservation/reservations/[id]/status,200,649.9,ok
+1796112764.508,POST,/api/queue/queues/[station_id]/join,201,580.4,ok
+1796112764.509,GET,/api/station/stations/[id]/chargers,200,147.0,ok
+1796112764.510,POST,/api/reservation/reservations [POST],201,960.4,ok
+1796112764.513,POST,/api/reservation/reservations [POST],201,948.7,ok
+1796112764.523,GET,/api/reservation/reservations,200,422.5,ok
+1796112764.602,GET,/api/station/stations/[id]/chargers,200,254.2,ok
+1796112764.609,PATCH,/api/reservation/reservations/[id]/status,200,295.2,ok
+1796112764.614,DELETE,/api/queue/queues/[station_id]/leave,200,263.2,ok
+1796112764.616,DELETE,/api/queue/queues/[station_id]/leave,200,206.2,ok
+1796112764.618,POST,/api/reservation/reservations [POST],201,634.7,ok
+1796112764.704,POST,/api/queue/queues/[station_id]/join,201,149.3,ok
+1796112764.715,GET,/api/station/stations/[id]/chargers,200,262.1,ok
+1796112764.763,GET,/api/station/stations/[id]/chargers,200,281.3,ok
+1796112764.817,PATCH,/api/reservation/reservations/[id]/status,200,336.8,ok
+1796112764.861,GET,/api/station/stations/[id]/chargers,200,308.7,ok
+1796112764.900,GET,/api/queue/queues/[station_id],200,83.0,ok
+1796112764.902,DELETE,/api/queue/queues/[station_id]/leave,200,349.0,ok
+1796112764.906,GET,/api/station/stations/[id]/chargers,200,354.5,ok
+1796112764.907,DELETE,/api/queue/queues/[station_id]/leave,200,371.0,ok
+1796112764.908,DELETE,/api/queue/queues/[station_id]/leave,200,424.8,ok
+1796112765.000,POST,/api/reservation/reservations [POST],409,682.8,conflict
+1796112765.002,DELETE,/api/queue/queues/[station_id]/leave,200,337.2,ok
+1796112765.002,GET,/api/station/stations/[id]/chargers,200,336.5,ok
+1796112765.005,GET,/api/queue/queues/[station_id],200,440.4,ok
+1796112765.005,GET,/api/queue/queues/[station_id],200,118.2,ok
+1796112765.061,GET,/api/station/stations/[id]/chargers,200,436.4,ok
+1796112765.064,GET,/api/station/stations/[id]/chargers,200,435.3,ok
+1796112765.064,GET,/api/station/stations/[id]/chargers,200,203.7,ok
+1796112765.066,POST,/api/reservation/reservations [POST],201,765.6,ok
+1796112765.103,PATCH,/api/station/chargers/[id]/status,200,337.6,ok
+1796112765.104,POST,/api/queue/queues/[station_id]/join,201,161.2,ok
+1796112765.106,POST,/api/queue/queues/[station_id]/join,201,153.8,ok
+1796112765.165,POST,/api/reservation/reservations [POST],201,811.6,ok
+1796112765.203,GET,/api/station/stations/[id]/chargers,200,267.3,ok
+1796112765.203,GET,/api/station/stations/[id]/chargers,200,168.1,ok
+1796112765.203,GET,/api/station/stations/[id]/chargers,200,285.0,ok
+1796112765.266,GET,/api/station/stations/[id]/chargers,200,239.6,ok
+1796112765.300,GET,/api/station/stations/[id]/chargers,200,255.1,ok
+1796112765.312,GET,/api/station/stations/[id]/chargers,200,204.2,ok
+1796112765.313,GET,/api/station/stations/[id]/chargers,200,176.0,ok
+1796112765.363,GET,/api/station/stations/[id]/chargers,200,319.6,ok
+1796112765.399,GET,/api/station/stations/[id]/chargers,200,302.7,ok
+1796112765.403,POST,/api/queue/queues/[station_id]/join,201,198.3,ok
+1796112765.403,GET,/api/station/stations/[id]/chargers,200,258.3,ok
+1796112765.406,GET,/api/queue/queues/[station_id],200,299.4,ok
+1796112765.408,POST,/api/queue/queues/[station_id]/join,201,322.4,ok
+1796112765.461,PATCH,/api/reservation/reservations/[id]/status,200,142.3,ok
+1796112765.466,POST,/api/queue/queues/[station_id]/join,201,115.2,ok
+1796112765.498,GET,/api/station/stations/[id]/chargers,200,250.5,ok
+1796112765.500,GET,/api/queue/queues/[station_id],200,281.7,ok
+1796112765.505,GET,/api/station/stations/[id]/chargers,200,205.4,ok
+1796112765.559,GET,/api/station/stations/[id]/chargers,200,316.0,ok
+1796112765.605,POST,/api/queue/queues/[station_id]/join,201,52.2,ok
+1796112765.606,GET,/api/station/stations/[id]/chargers,200,198.6,ok
+1796112765.662,DELETE,/api/queue/queues/[station_id]/leave,200,229.5,ok
+1796112765.700,GET,/api/station/stations/[id]/chargers,200,251.2,ok
+1796112765.703,GET,/api/station/stations/[id]/chargers,200,252.1,ok
+1796112765.703,GET,/api/station/stations/[id]/chargers,200,218.0,ok
+1796112765.703,GET,/api/queue/queues/[station_id],200,251.7,ok
+1796112765.706,GET,/api/station/stations/[id]/chargers,200,256.0,ok
+1796112765.800,GET,/api/queue/queues/[station_id],200,58.7,ok
+1796112765.802,PATCH,/api/reservation/reservations/[id]/status,200,36.1,ok
+1796112765.804,GET,/api/station/stations/[id]/chargers,200,287.9,ok
+1796112765.864,GET,/api/queue/queues/[station_id],200,24.6,ok
+1796112765.864,GET,/api/reservation/reservations,200,913.4,ok
+1796112765.868,POST,/api/reservation/reservations [POST],201,1198.9,ok
+1796112765.868,GET,/api/reservation/reservations,200,817.5,ok
+1796112765.902,GET,/api/queue/queues/[station_id],200,19.2,ok
+1796112765.905,PATCH,/api/station/chargers/[id]/status,200,248.3,ok
+1796112765.905,POST,/api/queue/queues/[station_id]/join,201,374.5,ok
+1796112766.003,GET,/api/station/stations/[id]/chargers,200,405.3,ok
+1796112766.004,PATCH,/api/station/chargers/[id]/status,200,464.4,ok
+1796112766.007,GET,/api/station/stations/[id]/chargers,200,121.6,ok
+1796112766.010,POST,/api/queue/queues/[station_id]/join,201,77.5,ok
+1796112766.105,PATCH,/api/station/chargers/[id]/status,200,389.8,ok
+1796112766.163,GET,/api/station/stations/[id]/chargers,200,214.0,ok
+1796112766.166,GET,/api/station/stations/[id]/chargers,200,108.6,ok
+1796112766.201,GET,/api/reservation/reservations,200,304.1,ok
+1796112766.203,GET,/api/station/stations/[id]/chargers,200,161.4,ok
+1796112766.205,PATCH,/api/station/chargers/[id]/status,200,254.3,ok
+1796112766.262,POST,/api/queue/queues/[station_id]/join,201,59.9,ok
+1796112766.264,GET,/api/reservation/reservations,200,1116.2,ok
+1796112766.313,GET,/api/station/stations/[id]/chargers,200,125.0,ok
+1796112766.317,GET,/api/reservation/reservations,200,276.9,ok
+1796112766.322,PATCH,/api/reservation/reservations/[id]/status,200,158.3,ok
+1796112766.323,POST,/api/reservation/reservations [POST],201,683.0,ok
+1796112766.463,GET,/api/station/stations/[id]/chargers,200,101.7,ok
+1796112766.497,GET,/api/station/stations/[id]/chargers,200,157.4,ok
+1796112766.507,POST,/api/reservation/reservations [POST],201,266.6,ok
+1796112766.510,DELETE,/api/queue/queues/[station_id]/leave,200,168.7,ok
+1796112766.515,DELETE,/api/queue/queues/[station_id]/leave,200,208.2,ok
+1796112766.568,PATCH,/api/reservation/reservations/[id]/status,200,879.4,ok
+1796112766.570,POST,/api/reservation/reservations [POST],201,1826.0,ok
+1796112766.574,GET,/api/reservation/reservations,200,758.3,ok
+1796112766.615,DELETE,/api/queue/queues/[station_id]/leave,200,250.5,ok
+1796112766.668,PATCH,/api/reservation/reservations/[id]/status,200,951.6,ok
+1796112766.702,GET,/api/station/stations/[id]/chargers,200,150.1,ok
+1796112766.704,GET,/api/queue/queues/[station_id],200,97.8,ok
+1796112766.712,GET,/api/station/stations/[id]/chargers,200,162.7,ok
+1796112766.812,GET,/api/station/stations/[id]/chargers,200,258.3,ok
+1796112766.899,PATCH,/api/station/chargers/[id]/status,200,397.7,ok
+1796112767.009,GET,/api/reservation/reservations,200,953.0,ok
+1796112767.012,GET,/api/queue/queues/[station_id],200,391.0,ok
+1796112767.059,GET,/api/station/stations/[id]/chargers,200,490.4,ok
+1796112767.103,GET,/api/queue/queues/[station_id],200,149.3,ok
+1796112767.105,GET,/api/station/stations/[id]/chargers,200,365.9,ok
+1796112767.164,GET,/api/station/stations/[id]/chargers,200,439.5,ok
+1796112767.165,GET,/api/reservation/reservations,200,937.1,ok
+1796112767.167,POST,/api/reservation/reservations [POST],201,1817.9,ok
+1796112767.203,GET,/api/station/stations/[id]/chargers,200,152.8,ok
+1796112767.204,GET,/api/station/stations/[id]/chargers,200,374.1,ok
+1796112767.211,POST,/api/queue/queues/[station_id]/join,201,522.4,ok
+1796112767.262,POST,/api/reservation/reservations [POST],409,956.5,conflict
+1796112767.265,GET,/api/reservation/reservations,200,519.6,ok
+1796112767.306,PATCH,/api/reservation/reservations/[id]/status,200,71.3,ok
+1796112767.365,GET,/api/station/stations/[id]/chargers,200,225.1,ok
+1796112767.367,GET,/api/station/stations/[id]/chargers,200,226.0,ok
+1796112767.369,GET,/api/reservation/reservations,200,722.4,ok
+1796112767.405,GET,/api/station/stations/[id]/chargers,200,308.5,ok
+1796112767.462,POST,/api/reservation/reservations [POST],201,858.0,ok
+1796112767.462,GET,/api/reservation/reservations,200,35.5,ok
+1796112767.501,GET,/api/station/stations/[id]/chargers,200,196.7,ok
+1796112767.504,GET,/api/queue/queues/[station_id],200,292.5,ok
+1796112767.507,GET,/api/station/stations/[id]/chargers,200,271.4,ok
+1796112767.599,GET,/api/station/stations/[id]/chargers,200,245.4,ok
+1796112767.604,POST,/api/reservation/reservations [POST],201,1765.5,ok
+1796112767.613,POST,/api/reservation/reservations [POST],201,1884.5,ok
+1796112767.703,DELETE,/api/queue/queues/[station_id]/leave,200,81.2,ok
+1796112767.706,PATCH,/api/reservation/reservations/[id]/status,200,159.2,ok
+1796112767.707,GET,/api/station/stations/[id]/chargers,200,226.3,ok
+1796112767.795,GET,/api/station/stations/[id]/chargers,200,247.0,ok
+1796112767.799,GET,/api/station/stations/[id]/chargers,200,301.6,ok
+1796112767.808,PATCH,/api/station/chargers/[id]/status,200,243.7,ok
+1796112767.809,POST,/api/reservation/reservations [POST],201,407.9,ok
+1796112767.862,DELETE,/api/queue/queues/[station_id]/leave,200,461.8,ok
+1796112767.862,POST,/api/reservation/reservations [POST],201,1947.4,ok
+1796112767.868,GET,/api/queue/queues/[station_id],200,452.0,ok
+1796112767.870,GET,/api/reservation/reservations,200,829.0,ok
+1796112767.872,POST,/api/queue/queues/[station_id]/join,201,661.0,ok
+1796112767.872,PATCH,/api/reservation/reservations/[id]/status,200,683.8,ok
+1796112767.874,GET,/api/reservation/reservations,200,570.4,ok
+1796112767.876,GET,/api/reservation/reservations,200,637.2,ok
+1796112767.902,DELETE,/api/queue/queues/[station_id]/leave,200,27.3,ok
+1796112768.001,GET,/api/reservation/reservations,200,77.2,ok
+1796112768.062,PATCH,/api/station/chargers/[id]/status,200,312.5,ok
+1796112768.065,GET,/api/station/stations/[id]/chargers,200,231.0,ok
+1796112768.097,GET,/api/reservation/reservations,200,52.8,ok
+1796112768.104,POST,/api/reservation/reservations [POST],201,1845.7,ok
+1796112768.111,GET,/api/station/stations/[id]/chargers,200,252.5,ok
+1796112768.115,GET,/api/station/stations/[id]/chargers,200,199.1,ok
+1796112768.201,GET,/api/reservation/reservations,200,96.5,ok
+1796112768.203,GET,/api/station/stations/[id]/chargers,200,281.3,ok
+1796112768.299,PATCH,/api/station/chargers/[id]/status,200,351.6,ok
+1796112768.312,POST,/api/reservation/reservations [POST],201,576.8,ok
+1796112768.404,GET,/api/queue/queues/[station_id],200,60.7,ok
+1796112768.405,DELETE,/api/queue/queues/[station_id]/leave,200,321.0,ok
+1796112768.406,GET,/api/station/stations/[id]/chargers,200,271.9,ok
+1796112768.412,GET,/api/station/stations/[id]/chargers,200,247.6,ok
+1796112768.472,POST,/api/queue/queues/[station_id]/join,201,336.1,ok
+1796112768.565,GET,/api/station/stations/[id]/chargers,200,139.7,ok
+1796112768.567,GET,/api/station/stations/[id]/chargers,200,140.0,ok
+1796112768.569,GET,/api/reservation/reservations,200,435.1,ok
+1796112768.569,PATCH,/api/reservation/reservations/[id]/status,200,332.9,ok
+1796112768.622,POST,/api/reservation/reservations [POST],409,704.9,conflict
+1796112768.625,POST,/api/reservation/reservations [POST],201,1000.4,ok
+1796112768.626,POST,/api/queue/queues/[station_id]/join,201,994.9,ok
+1796112768.631,GET,/api/queue/queues/[station_id],200,877.5,ok
+1796112768.633,GET,/api/queue/queues/[station_id],200,801.1,ok
+1796112768.641,DELETE,/api/queue/queues/[station_id]/leave,200,808.1,ok
+1796112768.643,POST,/api/queue/queues/[station_id]/join,201,728.2,ok
+1796112768.706,GET,/api/station/stations/[id]/chargers,200,359.7,ok
+1796112768.710,GET,/api/queue/queues/[station_id],200,793.5,ok
+1796112768.714,GET,/api/reservation/reservations,200,48.1,ok
+1796112768.762,POST,/api/reservation/reservations [POST],201,835.1,ok
+1796112768.817,GET,/api/station/stations/[id]/chargers,200,300.2,ok
+1796112768.916,GET,/api/station/stations/[id]/chargers,200,281.8,ok
+1796112769.002,GET,/api/station/stations/[id]/chargers,200,396.5,ok
+1796112769.016,GET,/api/station/stations/[id]/chargers,200,381.2,ok
+1796112769.018,GET,/api/station/stations/[id]/chargers,200,417.2,ok
+1796112769.124,GET,/api/station/stations/[id]/chargers,200,454.4,ok
+1796112769.201,GET,/api/station/stations/[id]/chargers,200,438.6,ok
+1796112769.203,PATCH,/api/station/chargers/[id]/status,200,544.5,ok
+1796112769.205,POST,/api/reservation/reservations [POST],201,977.6,ok
+1796112769.207,PATCH,/api/reservation/reservations/[id]/status,200,751.1,ok
+1796112769.208,GET,/api/reservation/reservations,200,531.3,ok
+1796112769.315,GET,/api/station/stations/[id]/chargers,200,608.7,ok
+1796112769.317,GET,/api/queue/queues/[station_id],200,90.9,ok
+1796112769.322,GET,/api/station/stations/[id]/chargers,200,637.3,ok
+1796112769.463,GET,/api/station/stations/[id]/chargers,200,348.2,ok
+1796112769.507,DELETE,/api/queue/queues/[station_id]/leave,200,178.9,ok
+1796112769.510,GET,/api/station/stations/[id]/chargers,200,826.4,ok
+1796112769.572,PATCH,/api/station/chargers/[id]/status,200,765.5,ok
+1796112769.611,GET,/api/station/stations/[id]/chargers,200,495.4,ok
+1796112769.616,DELETE,/api/queue/queues/[station_id]/leave,200,115.7,ok
+1796112769.761,GET,/api/station/stations/[id]/chargers,200,606.5,ok
+1796112769.766,POST,/api/queue/queues/[station_id]/join,201,99.3,ok
+1796112769.812,GET,/api/station/stations/[id]/chargers,200,435.3,ok
+1796112769.815,GET,/api/station/stations/[id]/chargers,200,586.3,ok
+1796112769.900,GET,/api/queue/queues/[station_id],200,63.4,ok
+1796112769.903,GET,/api/reservation/reservations,200,1167.4,ok
+1796112769.911,PATCH,/api/reservation/reservations/[id]/status,200,980.8,ok
+1796112769.961,GET,/api/station/stations/[id]/chargers,200,421.9,ok
+1796112769.963,GET,/api/station/stations/[id]/chargers,200,682.3,ok
+1796112770.003,GET,/api/station/stations/[id]/chargers,200,343.0,ok
+1796112770.065,PATCH,/api/station/chargers/[id]/status,200,713.2,ok
+1796112770.105,POST,/api/queue/queues/[station_id]/join,201,151.9,ok
+1796112770.105,GET,/api/station/stations/[id]/chargers,200,299.3,ok
+1796112770.171,GET,/api/reservation/reservations,200,559.6,ok
+1796112770.182,POST,/api/reservation/reservations [POST],201,1316.9,ok
+1796112770.215,GET,/api/station/stations/[id]/chargers,200,377.9,ok
+1796112770.302,GET,/api/station/stations/[id]/chargers,200,373.9,ok
+1796112770.364,GET,/api/station/stations/[id]/chargers,200,365.9,ok
+1796112770.426,POST,/api/reservation/reservations [POST],201,1681.3,ok
+1796112770.445,PATCH,/api/reservation/reservations/[id]/status,200,1332.8,ok
+1796112770.448,POST,/api/queue/queues/[station_id]/join,201,286.4,ok
+1796112770.449,GET,/api/reservation/reservations,200,1167.3,ok
+1796112770.451,GET,/api/reservation/reservations,200,499.3,ok
+1796112770.461,GET,/api/reservation/reservations,200,915.7,ok
+1796112770.461,PATCH,/api/reservation/reservations/[id]/status,200,461.7,ok
+1796112770.537,POST,/api/reservation/reservations [POST],201,1289.7,ok
+1796112770.604,GET,/api/station/stations/[id]/chargers,200,402.6,ok
+1796112770.607,GET,/api/station/stations/[id]/chargers,200,366.8,ok
+1796112770.614,POST,/api/queue/queues/[station_id]/join,201,406.2,ok
+1796112770.616,GET,/api/queue/queues/[station_id],200,225.9,ok
+1796112770.661,POST,/api/reservation/reservations [POST],201,2207.5,ok
+1796112770.664,POST,/api/reservation/reservations [POST],201,851.5,ok
+1796112770.864,POST,/api/reservation/reservations [POST],201,823.8,ok
+1796112771.000,GET,/api/station/stations/[id]/chargers,200,360.0,ok
+1796112771.003,PATCH,/api/station/chargers/[id]/status,200,356.3,ok
+1796112771.006,POST,/api/queue/queues/[station_id]/join,201,505.8,ok
+1796112771.018,GET,/api/station/stations/[id]/chargers,200,553.9,ok
+1796112771.071,GET,/api/station/stations/[id]/chargers,200,403.9,ok
+1796112771.113,POST,/api/reservation/reservations [POST],201,952.9,ok
+1796112771.115,GET,/api/station/stations/[id]/chargers,200,619.8,ok
+1796112771.116,GET,/api/station/stations/[id]/chargers,200,413.0,ok
+1796112771.117,DELETE,/api/queue/queues/[station_id]/leave,200,531.2,ok
+1796112771.119,POST,/api/queue/queues/[station_id]/join,201,668.2,ok
+1796112771.173,POST,/api/reservation/reservations [POST],201,1081.1,ok
+1796112771.205,GET,/api/queue/queues/[station_id],200,38.0,ok
+1796112771.214,POST,/api/reservation/reservations [POST],201,677.0,ok
+1796112771.271,POST,/api/queue/queues/[station_id]/join,201,351.0,ok
+1796112771.272,GET,/api/station/stations/[id]/chargers,200,226.2,ok
+1796112771.304,GET,/api/station/stations/[id]/chargers,200,232.5,ok
+1796112771.372,GET,/api/station/stations/[id]/chargers,200,268.7,ok
+1796112771.404,GET,/api/station/stations/[id]/chargers,200,253.0,ok
+1796112771.480,DELETE,/api/queue/queues/[station_id]/leave,200,415.6,ok
+1796112771.487,GET,/api/station/stations/[id]/chargers,200,338.2,ok
+1796112771.490,DELETE,/api/queue/queues/[station_id]/leave,200,343.2,ok
+1796112771.500,GET,/api/station/stations/[id]/chargers,200,258.0,ok
+1796112771.518,POST,/api/reservation/reservations [POST],201,465.1,ok
+1796112771.599,GET,/api/station/stations/[id]/chargers,200,461.2,ok
+1796112771.612,DELETE,/api/queue/queues/[station_id]/leave,200,199.8,ok
+1796112771.723,GET,/api/station/stations/[id]/chargers,200,412.3,ok
+1796112771.760,GET,/api/station/stations/[id]/chargers,200,309.4,ok
+1796112771.796,GET,/api/station/stations/[id]/chargers,200,468.2,ok
+1796112771.810,GET,/api/reservation/reservations,200,290.0,ok
+1796112771.814,GET,/api/reservation/reservations,200,272.9,ok
+1796112771.905,PATCH,/api/station/chargers/[id]/status,200,366.7,ok
+1796112771.909,GET,/api/reservation/reservations,200,1266.2,ok
+1796112771.912,PATCH,/api/reservation/reservations/[id]/status,200,1210.3,ok
+1796112771.916,GET,/api/station/stations/[id]/chargers,200,251.7,ok
+1796112771.918,GET,/api/reservation/reservations,200,89.8,ok
+1796112772.043,GET,/api/queue/queues/[station_id],200,71.6,ok
+1796112772.202,GET,/api/station/stations/[id]/chargers,200,370.2,ok
+1796112772.204,GET,/api/station/stations/[id]/chargers,200,408.0,ok
+1796112772.269,POST,/api/queue/queues/[station_id]/join,201,328.2,ok
+1796112772.300,GET,/api/station/stations/[id]/chargers,200,431.0,ok
+1796112772.311,POST,/api/queue/queues/[station_id]/join,201,57.9,ok
+1796112772.401,DELETE,/api/queue/queues/[station_id]/leave,200,426.6,ok
+1796112772.460,GET,/api/station/stations/[id]/chargers,200,207.9,ok
+1796112772.516,POST,/api/reservation/reservations [POST],409,552.9,conflict
+1796112772.520,GET,/api/station/stations/[id]/chargers,200,160.2,ok
+1796112772.565,POST,/api/reservation/reservations [POST],201,2024.6,ok
+1796112772.567,PATCH,/api/reservation/reservations/[id]/status,200,1211.4,ok
+1796112772.816,POST,/api/reservation/reservations [POST],409,495.5,conflict
+1796112772.826,GET,/api/station/stations/[id]/chargers,200,332.5,ok
+1796112772.900,GET,/api/station/stations/[id]/chargers,200,365.7,ok
+1796112772.974,GET,/api/station/stations/[id]/chargers,200,355.9,ok
+1796112772.976,GET,/api/station/stations/[id]/chargers,200,383.6,ok
+1796112773.009,GET,/api/station/stations/[id]/chargers,200,441.4,ok
+1796112773.018,PATCH,/api/reservation/reservations/[id]/status,200,54.6,ok
+1796112773.108,GET,/api/station/stations/[id]/chargers,200,229.2,ok
+1796112773.109,GET,/api/station/stations/[id]/chargers,200,262.4,ok
+1796112773.115,POST,/api/queue/queues/[station_id]/join,201,65.6,ok
+1796112773.116,GET,/api/reservation/reservations,200,1469.4,ok
+1796112773.209,GET,/api/station/stations/[id]/chargers,200,161.5,ok
+1796112773.299,GET,/api/station/stations/[id]/chargers,200,280.4,ok
+1796112773.303,POST,/api/reservation/reservations [POST],409,2961.8,conflict
+1796112773.305,GET,/api/station/stations/[id]/chargers,200,294.7,ok
+1796112773.370,GET,/api/queue/queues/[station_id],200,212.2,ok
+1796112773.375,GET,/api/station/stations/[id]/chargers,200,218.3,ok
+1796112773.401,PATCH,/api/station/chargers/[id]/status,200,246.1,ok
+1796112773.463,DELETE,/api/queue/queues/[station_id]/leave,200,303.1,ok
+1796112773.506,POST,/api/reservation/reservations [POST],409,3025.0,conflict
+1796112773.559,POST,/api/queue/queues/[station_id]/join,201,224.3,ok
+1796112773.596,DELETE,/api/queue/queues/[station_id]/leave,200,252.9,ok
+1796112773.660,GET,/api/station/stations/[id]/chargers,200,239.9,ok
+1796112773.699,GET,/api/station/stations/[id]/chargers,200,347.5,ok
+1796112773.702,POST,/api/reservation/reservations [POST],201,1271.8,ok
+1796112773.706,GET,/api/reservation/reservations,200,1627.0,ok
+1796112773.708,GET,/api/station/stations/[id]/chargers,200,213.3,ok
+1796112773.782,POST,/api/queue/queues/[station_id]/join,503,61.4,fail
+1796112773.897,POST,/api/queue/queues/[station_id]/join,503,69.7,fail
+1796112773.905,POST,/api/reservation/reservations [POST],503,517.6,fail
+1796112773.905,GET,/api/reservation/reservations,200,379.4,ok
+1796112773.909,POST,/api/reservation/reservations [POST],503,656.4,fail
+1796112773.962,POST,/api/reservation/reservations [POST],503,2756.5,fail
+1796112773.965,POST,/api/reservation/reservations [POST],201,2698.9,ok
+1796112773.966,POST,/api/reservation/reservations [POST],201,2393.5,ok
+1796112774.043,GET,/api/station/stations/[id]/chargers,503,304.4,fail
+1796112774.045,DELETE,/api/queue/queues/[station_id]/leave,503,93.5,fail
+1796112774.047,POST,/api/queue/queues/[station_id]/join,503,282.8,fail
+1796112774.148,GET,/api/reservation/reservations,503,518.5,fail
+1796112774.295,GET,/api/station/stations/[id]/chargers,503,247.5,fail
+1796112774.304,DELETE,/api/queue/queues/[station_id]/leave,503,348.6,fail
+1796112774.310,PATCH,/api/reservation/reservations/[id]/status,503,360.0,fail
+1796112774.314,PATCH,/api/reservation/reservations/[id]/status,503,709.8,fail
+1796112774.316,GET,/api/station/stations/[id]/chargers,503,220.8,fail
+1796112774.396,PATCH,/api/station/chargers/[id]/status,503,260.5,fail
+1796112774.405,PATCH,/api/station/chargers/[id]/status,503,221.2,fail
+1796112774.423,GET,/api/reservation/reservations,200,2079.1,ok
+1796112774.428,POST,/api/reservation/reservations [POST],503,2667.0,fail
+1796112774.431,GET,/api/queue/queues/[station_id],503,423.8,fail
+1796112774.433,GET,/api/station/stations/[id]/chargers,503,106.3,fail
+1796112774.439,POST,/api/reservation/reservations [POST],503,2487.6,fail
+1796112774.445,GET,/api/reservation/reservations,503,1020.8,fail
+1796112774.447,PATCH,/api/reservation/reservations/[id]/status,503,494.9,fail
+1796112774.513,GET,/api/station/stations/[id]/chargers,503,183.8,fail
+1796112774.525,GET,/api/reservation/reservations,503,826.0,fail
+1796112774.531,DELETE,/api/queue/queues/[station_id]/leave,503,163.0,fail
+1796112774.557,GET,/api/reservation/reservations,503,464.2,fail
+1796112774.578,GET,/api/station/stations/[id]/chargers,503,153.7,fail
+1796112775.901,POST,/api/reservation/reservations [POST],503,2182.5,fail
+1796112777.189,POST,/api/reservation/reservations [POST],503,3185.4,fail
+1796112778.382,POST,/api/reservation/reservations [POST],503,3902.2,fail
+1796112778.419,POST,/api/reservation/reservations [POST],503,3970.4,fail
+1796112778.445,POST,/api/reservation/reservations [POST],503,3983.9,fail
+1796112778.509,DELETE,/api/queue/queues/[station_id]/leave,503,4044.0,fail
+1796112778.579,GET,/api/station/stations/[id]/chargers,503,4113.3,fail
+1796112778.581,GET,/api/queue/queues/[station_id],503,4140.9,fail
+1796112778.582,GET,/api/station/stations/[id]/chargers,503,4119.9,fail
+1796112778.583,GET,/api/reservation/reservations,503,4253.6,fail
+1796112778.584,POST,/api/reservation/reservations [POST],503,7083.0,fail
+1796112778.599,GET,/api/station/stations/[id]/chargers,503,4049.6,fail
+1796112778.603,GET,/api/reservation/reservations,503,4261.4,fail
+1796112778.625,GET,/api/station/stations/[id]/chargers,503,4129.9,fail
+1796112778.629,GET,/api/station/stations/[id]/chargers,503,4042.3,fail
+1796112778.633,GET,/api/station/stations/[id]/chargers,503,4029.8,fail
+1796112779.841,POST,/api/reservation/reservations [POST],503,3881.8,fail
+1796112781.268,GET,/api/station/stations/[id]/chargers,503,4024.0,fail
+1796112782.390,POST,/api/reservation/reservations [POST],503,3833.2,fail
+1796112782.439,GET,/api/station/stations/[id]/chargers,503,4019.8,fail
+1796112782.478,PATCH,/api/reservation/reservations/[id]/status,503,7.3,fail
+1796112782.499,GET,/api/station/stations/[id]/chargers,503,4020.5,fail
+1796112782.513,POST,/api/reservation/reservations [POST],503,3851.5,fail
+1796112782.533,GET,/api/reservation/reservations,503,8.1,fail
+1796112782.555,DELETE,/api/queue/queues/[station_id]/leave,503,8003.8,fail
+1796112782.588,GET,/api/reservation/reservations,503,8039.7,fail
+1796112782.590,GET,/api/queue/queues/[station_id],503,14.9,fail
+1796112782.633,DELETE,/api/queue/queues/[station_id]/leave,503,7.4,fail
+1796112782.644,GET,/api/station/stations/[id]/chargers,503,4039.5,fail
+1796112782.664,GET,/api/station/stations/[id]/chargers,503,4030.0,fail
+1796112782.668,GET,/api/station/stations/[id]/chargers,503,4034.9,fail
+1796112782.680,GET,/api/station/stations/[id]/chargers,503,4039.2,fail
+1796112782.683,GET,/api/station/stations/[id]/chargers,503,4034.4,fail
+1796112782.685,GET,/api/station/stations/[id]/chargers,503,4044.2,fail
+1796112782.692,GET,/api/station/stations/[id]/chargers,200,169.8,ok
+1796112782.693,DELETE,/api/queue/queues/[station_id]/leave,503,8.2,fail
+1796112782.695,GET,/api/queue/queues/[station_id],503,7.9,fail
+1796112782.778,GET,/api/station/stations/[id]/chargers,200,178.2,ok
+1796112782.868,GET,/api/station/stations/[id]/chargers,200,222.5,ok
+1796112782.881,GET,/api/station/stations/[id]/chargers,200,207.5,ok
+1796112782.978,GET,/api/station/stations/[id]/chargers,200,281.9,ok
+1796112782.980,GET,/api/station/stations/[id]/chargers,200,238.4,ok
+1796112783.072,GET,/api/station/stations/[id]/chargers,200,273.3,ok
+1796112783.081,GET,/api/station/stations/[id]/chargers,200,350.9,ok
+1796112783.170,PATCH,/api/station/chargers/[id]/status,200,239.1,ok
+1796112783.177,GET,/api/reservation/reservations,200,4542.0,ok
+1796112783.183,GET,/api/station/stations/[id]/chargers,200,49.7,ok
+1796112783.186,PATCH,/api/reservation/reservations/[id]/status,200,4541.1,ok
+1796112783.372,GET,/api/station/stations/[id]/chargers,200,160.1,ok
+1796112783.374,GET,/api/station/stations/[id]/chargers,200,145.0,ok
+1796112783.382,GET,/api/queue/queues/[station_id],200,4772.6,ok
+1796112783.383,DELETE,/api/queue/queues/[station_id]/leave,200,4912.0,ok
+1796112783.383,GET,/api/station/stations/[id]/chargers,200,169.3,ok
+1796112783.394,GET,/api/queue/queues/[station_id],200,2090.1,ok
+1796112783.404,DELETE,/api/queue/queues/[station_id]/leave,200,971.5,ok
+1796112783.540,GET,/api/station/stations/[id]/chargers,200,107.4,ok
+1796112783.577,GET,/api/station/stations/[id]/chargers,200,179.6,ok
+1796112783.588,GET,/api/station/stations/[id]/chargers,200,144.7,ok
+1796112783.593,POST,/api/queue/queues/[station_id]/join,201,1065.0,ok
+1796112783.683,PATCH,/api/reservation/reservations/[id]/status,503,34.5,fail
+1796112783.688,GET,/api/station/stations/[id]/chargers,200,272.0,ok
+1796112783.692,GET,/api/station/stations/[id]/chargers,200,97.8,ok
+1796112783.694,GET,/api/station/stations/[id]/chargers,200,79.5,ok
+1796112783.787,GET,/api/station/stations/[id]/chargers,200,150.3,ok
+1796112783.832,GET,/api/station/stations/[id]/chargers,200,99.6,ok
+1796112783.837,GET,/api/station/stations/[id]/chargers,200,69.3,ok
+1796112783.885,GET,/api/station/stations/[id]/chargers,200,154.1,ok
+1796112783.886,GET,/api/station/stations/[id]/chargers,503,4023.4,fail
+1796112783.894,GET,/api/station/stations/[id]/chargers,200,73.7,ok
+1796112783.942,GET,/api/station/stations/[id]/chargers,200,75.2,ok
+1796112783.970,GET,/api/station/stations/[id]/chargers,200,83.7,ok
+1796112784.039,GET,/api/station/stations/[id]/chargers,200,53.2,ok
+1796112784.065,GET,/api/station/stations/[id]/chargers,200,34.1,ok
+1796112784.129,GET,/api/station/stations/[id]/chargers,200,40.6,ok
+1796112784.151,GET,/api/station/stations/[id]/chargers,200,50.3,ok
+1796112784.234,GET,/api/station/stations/[id]/chargers,200,36.1,ok
+1796112784.703,POST,/api/queue/queues/[station_id]/join,503,2006.0,fail
+1796112784.713,POST,/api/reservation/reservations [POST],503,2006.0,fail
+1796112784.718,GET,/api/reservation/reservations,503,2010.0,fail
+1796112784.730,GET,/api/reservation/reservations,503,2006.9,fail
+1796112784.748,POST,/api/reservation/reservations [POST],503,13.8,fail
+1796112784.820,GET,/api/station/stations/[id]/chargers,200,68.4,ok
+1796112784.841,GET,/api/station/stations/[id]/chargers,200,58.4,ok
+1796112784.910,GET,/api/queue/queues/[station_id],503,2012.6,fail
+1796112784.926,GET,/api/station/stations/[id]/chargers,200,68.2,ok
+1796112784.930,PATCH,/api/station/chargers/[id]/status,200,54.1,ok
+1796112785.006,POST,/api/reservation/reservations [POST],503,2009.1,fail
+1796112785.018,DELETE,/api/queue/queues/[station_id]/leave,503,2004.5,fail
+1796112785.104,GET,/api/station/stations/[id]/chargers,200,63.8,ok
+1796112785.108,POST,/api/reservation/reservations [POST],503,2008.8,fail
+1796112785.196,PATCH,/api/station/chargers/[id]/status,200,50.4,ok
+1796112785.217,GET,/api/reservation/reservations,503,2008.0,fail
+1796112785.281,GET,/api/station/stations/[id]/chargers,200,49.3,ok
+1796112785.407,POST,/api/reservation/reservations [POST],503,2010.5,fail
+1796112785.408,GET,/api/reservation/reservations,503,2006.1,fail
+1796112785.427,GET,/api/queue/queues/[station_id],503,2007.7,fail
+1796112785.470,GET,/api/station/stations/[id]/chargers,200,34.0,ok
+1796112785.482,POST,/api/reservation/reservations [POST],503,6.1,fail
+1796112785.508,DELETE,/api/queue/queues/[station_id]/leave,200,22.5,ok
+1796112785.567,GET,/api/station/stations/[id]/chargers,200,36.7,ok
+1796112785.592,GET,/api/station/stations/[id]/chargers,200,28.7,ok
+1796112785.699,POST,/api/queue/queues/[station_id]/join,201,60.7,ok
+1796112785.770,GET,/api/queue/queues/[station_id],503,2048.2,fail
+1796112785.785,POST,/api/queue/queues/[station_id]/join,201,1037.3,ok
+1796112785.812,GET,/api/station/stations/[id]/chargers,200,48.2,ok
+1796112785.813,GET,/api/queue/queues/[station_id],200,1045.4,ok
+1796112785.881,GET,/api/station/stations/[id]/chargers,200,66.5,ok
+1796112785.901,PATCH,/api/station/chargers/[id]/status,200,37.5,ok
+1796112785.920,POST,/api/reservation/reservations [POST],503,2007.0,fail
+1796112785.952,POST,/api/reservation/reservations [POST],503,2008.5,fail
+1796112785.954,GET,/api/reservation/reservations,503,2009.3,fail
+1796112785.975,PATCH,/api/station/chargers/[id]/status,200,114.7,ok
+1796112785.993,GET,/api/station/stations/[id]/chargers,200,85.4,ok
+1796112786.001,GET,/api/station/stations/[id]/chargers,200,50.2,ok
+1796112786.181,GET,/api/station/stations/[id]/chargers,200,178.8,ok
+1796112786.183,GET,/api/station/stations/[id]/chargers,200,166.3,ok
+1796112786.199,GET,/api/station/stations/[id]/chargers,200,153.1,ok
+1796112786.221,POST,/api/queue/queues/[station_id]/join,503,2071.1,fail
+1796112786.270,DELETE,/api/queue/queues/[station_id]/leave,503,2009.0,fail
+1796112786.314,GET,/api/station/stations/[id]/chargers,200,89.4,ok
+1796112786.436,DELETE,/api/queue/queues/[station_id]/leave,200,447.7,ok
+1796112786.481,GET,/api/queue/queues/[station_id],200,1525.4,ok
+1796112786.487,GET,/api/queue/queues/[station_id],200,1512.5,ok
+1796112786.497,DELETE,/api/queue/queues/[station_id]/leave,200,1334.6,ok
+1796112786.499,POST,/api/queue/queues/[station_id]/join,201,510.3,ok
+1796112786.505,GET,/api/queue/queues/[station_id],200,255.8,ok
+1796112786.515,PATCH,/api/reservation/reservations/[id]/status,200,25.3,ok
+1796112786.525,GET,/api/queue/queues/[station_id],200,18.5,ok
+1796112786.541,GET,/api/queue/queues/[station_id],200,19.9,ok
+1796112786.580,GET,/api/queue/queues/[station_id],200,37.3,ok
+1796112786.586,GET,/api/reservation/reservations,200,42.9,ok
+1796112786.601,PATCH,/api/reservation/reservations/[id]/status,200,59.6,ok
+1796112786.608,GET,/api/station/stations/[id]/chargers,200,45.2,ok
+1796112786.712,GET,/api/reservation/reservations,200,103.9,ok
+1796112786.719,POST,/api/queue/queues/[station_id]/join,201,79.1,ok
+1796112786.767,GET,/api/queue/queues/[station_id],200,31.0,ok
+1796112786.833,GET,/api/station/stations/[id]/chargers,200,87.1,ok
+1796112786.935,POST,/api/reservation/reservations [POST],503,2008.3,fail
+1796112787.080,PATCH,/api/reservation/reservations/[id]/status,503,2022.9,fail
+1796112787.115,PATCH,/api/reservation/reservations/[id]/status,200,468.3,ok
+1796112787.184,PATCH,/api/station/chargers/[id]/status,200,190.1,ok
+1796112787.241,POST,/api/reservation/reservations [POST],503,2008.5,fail
+1796112787.267,POST,/api/queue/queues/[station_id]/join,201,103.3,ok
+1796112787.280,GET,/api/station/stations/[id]/chargers,200,165.0,ok
+1796112787.282,GET,/api/queue/queues/[station_id],200,13.8,ok
+1796112787.316,POST,/api/reservation/reservations [POST],503,2011.5,fail
+1796112787.390,GET,/api/station/stations/[id]/chargers,200,63.3,ok
+1796112787.433,GET,/api/queue/queues/[station_id],200,12.3,ok
+1796112787.455,GET,/api/reservation/reservations,503,2004.3,fail
+1796112787.515,GET,/api/station/stations/[id]/chargers,200,28.0,ok
+1796112787.556,GET,/api/reservation/reservations,200,761.5,ok
+1796112787.615,POST,/api/reservation/reservations [POST],201,1047.5,ok
+1796112787.638,POST,/api/reservation/reservations [POST],201,1076.0,ok
+1796112787.638,GET,/api/station/stations/[id]/chargers,200,29.0,ok
+1796112787.682,GET,/api/reservation/reservations,200,22.8,ok
+1796112787.693,POST,/api/reservation/reservations [POST],201,117.9,ok
+1796112787.713,POST,/api/reservation/reservations [POST],201,1067.1,ok
+1796112787.714,POST,/api/reservation/reservations [POST],201,842.0,ok
+1796112787.716,GET,/api/station/stations/[id]/chargers,200,32.7,ok
+1796112787.738,POST,/api/reservation/reservations [POST],201,1785.0,ok
+1796112787.784,GET,/api/station/stations/[id]/chargers,200,69.6,ok
+1796112787.785,GET,/api/station/stations/[id]/chargers,200,43.4,ok
+1796112787.868,POST,/api/reservation/reservations [POST],201,128.7,ok
+1796112787.872,GET,/api/station/stations/[id]/chargers,200,105.9,ok
+1796112787.872,PATCH,/api/station/chargers/[id]/status,200,104.9,ok
+1796112787.881,DELETE,/api/queue/queues/[station_id]/leave,200,95.9,ok
+1796112787.887,DELETE,/api/queue/queues/[station_id]/leave,200,57.4,ok
+1796112787.941,POST,/api/reservation/reservations [POST],409,2328.2,conflict
+1796112787.943,POST,/api/reservation/reservations [POST],201,2127.6,ok
+1796112787.964,GET,/api/station/stations/[id]/chargers,200,70.3,ok
+1796112787.984,PATCH,/api/station/chargers/[id]/status,200,50.0,ok
+1796112787.986,GET,/api/station/stations/[id]/chargers,200,50.4,ok
+1796112787.988,GET,/api/station/stations/[id]/chargers,200,53.5,ok
+1796112788.040,GET,/api/reservation/reservations,200,699.9,ok
+1796112788.041,GET,/api/reservation/reservations,200,1692.9,ok
+1796112788.042,PATCH,/api/reservation/reservations/[id]/status,200,730.2,ok
+1796112788.043,POST,/api/reservation/reservations [POST],409,824.3,conflict
+1796112788.076,DELETE,/api/queue/queues/[station_id]/leave,200,20.3,ok
+1796112788.082,GET,/api/station/stations/[id]/chargers,200,106.5,ok
+1796112788.127,GET,/api/reservation/reservations,200,11.1,ok
+1796112788.169,GET,/api/station/stations/[id]/chargers,200,140.8,ok
+1796112788.174,GET,/api/station/stations/[id]/chargers,200,186.0,ok
+1796112788.175,GET,/api/station/stations/[id]/chargers,200,142.2,ok
+1796112788.271,GET,/api/station/stations/[id]/chargers,200,185.9,ok
+1796112788.284,GET,/api/queue/queues/[station_id],200,205.1,ok
+1796112788.284,POST,/api/reservation/reservations [POST],201,2070.5,ok
+1796112788.375,DELETE,/api/queue/queues/[station_id]/leave,200,251.2,ok
+1796112788.470,GET,/api/station/stations/[id]/chargers,200,281.1,ok
+1796112788.471,GET,/api/station/stations/[id]/chargers,200,265.7,ok
+1796112788.477,POST,/api/queue/queues/[station_id]/join,201,80.4,ok
+1796112788.481,GET,/api/station/stations/[id]/chargers,200,164.2,ok
+1796112788.557,GET,/api/station/stations/[id]/chargers,200,212.1,ok
+1796112788.568,GET,/api/queue/queues/[station_id],200,46.0,ok
+1796112788.579,GET,/api/reservation/reservations,200,409.7,ok
+1796112788.586,POST,/api/reservation/reservations [POST],201,2362.8,ok
+1796112788.589,POST,/api/reservation/reservations [POST],201,558.4,ok
+1796112788.589,GET,/api/station/stations/[id]/chargers,200,69.0,ok
+1796112788.591,GET,/api/station/stations/[id]/chargers,200,93.9,ok
+1796112788.592,GET,/api/reservation/reservations,200,369.6,ok
+1796112788.593,GET,/api/reservation/reservations,200,70.0,ok
+1796112788.594,GET,/api/reservation/reservations,200,278.9,ok
+1796112788.594,POST,/api/reservation/reservations [POST],409,588.5,conflict
+1796112788.679,PATCH,/api/reservation/reservations/[id]/status,200,850.4,ok
+1796112788.685,GET,/api/station/stations/[id]/chargers,200,98.2,ok
+1796112788.686,POST,/api/reservation/reservations [POST],201,1228.5,ok
+1796112788.687,POST,/api/reservation/reservations [POST],201,1000.7,ok
+1796112788.689,POST,/api/reservation/reservations [POST],201,2384.5,ok
+1796112788.767,GET,/api/reservation/reservations,200,61.9,ok
+1796112788.777,GET,/api/station/stations/[id]/chargers,200,166.5,ok
+1796112788.779,POST,/api/reservation/reservations [POST],201,1450.3,ok
+1796112788.783,POST,/api/reservation/reservations [POST],201,850.1,ok
+1796112788.864,POST,/api/reservation/reservations [POST],201,789.5,ok
+1796112788.866,GET,/api/station/stations/[id]/chargers,200,170.3,ok
+1796112788.874,GET,/api/station/stations/[id]/chargers,200,249.6,ok
+1796112788.876,POST,/api/reservation/reservations [POST],201,266.8,ok
+1796112788.958,PATCH,/api/station/chargers/[id]/status,200,227.1,ok
+1796112788.985,GET,/api/station/stations/[id]/chargers,200,189.0,ok
+1796112789.054,GET,/api/station/stations/[id]/chargers,200,228.7,ok
+1796112789.069,GET,/api/queue/queues/[station_id],200,462.2,ok
+1796112789.069,DELETE,/api/queue/queues/[station_id]/leave,200,446.2,ok
+1796112789.083,DELETE,/api/queue/queues/[station_id]/leave,200,475.7,ok
+1796112789.084,GET,/api/queue/queues/[station_id],200,474.9,ok
+1796112789.084,DELETE,/api/queue/queues/[station_id]/leave,200,459.7,ok
+1796112789.170,GET,/api/queue/queues/[station_id],200,471.8,ok
+1796112789.172,GET,/api/queue/queues/[station_id],200,545.1,ok
+1796112789.175,POST,/api/queue/queues/[station_id]/join,201,264.3,ok
+1796112789.175,GET,/api/queue/queues/[station_id],200,267.0,ok
+1796112789.177,POST,/api/queue/queues/[station_id]/join,201,549.5,ok
+1796112789.270,GET,/api/station/stations/[id]/chargers,200,361.9,ok
+1796112789.277,DELETE,/api/queue/queues/[station_id]/leave,200,60.0,ok
+1796112789.278,GET,/api/station/stations/[id]/chargers,200,272.9,ok
+1796112789.368,GET,/api/queue/queues/[station_id],200,63.0,ok
+1796112789.374,PATCH,/api/station/chargers/[id]/status,200,264.6,ok
+1796112789.473,GET,/api/station/stations/[id]/chargers,200,150.5,ok
+1796112789.486,GET,/api/station/stations/[id]/chargers,200,266.3,ok
+1796112789.501,POST,/api/queue/queues/[station_id]/join,201,85.0,ok
+1796112789.554,PATCH,/api/station/chargers/[id]/status,200,356.9,ok
+1796112789.652,DELETE,/api/queue/queues/[station_id]/leave,200,119.4,ok
+1796112789.671,POST,/api/reservation/reservations [POST],201,931.5,ok
+1796112789.671,GET,/api/station/stations/[id]/chargers,200,140.8,ok
+1796112789.676,GET,/api/queue/queues/[station_id],200,61.4,ok
+1796112789.681,PATCH,/api/station/chargers/[id]/status,200,374.1,ok
+1796112789.682,GET,/api/station/stations/[id]/chargers,200,138.3,ok
+1796112789.693,POST,/api/reservation/reservations [POST],201,863.6,ok
+1796112789.693,PATCH,/api/reservation/reservations/[id]/status,200,584.0,ok
+1796112789.757,GET,/api/queue/queues/[station_id],200,45.0,ok
+1796112789.772,DELETE,/api/queue/queues/[station_id]/leave,200,42.3,ok
+1796112789.781,GET,/api/station/stations/[id]/chargers,200,104.8,ok
+1796112789.869,POST,/api/reservation/reservations [POST],201,472.8,ok
+1796112789.871,GET,/api/queue/queues/[station_id],200,68.2,ok
+1796112789.873,POST,/api/reservation/reservations [POST],201,746.3,ok
+1796112789.874,GET,/api/station/stations/[id]/chargers,200,178.8,ok
+1796112789.876,PATCH,/api/reservation/reservations/[id]/status,200,675.5,ok
+1796112789.878,GET,/api/reservation/reservations,200,133.2,ok
+1796112789.881,GET,/api/station/stations/[id]/chargers,200,151.6,ok
+1796112789.882,POST,/api/reservation/reservations [POST],201,753.3,ok
+1796112789.883,POST,/api/reservation/reservations [POST],201,1076.3,ok
+1796112789.884,GET,/api/reservation/reservations,200,666.4,ok
+1796112789.887,POST,/api/reservation/reservations [POST],201,955.5,ok
+1796112789.888,POST,/api/reservation/reservations [POST],201,791.3,ok
+1796112789.969,GET,/api/queue/queues/[station_id],200,55.9,ok
+1796112789.971,GET,/api/station/stations/[id]/chargers,200,180.4,ok
+1796112789.975,GET,/api/station/stations/[id]/chargers,200,169.6,ok
+1796112790.074,GET,/api/queue/queues/[station_id],200,76.3,ok
+1796112790.076,GET,/api/station/stations/[id]/chargers,200,179.1,ok
+1796112790.084,POST,/api/reservation/reservations [POST],201,974.4,ok
+1796112790.085,POST,/api/reservation/reservations [POST],201,1103.8,ok
+1796112790.088,GET,/api/reservation/reservations,200,200.1,ok
+1796112790.174,GET,/api/station/stations/[id]/chargers,200,249.4,ok
+1796112790.279,GET,/api/station/stations/[id]/chargers,200,170.0,ok
+1796112790.280,GET,/api/station/stations/[id]/chargers,200,183.0,ok
+1796112790.286,GET,/api/station/stations/[id]/chargers,200,185.1,ok
+1796112790.367,GET,/api/station/stations/[id]/chargers,200,250.3,ok
+1796112790.372,POST,/api/reservation/reservations [POST],201,669.6,ok
+1796112790.381,GET,/api/queue/queues/[station_id],200,490.6,ok
+1796112790.388,POST,/api/reservation/reservations [POST],201,694.5,ok
+1796112790.389,POST,/api/queue/queues/[station_id]/join,201,59.5,ok
+1796112790.438,POST,/api/reservation/reservations [POST],201,523.3,ok
+1796112790.471,GET,/api/queue/queues/[station_id],200,63.7,ok
+1796112790.481,GET,/api/queue/queues/[station_id],200,583.2,ok
+1796112790.488,GET,/api/queue/queues/[station_id],200,579.8,ok
+1796112790.489,POST,/api/queue/queues/[station_id]/join,201,158.8,ok
+1796112790.493,DELETE,/api/queue/queues/[station_id]/leave,200,583.6,ok
+1796112790.494,DELETE,/api/queue/queues/[station_id]/leave,200,567.6,ok
+1796112790.495,POST,/api/queue/queues/[station_id]/join,201,498.8,ok
+1796112790.598,POST,/api/reservation/reservations [POST],201,683.0,ok
+1796112790.599,GET,/api/station/stations/[id]/chargers,200,187.4,ok
+1796112790.601,POST,/api/reservation/reservations [POST],201,501.3,ok
+1796112790.659,GET,/api/station/stations/[id]/chargers,200,249.1,ok
+1796112790.679,POST,/api/queue/queues/[station_id]/join,201,154.1,ok
+1796112790.680,GET,/api/reservation/reservations,200,272.4,ok
+1796112790.682,POST,/api/queue/queues/[station_id]/join,201,212.7,ok
+1796112790.690,POST,/api/reservation/reservations [POST],201,777.6,ok
+1796112790.781,GET,/api/station/stations/[id]/chargers,200,251.1,ok
+1796112790.855,GET,/api/station/stations/[id]/chargers,200,319.3,ok
+1796112790.877,POST,/api/reservation/reservations [POST],201,460.2,ok
+1796112790.878,GET,/api/station/stations/[id]/chargers,200,241.3,ok
+1796112790.974,POST,/api/queue/queues/[station_id]/join,201,62.5,ok
+1796112790.976,GET,/api/station/stations/[id]/chargers,200,253.4,ok
+1796112790.978,PATCH,/api/reservation/reservations/[id]/status,200,257.8,ok
+1796112790.979,PATCH,/api/station/chargers/[id]/status,200,151.5,ok
+1796112790.988,POST,/api/reservation/reservations [POST],201,659.2,ok
+1796112790.993,GET,/api/station/stations/[id]/chargers,200,303.2,ok
+1796112790.994,POST,/api/queue/queues/[station_id]/join,201,788.1,ok
+1796112790.996,DELETE,/api/queue/queues/[station_id]/leave,200,474.8,ok
+1796112790.997,POST,/api/queue/queues/[station_id]/join,201,976.1,ok
+1796112791.058,POST,/api/reservation/reservations [POST],201,535.5,ok
+1796112791.166,GET,/api/station/stations/[id]/chargers,200,259.5,ok
+1796112791.174,GET,/api/queue/queues/[station_id],200,632.8,ok
+1796112791.178,POST,/api/queue/queues/[station_id]/join,201,544.2,ok
+1796112791.188,POST,/api/queue/queues/[station_id]/join,201,473.6,ok
+1796112791.190,POST,/api/queue/queues/[station_id]/join,201,548.1,ok
+1796112791.273,GET,/api/station/stations/[id]/chargers,200,262.9,ok
+1796112791.274,GET,/api/station/stations/[id]/chargers,200,262.2,ok
+1796112791.282,DELETE,/api/queue/queues/[station_id]/leave,200,552.6,ok
+1796112791.356,GET,/api/reservation/reservations,200,342.5,ok
+1796112791.359,GET,/api/reservation/reservations,200,449.6,ok
+1796112791.370,GET,/api/station/stations/[id]/chargers,200,363.8,ok
+1796112791.373,GET,/api/reservation/reservations,200,273.8,ok
+1796112791.374,GET,/api/station/stations/[id]/chargers,200,334.4,ok
+1796112791.378,GET,/api/reservation/reservations,200,79.5,ok
+1796112791.474,GET,/api/station/stations/[id]/chargers,200,255.3,ok
+1796112791.476,GET,/api/station/stations/[id]/chargers,200,254.7,ok
+1796112791.481,DELETE,/api/queue/queues/[station_id]/leave,200,55.7,ok
+1796112791.482,POST,/api/queue/queues/[station_id]/join,201,455.2,ok
+1796112791.484,GET,/api/queue/queues/[station_id],200,442.3,ok
+1796112791.484,POST,/api/reservation/reservations [POST],201,270.9,ok
+1796112791.572,DELETE,/api/queue/queues/[station_id]/leave,200,41.3,ok
+1796112791.572,GET,/api/queue/queues/[station_id],200,273.4,ok
+1796112791.574,GET,/api/station/stations/[id]/chargers,200,178.2,ok
+1796112791.575,GET,/api/queue/queues/[station_id],200,363.7,ok
+1796112791.577,GET,/api/station/stations/[id]/chargers,200,183.7,ok
+1796112791.578,POST,/api/queue/queues/[station_id]/join,201,187.7,ok
+1796112791.655,POST,/api/reservation/reservations [POST],201,1149.1,ok
+1796112791.659,GET,/api/reservation/reservations,200,662.4,ok
+1796112791.668,PATCH,/api/reservation/reservations/[id]/status,200,77.4,ok
+1796112791.671,GET,/api/station/stations/[id]/chargers,200,166.7,ok
+1796112791.673,GET,/api/station/stations/[id]/chargers,200,141.8,ok
+1796112791.674,GET,/api/queue/queues/[station_id],200,82.3,ok
+1796112791.676,GET,/api/station/stations/[id]/chargers,200,169.4,ok
+1796112791.776,GET,/api/station/stations/[id]/chargers,200,183.2,ok
+1796112791.780,GET,/api/reservation/reservations,200,760.2,ok
+1796112791.780,GET,/api/station/stations/[id]/chargers,200,173.3,ok
+1796112791.785,GET,/api/reservation/reservations,200,464.3,ok
+1796112791.786,GET,/api/reservation/reservations,200,569.9,ok
+1796112791.874,POST,/api/reservation/reservations [POST],201,343.4,ok
+1796112791.878,GET,/api/station/stations/[id]/chargers,200,160.2,ok
+1796112791.879,PATCH,/api/station/chargers/[id]/status,200,269.8,ok
+1796112791.966,GET,/api/station/stations/[id]/chargers,200,247.5,ok
+1796112791.968,GET,/api/reservation/reservations,200,250.5,ok
+1796112791.972,PATCH,/api/reservation/reservations/[id]/status,200,580.1,ok
+1796112791.975,POST,/api/reservation/reservations [POST],201,566.3,ok
+1796112791.977,GET,/api/station/stations/[id]/chargers,200,168.8,ok
+1796112791.979,GET,/api/station/stations/[id]/chargers,200,260.8,ok
+1796112791.980,DELETE,/api/queue/queues/[station_id]/leave,200,277.5,ok
+1796112791.981,POST,/api/queue/queues/[station_id]/join,201,171.5,ok
+1796112792.071,GET,/api/station/stations/[id]/chargers,200,170.6,ok
+1796112792.078,DELETE,/api/queue/queues/[station_id]/leave,200,266.2,ok
+1796112792.079,DELETE,/api/queue/queues/[station_id]/leave,200,159.3,ok
+1796112792.081,POST,/api/queue/queues/[station_id]/join,201,254.7,ok
+1796112792.167,GET,/api/queue/queues/[station_id],200,69.5,ok
+1796112792.170,POST,/api/reservation/reservations [POST],201,467.2,ok
+1796112792.174,GET,/api/station/stations/[id]/chargers,200,262.5,ok
+1796112792.179,GET,/api/reservation/reservations,200,183.6,ok
+1796112792.271,GET,/api/station/stations/[id]/chargers,200,265.3,ok
+1796112792.273,GET,/api/reservation/reservations,200,71.7,ok
+1796112792.273,GET,/api/station/stations/[id]/chargers,200,279.1,ok
+1796112792.276,GET,/api/station/stations/[id]/chargers,200,236.4,ok
+1796112792.282,PATCH,/api/station/chargers/[id]/status,200,277.1,ok
+1796112792.339,GET,/api/reservation/reservations,200,25.6,ok
+1796112792.377,POST,/api/reservation/reservations [POST],201,847.9,ok
+1796112792.378,GET,/api/station/stations/[id]/chargers,200,276.8,ok
+1796112792.382,PATCH,/api/station/chargers/[id]/status,200,369.2,ok
+1796112792.383,GET,/api/reservation/reservations,200,369.4,ok
+1796112792.387,POST,/api/reservation/reservations [POST],201,776.1,ok
+1796112792.581,GET,/api/station/stations/[id]/chargers,200,268.5,ok
+1796112792.583,GET,/api/station/stations/[id]/chargers,200,269.2,ok
+1796112792.657,GET,/api/reservation/reservations,200,663.0,ok
+1796112792.660,GET,/api/reservation/reservations,200,561.4,ok
+1796112792.668,POST,/api/reservation/reservations [POST],201,351.1,ok
+1796112792.772,PATCH,/api/station/chargers/[id]/status,200,338.6,ok
+1796112792.775,GET,/api/station/stations/[id]/chargers,200,150.5,ok
+1796112792.777,POST,/api/queue/queues/[station_id]/join,201,108.4,ok
+1796112792.779,POST,/api/reservation/reservations [POST],201,353.6,ok
+1796112792.871,PATCH,/api/station/chargers/[id]/status,200,244.3,ok
+1796112792.875,POST,/api/queue/queues/[station_id]/join,201,557.5,ok
+1796112792.877,GET,/api/station/stations/[id]/chargers,200,206.3,ok
+1796112792.879,POST,/api/queue/queues/[station_id]/join,201,453.6,ok
+1796112792.881,POST,/api/queue/queues/[station_id]/join,201,452.2,ok
+1796112792.969,GET,/api/station/stations/[id]/chargers,200,171.2,ok
+1796112792.972,GET,/api/queue/queues/[station_id],200,522.8,ok
+1796112792.972,DELETE,/api/queue/queues/[station_id]/leave,200,276.0,ok
+1796112792.981,GET,/api/station/stations/[id]/chargers,200,160.1,ok
+1796112792.985,GET,/api/station/stations/[id]/chargers,200,162.2,ok
+1796112793.073,GET,/api/station/stations/[id]/chargers,200,181.5,ok
+1796112793.075,PATCH,/api/reservation/reservations/[id]/status,200,713.0,ok
+1796112793.075,POST,/api/reservation/reservations [POST],409,279.3,conflict
+1796112793.078,POST,/api/reservation/reservations [POST],201,861.9,ok
+1796112793.079,GET,/api/station/stations/[id]/chargers,200,160.7,ok
+1796112793.079,DELETE,/api/queue/queues/[station_id]/leave,200,84.1,ok
+1796112793.164,DELETE,/api/queue/queues/[station_id]/leave,200,146.0,ok
+1796112793.172,POST,/api/reservation/reservations [POST],201,239.3,ok
+1796112793.173,GET,/api/station/stations/[id]/chargers,200,176.7,ok
+1796112793.178,GET,/api/station/stations/[id]/chargers,200,157.4,ok
+1796112793.270,GET,/api/station/stations/[id]/chargers,200,144.5,ok
+1796112793.270,GET,/api/station/stations/[id]/chargers,200,167.8,ok
+1796112793.270,PATCH,/api/station/chargers/[id]/status,200,172.8,ok
+1796112793.273,PATCH,/api/station/chargers/[id]/status,200,148.7,ok
+1796112793.372,GET,/api/station/stations/[id]/chargers,200,165.3,ok
+1796112793.374,GET,/api/station/stations/[id]/chargers,200,166.0,ok
+1796112793.375,GET,/api/station/stations/[id]/chargers,200,160.3,ok
+1796112793.378,POST,/api/reservation/reservations [POST],409,1655.4,conflict
+1796112793.382,POST,/api/reservation/reservations [POST],201,1182.3,ok
+1796112793.384,POST,/api/reservation/reservations [POST],409,283.1,conflict
+1796112793.387,POST,/api/reservation/reservations [POST],201,1562.1,ok
+1796112793.387,GET,/api/reservation/reservations,200,499.0,ok
+1796112793.391,GET,/api/reservation/reservations,200,474.6,ok
+1796112793.409,PATCH,/api/reservation/reservations/[id]/status,200,401.1,ok
+1796112793.470,GET,/api/reservation/reservations,200,69.8,ok
+1796112793.473,GET,/api/station/stations/[id]/chargers,200,150.6,ok
+1796112793.476,GET,/api/station/stations/[id]/chargers,200,167.2,ok
+1796112793.476,GET,/api/queue/queues/[station_id],200,35.1,ok
+1796112793.477,GET,/api/queue/queues/[station_id],200,44.4,ok
+1796112793.577,POST,/api/reservation/reservations [POST],201,478.3,ok
+1796112793.580,DELETE,/api/queue/queues/[station_id]/leave,200,107.6,ok
+1796112793.667,GET,/api/station/stations/[id]/chargers,200,256.0,ok
+1796112793.675,GET,/api/queue/queues/[station_id],200,50.6,ok
+1796112793.676,GET,/api/station/stations/[id]/chargers,200,285.1,ok
+1796112793.679,GET,/api/station/stations/[id]/chargers,200,182.8,ok
+1796112793.681,GET,/api/station/stations/[id]/chargers,200,248.4,ok
+1796112793.755,POST,/api/reservation/reservations [POST],201,352.5,ok
+1796112793.771,GET,/api/station/stations/[id]/chargers,200,274.8,ok
+1796112793.773,PATCH,/api/station/chargers/[id]/status,200,339.3,ok
+1796112793.775,DELETE,/api/queue/queues/[station_id]/leave,200,77.6,ok
+1796112793.777,GET,/api/station/stations/[id]/chargers,200,279.3,ok
+1796112793.778,GET,/api/station/stations/[id]/chargers,200,249.3,ok
+1796112793.779,GET,/api/reservation/reservations,200,481.4,ok
+1796112793.783,POST,/api/reservation/reservations [POST],201,1566.4,ok
+1796112793.784,POST,/api/reservation/reservations [POST],201,1656.5,ok
+1796112793.789,PATCH,/api/reservation/reservations/[id]/status,200,394.9,ok
+1796112793.868,GET,/api/queue/queues/[station_id],200,42.0,ok
+1796112793.870,GET,/api/station/stations/[id]/chargers,200,357.4,ok
+1796112793.877,GET,/api/reservation/reservations,200,253.5,ok
+1796112793.878,GET,/api/queue/queues/[station_id],200,179.2,ok
+1796112793.879,GET,/api/station/stations/[id]/chargers,200,157.1,ok
+1796112793.880,POST,/api/reservation/reservations [POST],201,569.3,ok
+1796112793.970,GET,/api/station/stations/[id]/chargers,200,172.2,ok
+1796112793.978,PATCH,/api/station/chargers/[id]/status,200,179.7,ok
+1796112794.057,GET,/api/station/stations/[id]/chargers,200,242.0,ok
+1796112794.070,POST,/api/reservation/reservations [POST],201,838.3,ok
+1796112794.071,GET,/api/station/stations/[id]/chargers,200,259.9,ok
+1796112794.078,PATCH,/api/station/chargers/[id]/status,200,269.7,ok
+1796112794.078,GET,/api/station/stations/[id]/chargers,200,182.2,ok
+1796112794.172,DELETE,/api/queue/queues/[station_id]/leave,200,360.9,ok
+1796112794.172,GET,/api/queue/queues/[station_id],200,449.7,ok
+1796112794.177,GET,/api/station/stations/[id]/chargers,200,279.2,ok
+1796112794.184,GET,/api/station/stations/[id]/chargers,200,276.5,ok
+1796112794.190,GET,/api/reservation/reservations,200,364.0,ok
+1796112794.206,PATCH,/api/reservation/reservations/[id]/status,200,390.5,ok
+1796112794.207,GET,/api/reservation/reservations,200,421.0,ok
+1796112794.273,GET,/api/reservation/reservations,200,47.0,ok
+1796112794.369,POST,/api/queue/queues/[station_id]/join,201,437.4,ok
+1796112794.371,GET,/api/station/stations/[id]/chargers,200,258.8,ok
+1796112794.376,DELETE,/api/queue/queues/[station_id]/leave,200,153.8,ok
+1796112794.382,DELETE,/api/queue/queues/[station_id]/leave,200,484.0,ok
+1796112794.382,GET,/api/station/stations/[id]/chargers,200,258.6,ok
+1796112794.384,GET,/api/station/stations/[id]/chargers,200,265.2,ok
+1796112794.389,DELETE,/api/queue/queues/[station_id]/leave,200,456.5,ok
+1796112794.471,POST,/api/reservation/reservations [POST],409,748.1,conflict
+1796112794.473,POST,/api/reservation/reservations [POST],201,440.3,ok
+1796112794.475,GET,/api/queue/queues/[station_id],200,458.1,ok
+1796112794.481,GET,/api/station/stations/[id]/chargers,200,267.5,ok
+1796112794.484,GET,/api/queue/queues/[station_id],200,82.9,ok
+1796112794.486,GET,/api/station/stations/[id]/chargers,200,266.2,ok
+1796112794.489,DELETE,/api/queue/queues/[station_id]/leave,200,257.7,ok
+1796112794.490,POST,/api/queue/queues/[station_id]/join,201,76.4,ok
+1796112794.570,GET,/api/station/stations/[id]/chargers,200,172.0,ok
+1796112794.582,PATCH,/api/reservation/reservations/[id]/status,200,60.6,ok
+1796112794.674,GET,/api/station/stations/[id]/chargers,200,373.2,ok
+1796112794.681,GET,/api/station/stations/[id]/chargers,200,271.7,ok
+1796112794.772,GET,/api/station/stations/[id]/chargers,200,360.3,ok
+1796112794.774,PATCH,/api/station/chargers/[id]/status,200,544.9,ok
+1796112794.787,GET,/api/station/stations/[id]/chargers,200,382.4,ok
+1796112794.873,GET,/api/station/stations/[id]/chargers,200,360.5,ok
+1796112794.875,GET,/api/station/stations/[id]/chargers,200,449.7,ok
+1796112794.878,GET,/api/station/stations/[id]/chargers,200,354.5,ok
+1796112794.980,GET,/api/station/stations/[id]/chargers,200,443.1,ok
+1796112794.982,GET,/api/station/stations/[id]/chargers,200,443.0,ok
+1796112794.983,GET,/api/station/stations/[id]/chargers,200,290.4,ok
+1796112795.068,POST,/api/queue/queues/[station_id]/join,201,559.4,ok
+1796112795.072,DELETE,/api/queue/queues/[station_id]/leave,200,546.0,ok
+1796112795.083,GET,/api/queue/queues/[station_id],200,495.2,ok
+1796112795.091,PATCH,/api/station/chargers/[id]/status,200,581.4,ok
+1796112795.091,POST,/api/queue/queues/[station_id]/join,201,280.3,ok
+1796112795.169,POST,/api/queue/queues/[station_id]/join,201,341.3,ok
+1796112795.170,GET,/api/station/stations/[id]/chargers,200,259.7,ok
+1796112795.170,GET,/api/station/stations/[id]/chargers,200,278.0,ok
+1796112795.180,POST,/api/reservation/reservations [POST],201,1069.6,ok
+1796112795.271,GET,/api/queue/queues/[station_id],200,149.4,ok
+1796112795.271,GET,/api/station/stations/[id]/chargers,200,575.7,ok
+1796112795.275,GET,/api/station/stations/[id]/chargers,200,250.9,ok
+1796112795.283,DELETE,/api/queue/queues/[station_id]/leave,200,249.1,ok
+1796112795.392,DELETE,/api/queue/queues/[station_id]/leave,200,170.5,ok
+1796112795.500,GET,/api/station/stations/[id]/chargers,200,363.7,ok
+1796112795.503,GET,/api/station/stations/[id]/chargers,200,322.0,ok
+1796112795.576,GET,/api/station/stations/[id]/chargers,200,381.7,ok
+1796112795.577,GET,/api/station/stations/[id]/chargers,200,492.9,ok
+1796112795.579,POST,/api/queue/queues/[station_id]/join,201,163.8,ok
+1796112795.669,GET,/api/station/stations/[id]/chargers,200,462.2,ok
+1796112795.686,PATCH,/api/station/chargers/[id]/status,200,387.2,ok
+1796112795.686,GET,/api/station/stations/[id]/chargers,200,377.3,ok
+1796112795.773,GET,/api/station/stations/[id]/chargers,200,204.6,ok
+1796112795.777,PATCH,/api/station/chargers/[id]/status,200,456.6,ok
+1796112795.780,GET,/api/queue/queues/[station_id],200,38.7,ok
+1796112795.781,GET,/api/reservation/reservations,200,986.6,ok
+1796112795.782,PATCH,/api/reservation/reservations/[id]/status,200,1177.0,ok
+1796112795.783,POST,/api/reservation/reservations [POST],201,1663.0,ok
+1796112795.871,GET,/api/station/stations/[id]/chargers,200,244.2,ok
+1796112795.872,GET,/api/queue/queues/[station_id],200,45.4,ok
+1796112795.874,GET,/api/station/stations/[id]/chargers,200,246.4,ok
+1796112795.971,GET,/api/station/stations/[id]/chargers,200,229.3,ok
+1796112795.978,GET,/api/station/stations/[id]/chargers,200,270.9,ok
+1796112795.980,POST,/api/reservation/reservations [POST],409,1756.0,conflict
+1796112796.059,DELETE,/api/queue/queues/[station_id]/leave,200,172.6,ok
+1796112796.070,POST,/api/reservation/reservations [POST],201,466.3,ok
+1796112796.071,GET,/api/station/stations/[id]/chargers,200,272.5,ok
+1796112796.076,GET,/api/queue/queues/[station_id],200,170.5,ok
+1796112796.078,POST,/api/queue/queues/[station_id]/join,201,48.5,ok
+1796112796.081,GET,/api/station/stations/[id]/chargers,200,257.2,ok
+1796112796.082,PATCH,/api/station/chargers/[id]/status,200,284.5,ok
+1796112796.082,PATCH,/api/station/chargers/[id]/status,200,283.0,ok
+1796112796.174,GET,/api/station/stations/[id]/chargers,200,271.2,ok
+1796112796.175,POST,/api/reservation/reservations [POST],201,1087.5,ok
+1796112796.178,POST,/api/reservation/reservations [POST],201,1142.4,ok
+1796112796.179,POST,/api/reservation/reservations [POST],409,1284.3,conflict
+1796112796.180,GET,/api/reservation/reservations,200,357.6,ok
+1796112796.283,GET,/api/station/stations/[id]/chargers,200,195.6,ok
+1796112796.284,GET,/api/station/stations/[id]/chargers,200,263.3,ok
+1796112796.287,GET,/api/station/stations/[id]/chargers,200,204.0,ok
+1796112796.289,POST,/api/queue/queues/[station_id]/join,201,200.5,ok
+1796112796.374,GET,/api/station/stations/[id]/chargers,200,270.9,ok
+1796112796.375,POST,/api/reservation/reservations [POST],201,1276.9,ok
+1796112796.379,POST,/api/reservation/reservations [POST],201,821.3,ok
+1796112796.380,GET,/api/queue/queues/[station_id],200,50.4,ok
+1796112796.381,GET,/api/reservation/reservations,200,278.8,ok
+1796112796.382,GET,/api/station/stations/[id]/chargers,200,254.8,ok
+1796112796.459,POST,/api/reservation/reservations [POST],201,460.6,ok
+1796112796.469,GET,/api/queue/queues/[station_id],200,58.6,ok
+1796112796.471,GET,/api/queue/queues/[station_id],200,273.0,ok
+1796112796.474,POST,/api/reservation/reservations [POST],201,1167.9,ok
+1796112796.479,GET,/api/station/stations/[id]/chargers,200,264.6,ok
+1796112796.572,GET,/api/station/stations/[id]/chargers,200,375.4,ok
+1796112796.585,GET,/api/station/stations/[id]/chargers,200,368.1,ok
+1796112796.588,GET,/api/station/stations/[id]/chargers,200,274.6,ok
+1796112796.588,GET,/api/station/stations/[id]/chargers,200,275.0,ok
+1796112796.678,DELETE,/api/queue/queues/[station_id]/leave,200,191.4,ok
+1796112796.682,PATCH,/api/station/chargers/[id]/status,200,265.3,ok
+1796112796.683,PATCH,/api/reservation/reservations/[id]/status,200,57.4,ok
+1796112796.683,POST,/api/reservation/reservations [POST],201,355.1,ok
+1796112796.772,PATCH,/api/station/chargers/[id]/status,200,651.5,ok
+1796112796.775,POST,/api/queue/queues/[station_id]/join,201,649.2,ok
+1796112796.780,GET,/api/station/stations/[id]/chargers,200,291.8,ok
+1796112796.782,PATCH,/api/station/chargers/[id]/status,200,582.8,ok
+1796112796.783,PATCH,/api/reservation/reservations/[id]/status,200,75.3,ok
+1796112796.869,GET,/api/station/stations/[id]/chargers,200,364.8,ok
+1796112796.875,GET,/api/station/stations/[id]/chargers,200,396.8,ok
+1796112796.878,GET,/api/station/stations/[id]/chargers,200,469.8,ok
+1796112796.967,GET,/api/station/stations/[id]/chargers,200,440.5,ok
+1796112796.971,GET,/api/queue/queues/[station_id],200,154.3,ok
+1796112796.973,GET,/api/station/stations/[id]/chargers,200,356.1,ok
+1796112796.977,GET,/api/station/stations/[id]/chargers,200,388.1,ok
+1796112797.069,GET,/api/queue/queues/[station_id],200,58.7,ok
+1796112797.085,GET,/api/station/stations/[id]/chargers,200,286.8,ok
+1796112797.085,GET,/api/station/stations/[id]/chargers,200,379.4,ok
+1796112797.099,GET,/api/station/stations/[id]/chargers,200,370.6,ok
+1796112797.170,GET,/api/station/stations/[id]/chargers,200,238.1,ok
+1796112797.172,GET,/api/queue/queues/[station_id],200,49.9,ok
+1796112797.174,GET,/api/station/stations/[id]/chargers,200,464.7,ok
+1796112797.176,GET,/api/station/stations/[id]/chargers,200,557.1,ok
+1796112797.272,GET,/api/queue/queues/[station_id],200,64.4,ok
+1796112797.272,GET,/api/station/stations/[id]/chargers,200,274.4,ok
+1796112797.274,GET,/api/station/stations/[id]/chargers,200,267.7,ok
+1796112797.276,GET,/api/station/stations/[id]/chargers,200,366.6,ok
+1796112797.277,GET,/api/station/stations/[id]/chargers,200,268.8,ok
+1796112797.374,GET,/api/station/stations/[id]/chargers,200,268.2,ok
+1796112797.384,POST,/api/reservation/reservations [POST],201,973.8,ok
+1796112797.455,GET,/api/station/stations/[id]/chargers,200,239.1,ok
+1796112797.471,GET,/api/queue/queues/[station_id],200,49.7,ok
+1796112797.484,GET,/api/reservation/reservations,200,665.7,ok
+1796112797.486,GET,/api/reservation/reservations,200,655.2,ok
+1796112797.575,GET,/api/reservation/reservations,200,353.9,ok
+1796112797.579,GET,/api/station/stations/[id]/chargers,200,272.8,ok
+1796112797.580,GET,/api/station/stations/[id]/chargers,200,269.8,ok
+1796112797.583,GET,/api/station/stations/[id]/chargers,200,293.3,ok
+1796112797.710,GET,/api/reservation/reservations,200,811.4,ok
+1796112797.767,PATCH,/api/station/chargers/[id]/status,200,335.1,ok
+1796112797.782,GET,/api/station/stations/[id]/chargers,200,275.5,ok
+1796112797.868,GET,/api/station/stations/[id]/chargers,200,266.2,ok
+1796112797.876,GET,/api/station/stations/[id]/chargers,200,369.3,ok
+1796112797.966,PATCH,/api/station/chargers/[id]/status,200,461.2,ok
+1796112797.973,PATCH,/api/reservation/reservations/[id]/status,200,658.4,ok
+1796112797.977,POST,/api/reservation/reservations [POST],201,1560.0,ok
+1796112798.068,POST,/api/reservation/reservations [POST],409,452.5,conflict
+1796112798.068,GET,/api/station/stations/[id]/chargers,200,241.2,ok
+1796112798.070,POST,/api/reservation/reservations [POST],409,1248.9,conflict
+1796112798.171,POST,/api/queue/queues/[station_id]/join,201,660.8,ok
+1796112798.172,GET,/api/station/stations/[id]/chargers,200,174.0,ok
+1796112798.177,GET,/api/queue/queues/[station_id],200,443.0,ok
+1796112798.179,DELETE,/api/queue/queues/[station_id]/leave,200,396.6,ok
+1796112798.258,GET,/api/station/stations/[id]/chargers,200,227.2,ok
+1796112798.267,POST,/api/reservation/reservations [POST],201,666.8,ok
+1796112798.285,DELETE,/api/queue/queues/[station_id]/leave,200,69.2,ok
+1796112798.366,DELETE,/api/queue/queues/[station_id]/leave,200,171.2,ok
+1796112798.368,GET,/api/station/stations/[id]/chargers,200,253.7,ok
+1796112798.370,GET,/api/station/stations/[id]/chargers,200,155.6,ok
+1796112798.375,POST,/api/reservation/reservations [POST],201,1959.5,ok
+1796112798.379,POST,/api/reservation/reservations [POST],409,1278.6,conflict
+1796112798.382,PATCH,/api/reservation/reservations/[id]/status,200,1074.3,ok
+1796112798.473,GET,/api/station/stations/[id]/chargers,200,276.8,ok
+1796112798.578,POST,/api/reservation/reservations [POST],201,1360.7,ok
+1796112798.580,GET,/api/queue/queues/[station_id],200,153.6,ok
+1796112798.581,GET,/api/station/stations/[id]/chargers,200,172.8,ok
+1796112798.582,GET,/api/reservation/reservations,200,688.3,ok
+1796112798.687,POST,/api/reservation/reservations [POST],201,787.0,ok
+1796112798.687,POST,/api/reservation/reservations [POST],201,572.5,ok
+1796112798.690,GET,/api/reservation/reservations,200,378.2,ok
+1796112798.692,GET,/api/reservation/reservations,200,312.5,ok
+1796112798.693,GET,/api/reservation/reservations,200,268.0,ok
+1796112798.722,GET,/api/queue/queues/[station_id],200,12.4,ok
+1796112798.766,POST,/api/reservation/reservations [POST],409,651.1,conflict
+1796112798.773,PATCH,/api/reservation/reservations/[id]/status,200,22.1,ok
+1796112798.773,GET,/api/station/stations/[id]/chargers,200,145.3,ok
+1796112798.778,PATCH,/api/reservation/reservations/[id]/status,200,789.7,ok
+1796112798.780,GET,/api/queue/queues/[station_id],200,271.8,ok
+1796112798.785,GET,/api/queue/queues/[station_id],200,183.3,ok
+1796112798.786,DELETE,/api/queue/queues/[station_id]/leave,200,362.3,ok
+1796112798.854,POST,/api/reservation/reservations [POST],201,526.3,ok
+1796112798.868,GET,/api/queue/queues/[station_id],200,64.4,ok
+1796112798.868,GET,/api/station/stations/[id]/chargers,200,157.4,ok
+1796112798.873,GET,/api/queue/queues/[station_id],200,123.5,ok
+1796112798.874,GET,/api/station/stations/[id]/chargers,200,146.0,ok
+1796112798.878,POST,/api/reservation/reservations [POST],201,1754.2,ok
+1796112798.879,DELETE,/api/queue/queues/[station_id]/leave,200,251.6,ok
+1796112798.970,POST,/api/reservation/reservations [POST],409,244.0,conflict
+1796112798.973,GET,/api/station/stations/[id]/chargers,200,178.2,ok
+1796112798.979,GET,/api/station/stations/[id]/chargers,200,146.5,ok
+1796112799.070,GET,/api/station/stations/[id]/chargers,200,252.2,ok
+1796112799.074,GET,/api/station/stations/[id]/chargers,200,205.8,ok
+1796112799.170,GET,/api/station/stations/[id]/chargers,200,269.4,ok
+1796112799.173,GET,/api/station/stations/[id]/chargers,200,286.1,ok
+1796112799.175,GET,/api/station/stations/[id]/chargers,200,275.1,ok
+1796112799.175,GET,/api/station/stations/[id]/chargers,200,150.1,ok
+1796112799.178,POST,/api/queue/queues/[station_id]/join,201,273.9,ok
+1796112799.270,GET,/api/station/stations/[id]/chargers,200,355.0,ok
+1796112799.272,POST,/api/reservation/reservations [POST],409,1673.7,conflict
+1796112799.273,POST,/api/reservation/reservations [POST],409,885.6,conflict
+1796112799.276,GET,/api/station/stations/[id]/chargers,200,250.0,ok
+1796112799.277,POST,/api/queue/queues/[station_id]/join,201,341.4,ok
+1796112799.280,POST,/api/reservation/reservations [POST],409,966.8,conflict
+1796112799.282,GET,/api/reservation/reservations,200,447.8,ok
+1796112799.282,PATCH,/api/reservation/reservations/[id]/status,200,655.7,ok
+1796112799.369,GET,/api/station/stations/[id]/chargers,200,253.3,ok
+1796112799.371,GET,/api/station/stations/[id]/chargers,200,170.3,ok
+1796112799.371,GET,/api/queue/queues/[station_id],200,43.8,ok
+1796112799.374,POST,/api/reservation/reservations [POST],409,553.6,conflict
+1796112799.379,GET,/api/station/stations/[id]/chargers,200,162.1,ok
+1796112799.474,GET,/api/station/stations/[id]/chargers,200,176.5,ok
+1796112799.489,DELETE,/api/queue/queues/[station_id]/leave,200,69.7,ok
+1796112799.491,GET,/api/station/stations/[id]/chargers,200,278.3,ok
+1796112799.570,GET,/api/station/stations/[id]/chargers,200,355.5,ok
+1796112799.573,GET,/api/station/stations/[id]/chargers,200,185.2,ok
+1796112799.672,GET,/api/reservation/reservations,200,569.2,ok

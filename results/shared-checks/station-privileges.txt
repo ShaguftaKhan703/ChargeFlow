@@ -1,0 +1,9 @@
+Station database identity: station_svc
+PASS read stations: accepted
+PASS read chargers: accepted
+PASS update operational status: accepted
+PASS delete chargers: refused
+PASS rename stations: refused
+PASS read user emails: refused
+PASS change reservations: refused
+PASS read queues: refused

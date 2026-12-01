@@ -1,0 +1,185 @@
+.venv\Scripts\python.exe : #0 building with "desktop-linux" instance using docker driver
+At line:2 char:1
++ .venv\Scripts\python.exe scripts/dev.py test 2>&1 | Tee-Object -FileP ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (#0 building wit...g docker driver:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+
+#1 [internal] load build definition from Dockerfile.tests
+#1 transferring dockerfile: 480B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 276B 0.0s done
+#3 DONE 0.0s
+
+#4 [ 1/10] FROM docker.io/library/python:3.12-slim
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 7.43kB 0.0s done
+#5 DONE 0.1s
+
+#6 [ 5/10] COPY station-service/ station-service/
+#6 CACHED
+
+#7 [ 4/10] RUN pip install --no-cache-dir -r /tmp/requirements.txt pytest==9.2.0
+#7 CACHED
+
+#8 [ 3/10] COPY reservation-service/requirements.txt /tmp/requirements.txt
+#8 CACHED
+
+#9 [ 6/10] COPY reservation-service/ reservation-service/
+#9 CACHED
+
+#10 [ 7/10] COPY queue-service/ queue-service/
+#10 CACHED
+
+#11 [ 2/10] WORKDIR /workspace
+#11 CACHED
+
+#12 [ 8/10] COPY tests/ tests/
+#12 CACHED
+
+#13 [ 9/10] COPY scripts/ scripts/
+#13 DONE 0.1s
+
+#14 [10/10] COPY database/ database/
+#14 DONE 0.1s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 0.1s done
+#15 writing image sha256:6d9635679e6008c56550e87d43d58ce60df9208f59f406f8c3d09ad2aed2f2fa done
+#15 naming to docker.io/library/chargeflow-tests:dev-7e9e19eb1d3f 0.0s done
+#15 DONE 0.1s
+docker.io/library/chargeflow tests:dev 7	saved
+application/vnd.oci.image.manifest.v1+json sha256:93f55c447cdeaf4d23227f8aa4d1edeebefb2cbd00d9e6253c81041e6bb6d3a2
+Importing	elapsed: 15.9s	total:   0.0 B	(0.0 B/s)
+job.batch/chargeflow-check-8fc3f5 created
+...........................................................F.FF......... [ 82%]
+..........F....                                                          [100%]
+=================================== FAILURES ===================================
+__________________ test_queue_assignment_creates_reservation ___________________
+
+client = <httpx.Client object at 0x72b42c37b050>
+slot = (datetime.datetime(2026, 12, 15, 6, 45, 16, 263743, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 12, 15, 7, 45, 16, 263743, tzinfo=datetime.timezone.utc))
+
+    def test_queue_assignment_creates_reservation(client, slot):
+        entry = join_test_queue(client)
+
+        response = assign(client, slot)
+        assert response.status_code == 200, response.text
+
+        result = response.json()
+        queue_entry = result["queue_entry"]
+        reservation = result["reservation"]
+
+>       assert queue_entry["queue_id"] == entry["queue_id"]
+E       assert 7 == 9
+
+tests/test_queues.py:142: AssertionError
+__________ test_interrupted_assignment_recovers_existing_reservation ___________
+
+client = <httpx.Client object at 0x72b42bbc80b0>
+slot = (datetime.datetime(2026, 12, 24, 2, 3, 17, 343366, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 12, 24, 3, 3, 17, 343366, tzinfo=datetime.timezone.utc))
+
+    def test_interrupted_assignment_recovers_existing_reservation(client, slot):
+>       entry = join_test_queue(client)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_queues.py:243:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <httpx.Client object at 0x72b42bbc80b0>, user_id = 1
+
+    def join_test_queue(client, user_id=1):
+        response = client.post(
+            f"{QUEUE_URL}/queues/1/join",
+            json={"user_id": user_id},
+        )
+>       assert response.status_code == 201, response.text
+E       AssertionError: {"detail":"User is already waiting at this station"}
+E       assert 409 == 201
+E        +  where 409 = <Response [409 Conflict]>.status_code
+
+tests/test_queues.py:66: AssertionError
+______________ test_concurrent_assignment_requests_are_idempotent ______________
+
+client = <httpx.Client object at 0x72b42bbbbfb0>
+slot = (datetime.datetime(2027, 2, 7, 19, 50, 17, 382700, tzinfo=datetime.timezone.utc), datetime.datetime(2027, 2, 7, 20, 50, 17, 382700, tzinfo=datetime.timezone.utc))
+
+    def test_concurrent_assignment_requests_are_idempotent(client, slot):
+>       entry = join_test_queue(client)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_queues.py:270:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = <httpx.Client object at 0x72b42bbbbfb0>, user_id = 1
+
+    def join_test_queue(client, user_id=1):
+        response = client.post(
+            f"{QUEUE_URL}/queues/1/join",
+            json={"user_id": user_id},
+        )
+>       assert response.status_code == 201, response.text
+E       AssertionError: {"detail":"User is already waiting at this station"}
+E       assert 409 == 201
+E        +  where 409 = <Response [409 Conflict]>.status_code
+
+tests/test_queues.py:66: AssertionError
+________________________ test_three_service_review_demo ________________________
+
+    def test_three_service_review_demo():
+        station_url = os.getenv("STATION_URL", "http://localhost:8001")
+        reservation_url = os.getenv("RESERVATION_URL", "http://localhost:8002")
+        queue_url = os.getenv("QUEUE_URL", "http://localhost:8003")
+
+        with (
+            httpx.Client(base_url=station_url, timeout=15) as station,
+            httpx.Client(base_url=reservation_url, timeout=15) as reservation,
+            httpx.Client(base_url=queue_url, timeout=15) as queue,
+        ):
+            for client in (station, reservation, queue):
+                assert client.get("/health").status_code == 200
+                assert client.get("/ready").status_code == 200
+
+            stations = station.get("/stations")
+            assert stations.status_code == 200
+            assert any(item["station_id"] == 1 for item in stations.json()["stations"])
+            proxy = queue.get("/queues/stations")
+            assert proxy.status_code == 200
+            assert proxy.json()["data"] == stations.json()
+            chargers = station.get("/stations/1/chargers")
+            assert chargers.status_code == 200 and chargers.json()["chargers"]
+            assert queue.get("/queues/stations/999999/chargers").status_code == 404
+            assert station.patch("/chargers/1/status", json={"status": "reserved"}).status_code == 400
+
+            waiting = queue.get("/queues/1")
+            assert waiting.status_code == 200
+>           assert waiting.json()["queue"] == [], "Use an empty station 1 queue; do not assign another driver's entry"
+E           AssertionError: Use an empty station 1 queue; do not assign another driver's entry
+E           assert [{'queue_id':..._id': 1, ...}] == []
+E
+E             Left contains one more item: {'queue_id': 9, 'user_id': 1, 'user_name': 'Driver 1', 'station_id': 1, ...}
+E             Use -v to get more diff
+
+tests/test_smoke.py:41: AssertionError
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/starlette/testclient.py:37
+  /usr/local/lib/python3.12/site-packages/starlette/testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_queues.py::test_queue_assignment_creates_reservation - asse...
+FAILED tests/test_queues.py::test_interrupted_assignment_recovers_existing_reservation
+FAILED tests/test_queues.py::test_concurrent_assignment_requests_are_idempotent
+FAILED tests/test_smoke.py::test_three_service_review_demo - AssertionError: ...
+4 failed, 83 passed, 1 warning in 5.86s
+Setup failed: Tests failed; inspect job/chargeflow-check-8fc3f5. No application data was cleared.

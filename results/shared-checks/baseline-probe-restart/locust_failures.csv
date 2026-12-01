@@ -1,0 +1,9 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,/api/queue/queues/[station_id]/join,CatchResponseError('Queue join: unexpected HTTP 503'),5,2026-12-01T08:12:53Z,2026-12-01T08:13:06Z
+POST,/api/reservation/reservations [POST],CatchResponseError('Reservation creation: unexpected HTTP 503'),25,2026-12-01T08:12:53Z,2026-12-01T08:13:07Z
+DELETE,/api/queue/queues/[station_id]/leave,CatchResponseError('Queue leave: unexpected HTTP 503'),9,2026-12-01T08:12:54Z,2026-12-01T08:13:06Z
+PATCH,/api/station/chargers/[id]/status,CatchResponseError('Charger status update: unexpected HTTP 503'),2,2026-12-01T08:12:54Z,2026-12-01T08:12:54Z
+GET,/api/queue/queues/[station_id],CatchResponseError('Queue status: unexpected HTTP 503'),7,2026-12-01T08:12:54Z,2026-12-01T08:13:05Z
+GET,/api/reservation/reservations,CatchResponseError('Reservation status: unexpected HTTP 503'),14,2026-12-01T08:12:54Z,2026-12-01T08:13:07Z
+PATCH,/api/reservation/reservations/[id]/status,CatchResponseError('Reservation status update: unexpected HTTP 503'),6,2026-12-01T08:12:54Z,2026-12-01T08:13:07Z
+GET,/api/station/stations/[id]/chargers,CatchResponseError('Station availability: unexpected HTTP 503'),22,2026-12-01T08:12:54Z,2026-12-01T08:13:03Z

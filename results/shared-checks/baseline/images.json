@@ -1,0 +1,6 @@
+{
+  "chargeflow-frontend": "chargeflow-frontend:dev-6a429b7d7dfb",
+  "queue-service": "chargeflow-queue:dev-4ea683688427",
+  "reservation-service": "chargeflow-reservation:dev-d400ffe764d3",
+  "station-service": "chargeflow-station:dev-f4c9a285a419"
+}

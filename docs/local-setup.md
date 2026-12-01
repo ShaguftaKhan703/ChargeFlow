@@ -93,8 +93,10 @@ regression, reservation, queue recovery/concurrency, smoke, setup safety, and
 Station metrics checks. The Job has no retries, a five-minute deadline, and an
 automatic one-hour expiry; logs remain available until then.
 
-Integration tests require an idle synthetic dataset and an empty waiting queue
-at station 1. They create/cancel bookings and create assignment history. Queue
+Integration tests require an idle synthetic dataset and no waiting/assigning
+drivers at station 1. Live tests check this before starting. Use
+`python scripts/check_combined.py` for full verification with disposable data.
+They create/cancel bookings and create assignment history. Queue
 tests intentionally modify their own test entries to simulate interrupted
 assignment. Do not run live browser mutations or load experiments concurrently.
 No test command clears other users' queues or resets the database.
@@ -165,8 +167,8 @@ down` without volume deletion. A later `up` restores the configured replicas.
   `process`, `service`, `instance`) and excludes probe/metrics requests. Errors
   are 5xx; p50/p99 cover a rolling 15-second server-side window. CPU/network
   counters are cumulative. Client timeouts/crash losses need the load generator.
-- Reservation and Queue internals are unchanged. Queue instrumentation remains
-  Keerthy's task; the dashboard shows missing metrics for an uninstrumented API.
+- All three APIs now expose compatible per-instance metrics. Queue uses its
+  owner's connection pool and persisted assignment/retry implementation.
 - New teammates should branch from the same reviewed `shagufta` baseline, run
   `up` and `test`, and keep service changes in their own branches. Existing
   Bash experiment scripts can run in the team's agreed Bash/WSL environment.
@@ -194,8 +196,9 @@ changes in this baseline. They are functional checks, not load measurements.
 | Station database-loss readiness | Isolated database stopped: `/health` returned 200 and `/ready` returned 503. |
 | Frontend through Kubernetes | Existing live browser test passed: real API dashboard counts, confirmed reservation, queue join/status/leave; the test booking was cancelled. |
 
-There were no changes inside `reservation-service/` or `queue-service/`.
+At that historical baseline, there were no changes inside `reservation-service/` or `queue-service/`.
 The only edit to an existing owner helper was the shared Queue role script's
-base64 decode flag for the supported GNU Bash/WSL environment. Queue metrics
-remain unimplemented; no complete monitoring/load/failure/restore result is
-claimed by these setup checks.
+base64 decode flag for the supported GNU Bash/WSL environment. Later merges add
+Queue metrics/pooling, Reservation experiments, and backup/restore scripts.
+See the current architecture/runbook and `results/shared-checks/` for subsequent
+verification. Historical functional checks are not load/restore measurements.

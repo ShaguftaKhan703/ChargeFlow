@@ -56,7 +56,7 @@ def main():
     try:
         run("docker", "network", "create", network)
         network_created = True
-        run("docker", "run", "-d", "--name", database, "--network", network, "--tmpfs", "/var/lib/postgresql/data", "-e", "POSTGRES_PASSWORD", "-e", "POSTGRES_USER=chargeflow", "-e", "POSTGRES_DB=chargeflow", "postgres:16")
+        run("docker", "run", "-d", "--name", database, "--network", network, "--tmpfs", "/var/lib/postgresql/data", "-e", "POSTGRES_PASSWORD", "-e", "POSTGRES_USER=chargeflow", "-e", "POSTGRES_DB=chargeflow", "postgres:16@sha256:9e2cf6287f25c3151f4c9421ccce2b17f3e60061c111a29165e0d2cdd9ff0a97")
         created.append(database)
         for _ in range(60):
             result = subprocess.run(["docker", "exec", database, "pg_isready", "-U", "chargeflow"], capture_output=True)

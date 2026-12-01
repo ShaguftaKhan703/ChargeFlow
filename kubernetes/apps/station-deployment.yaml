@@ -37,12 +37,14 @@ spec:
               exec:
                 command: ["sleep", "5"]
           readinessProbe:
+            timeoutSeconds: 5
             httpGet:
               path: /ready
               port: 8000
             initialDelaySeconds: 3
             periodSeconds: 5
           livenessProbe:
+            timeoutSeconds: 3
             httpGet:
               path: /health
               port: 8000

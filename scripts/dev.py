@@ -213,7 +213,21 @@ def up(target):
     print("Docker's separate data is not used by these Kubernetes endpoints.")
 
 
+def check_test_queue(target):
+    sql = "SELECT count(*) FROM queue_entries WHERE station_id=1 AND status IN ('waiting','assigning')"
+    command = ["psql", "-U", "chargeflow", "-d", "chargeflow", "-tA", "-v", "ON_ERROR_STOP=1", "-c", sql]
+    if target == "docker":
+        count = run("docker", "compose", "exec", "-T", "postgres", *command, capture=True)
+    else:
+        count = k("exec", "postgres-0", "--", *command, capture=True)
+    if int(count.strip()) != 0:
+        raise RuntimeError("Station 1 has waiting/assigning drivers. No integration tests were started. "
+                           "Preserve those entries and use: python scripts/check_combined.py")
+
+
 def tests(target, unit_only):
+    if not unit_only:
+        check_test_queue(target)
     directories = [*(ROOT / f"{service}-service" for service in SERVICES), ROOT / "tests", ROOT / "scripts", DATABASE]
     paths = [ROOT / "Dockerfile.tests", *[path for directory in directories for path in directory.rglob("*") if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc" and path.name != ".env"]]
     image = image_tag("tests", paths)

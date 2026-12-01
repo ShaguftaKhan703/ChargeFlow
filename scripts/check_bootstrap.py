@@ -29,7 +29,7 @@ def main():
         return run("docker", "exec", "-i", name, "psql", "-U", "chargeflow", "-d", database, "-v", "ON_ERROR_STOP=1", "-tA", data=text, expected=expected)
 
     try:
-        run("docker", "run", "-d", "--name", name, "--tmpfs", "/var/lib/postgresql/data", "-e", "POSTGRES_PASSWORD", "-e", "POSTGRES_USER=chargeflow", "-e", "POSTGRES_DB=chargeflow", "postgres:16")
+        run("docker", "run", "-d", "--name", name, "--tmpfs", "/var/lib/postgresql/data", "-e", "POSTGRES_PASSWORD", "-e", "POSTGRES_USER=chargeflow", "-e", "POSTGRES_DB=chargeflow", "postgres:16@sha256:9e2cf6287f25c3151f4c9421ccce2b17f3e60061c111a29165e0d2cdd9ff0a97")
         created = True
         for _ in range(60):
             check = subprocess.run(["docker", "exec", name, "pg_isready", "-U", "chargeflow"], capture_output=True)

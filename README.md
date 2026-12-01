@@ -14,7 +14,7 @@ The project focuses on **microservices, scalability, fault tolerance, and data c
 - **Database:** PostgreSQL
 - **Containerization:** Docker, Docker Compose
 - **Communication:** REST APIs (HTTP)
-- **Testing:** Swagger UI, Locust (planned)
+- **Testing:** Pytest, browser checks, Swagger UI, Locust
 - **Version Control:** GitHub
 
 ## Project Structure
@@ -39,9 +39,18 @@ Each service has its own `main.py`, `requirements.txt`, and `Dockerfile`.
 
 ## October 29 Design Review
 
+For the current merged deployment, see the [current architecture](docs/architecture-current.md),
+[demo runbook](docs/demo-runbook.md), [security evidence](docs/security-current.md),
+[recorded experiments](docs/experiments.md), and [SLO](SLO.md).
+The [cost and tenancy notes](docs/cost-and-tenancy.md) distinguish measured local
+resources from an illustrative cloud pricing comparison.
+
 See [the design review](docs/design-review-oct-29.md) for the architecture diagram, technology tradeoffs, instance counts, data ownership, complete API contracts, timeout/retry rules, consistency guarantees, failure recovery, scaling plan, proposed SLO, security boundaries, and numerical failure predictions.
 
-This follow-up document distinguishes implemented behavior from plans and unmeasured targets. Local verification passed 59 regression checks and 7 live integration tests, with all four containers healthy. Failure injection, scaling demonstrations, and performance measurements are December deliverables. These changes still need to be committed/pushed, and the professor's GitHub access must be verified before submission.
+The October review is historical. Current replica counts, keyed retries,
+metrics and measured December experiments are described in the links above.
+Use `python scripts/check_combined.py` for full backend verification with a
+disposable database when existing demo records must be preserved.
 
 ## How to Run the Project
 

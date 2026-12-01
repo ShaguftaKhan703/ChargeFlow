@@ -1,0 +1,48 @@
+[2026-12-01 00:22:56,973] LAPTOP-DVGN5ALU/INFO/locust.main: Starting Locust 2.47.0
+[2026-12-01 00:22:56,980] LAPTOP-DVGN5ALU/INFO/locust.main: Run time limit set to 75 seconds
+[2026-12-01 00:22:56,982] LAPTOP-DVGN5ALU/INFO/locust.runners: Ramping to 18 users at a rate of 18.00 per second
+[2026-12-01 00:22:56,987] LAPTOP-DVGN5ALU/INFO/locust.runners: All users spawned: {"ChargeFlowUser": 18} (18 total users)
+[2026-12-01 00:24:09,561] LAPTOP-DVGN5ALU/INFO/locust.main: --run-time limit reached, shutting down
+
+
+=======================================================
+CHARGEFLOW EXPECTED BUSINESS CONFLICT SUMMARY
+=======================================================
+Reservation creation: 150
+Total expected HTTP 409 conflicts: 150
+Queue leave - entry already absent: 1
+Queue cleanup successes: 7
+Queue cleanup failures: 0
+=======================================================
+Conflict report saved to: results\shared-checks\baseline\conflicts.csv
+These are business outcomes, not system failures.
+=======================================================
+[2026-12-01 00:24:10,250] LAPTOP-DVGN5ALU/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /api/queue/queues/[station_id]                                                   316     0(0.00%) |    219      11     973    150 |    4.31        0.00
+POST     /api/queue/queues/[station_id]/join                                              247     0(0.00%) |    275      14    1299    200 |    3.37        0.00
+DELETE   /api/queue/queues/[station_id]/leave                                             240     0(0.00%) |    262      11     970    240 |    3.28        0.00
+DELETE   /api/queue/queues/[station_id]/leave [cleanup]                                     7     0(0.00%) |     59      35      77     68 |    0.10        0.00
+GET      /api/reservation/reservations                                                    288     0(0.00%) |    361      10    2318    270 |    3.93        0.00
+POST     /api/reservation/reservations [POST]                                             527     0(0.00%) |    805      94    3568    710 |    7.19        0.00
+PATCH    /api/reservation/reservations/[id]/status                                        156     0(0.00%) |    378      14    2107    320 |    2.13        0.00
+PATCH    /api/station/chargers/[id]/status                                                148     0(0.00%) |    337      30    1203    310 |    2.02        0.00
+GET      /api/station/stations/[id]/chargers                                             1349     0(0.00%) |    268      27    1231    250 |   18.41        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      3278     0(0.00%) |    366      10    3568    270 |   44.74        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /api/queue/queues/[station_id]                                                        150    260    350    380    520    620    760    770    970    970    970    316
+POST     /api/queue/queues/[station_id]/join                                                   200    310    400    470    610    680    870    960   1300   1300   1300    247
+DELETE   /api/queue/queues/[station_id]/leave                                                  240    320    390    430    540    640    820    840    970    970    970    240
+DELETE   /api/queue/queues/[station_id]/leave [cleanup]                                         68     69     69     69     77     77     77     77     77     77     77      7
+GET      /api/reservation/reservations                                                         270    420    520    580    790    940   1400   2100   2300   2300   2300    288
+POST     /api/reservation/reservations [POST]                                                  710    910   1000   1100   1400   1600   2100   2500   3600   3600   3600    527
+PATCH    /api/reservation/reservations/[id]/status                                             320    430    520    610    780    950   1100   1200   2100   2100   2100    156
+PATCH    /api/station/chargers/[id]/status                                                     310    370    410    450    520    600    830    870   1200   1200   1200    148
+GET      /api/station/stations/[id]/chargers                                                   250    280    310    340    410    500    700    930   1200   1200   1200   1349
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            270    360    450    520    760   1000   1300   1600   2600   3600   3600   3278

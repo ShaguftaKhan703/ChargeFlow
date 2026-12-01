@@ -7,7 +7,7 @@ import threading
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from unittest.mock import MagicMock, Mock
+from unittest.mock import MagicMock, Mock, call
 
 import httpx
 import psycopg2
@@ -84,7 +84,7 @@ def test_readiness_reports_database_outage(service, monkeypatch):
     else:
         monkeypatch.setattr(
             service,
-            "get_pool",
+            "get_db_pool" if hasattr(service, "get_db_pool") else "get_pool",
             Mock(side_effect=psycopg2.OperationalError())
         )
 
@@ -101,7 +101,8 @@ def test_readiness_checks_database_and_releases_connection(service, monkeypatch)
     else:
         pool = Mock()
         pool.getconn.return_value = conn
-        monkeypatch.setattr(service, "get_pool", lambda: pool)
+        getter = "get_db_pool" if hasattr(service, "get_db_pool") else "get_pool"
+        monkeypatch.setattr(service, getter, lambda: pool)
         release = pool.putconn
 
     with TestClient(service.app) as client:
@@ -444,11 +445,9 @@ def test_queue_delegates_charger_selection_to_reservation(
         "status": "assigned"
     }
 
-    monkeypatch.setattr(
-        queue,
-        "get_db_connection",
-        Mock(side_effect=[read_conn, write_conn])
-    )
+    connection_pool = Mock()
+    connection_pool.getconn.side_effect = [read_conn, write_conn]
+    monkeypatch.setattr(queue, "get_db_pool", lambda: connection_pool)
 
     create = Mock(
         return_value={
@@ -478,8 +477,9 @@ def test_queue_delegates_charger_selection_to_reservation(
     assert payload["assignment_id"] == "test-assignment-123"
     assert "charger_id" not in payload
 
-    read_conn.close.assert_called_once()
-    write_conn.close.assert_called_once()
+    assert connection_pool.putconn.call_args_list == [call(read_conn), call(write_conn)]
+    read_conn.close.assert_not_called()
+    write_conn.close.assert_not_called()
 
 
 def test_reservation_pool_initializes_once_under_concurrent_requests(

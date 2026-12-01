@@ -17,7 +17,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
         - name: postgres
-          image: postgres:16
+          image: postgres:16@sha256:9e2cf6287f25c3151f4c9421ccce2b17f3e60061c111a29165e0d2cdd9ff0a97
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5432
@@ -41,6 +41,7 @@ spec:
               mountPath: /docker-entrypoint-initdb.d
               readOnly: true
           readinessProbe:
+            timeoutSeconds: 3
             exec:
               command:
                 - sh
@@ -49,6 +50,8 @@ spec:
             initialDelaySeconds: 5
             periodSeconds: 5
           livenessProbe:
+            timeoutSeconds: 5
+            failureThreshold: 6
             exec:
               command:
                 - sh
