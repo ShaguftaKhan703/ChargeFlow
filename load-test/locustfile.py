@@ -21,7 +21,7 @@ USER_IDS = [
     int(value.strip())
     for value in os.getenv(
         "CHARGEFLOW_USER_IDS",
-        ",".join(map(str, range(1, 22))),
+        ",".join(map(str, range(1, 21))),
     ).split(",")
     if value.strip()
 ]
@@ -79,6 +79,10 @@ EXPECTED_CONFLICT_COUNTS = defaultdict(int)
 # was already absent.
 QUEUE_LEAVE_ALREADY_ABSENT = 0
 
+# Track cleanup outcomes.
+QUEUE_CLEANUP_SUCCESSES = 0
+QUEUE_CLEANUP_FAILURES = 0
+
 # Expected conflict CSV output path.
 CONFLICT_REPORT_PATH = os.getenv(
     "CHARGEFLOW_CONFLICTS_CSV",
@@ -115,15 +119,16 @@ def report_expected_conflicts(environment, **kwargs):
         f"{QUEUE_LEAVE_ALREADY_ABSENT}"
     )
 
+    print(f"Queue cleanup successes: {QUEUE_CLEANUP_SUCCESSES}")
+    print(f"Queue cleanup failures: {QUEUE_CLEANUP_FAILURES}")
+
     print("=" * 55)
 
-    # Create output directory if necessary.
     output_directory = os.path.dirname(CONFLICT_REPORT_PATH)
 
     if output_directory:
         os.makedirs(output_directory, exist_ok=True)
 
-    # Export expected conflicts separately from Locust statistics.
     with open(
         CONFLICT_REPORT_PATH,
         "w",
@@ -160,12 +165,23 @@ def report_expected_conflicts(environment, **kwargs):
             "Expected queue-entry-already-absent outcome",
         ])
 
+        writer.writerow([
+            "Queue cleanup successes",
+            QUEUE_CLEANUP_SUCCESSES,
+            "Successful cleanup operations",
+        ])
+
+        writer.writerow([
+            "Queue cleanup failures",
+            QUEUE_CLEANUP_FAILURES,
+            "Unexpected cleanup failures",
+        ])
+
     print(f"Conflict report saved to: {CONFLICT_REPORT_PATH}")
     print("These are business outcomes, not system failures.")
     print("=" * 55)
 
 
-# Register report generation when the Locust test stops.
 events.test_stop.add_listener(report_expected_conflicts)
 
 
@@ -187,7 +203,6 @@ class ChargeFlowUser(HttpUser):
     """
 
     host = BASE_URL
-
     wait_time = between(0.01, 0.05)
 
     def on_start(self):
@@ -202,8 +217,48 @@ class ChargeFlowUser(HttpUser):
             )
 
         self.active_queue_station = None
-
         self.created_reservations = []
+
+    def on_stop(self):
+        """Leave any active queue entry when this virtual user stops."""
+        global QUEUE_LEAVE_ALREADY_ABSENT
+        global QUEUE_CLEANUP_SUCCESSES
+        global QUEUE_CLEANUP_FAILURES
+
+        if self.active_queue_station is None:
+            return
+
+        station_id = self.active_queue_station
+
+        try:
+            with self.client.delete(
+                f"/api/queue/queues/{station_id}/leave",
+                params={"user_id": self.user_id},
+                name="/api/queue/queues/[station_id]/leave [cleanup]",
+                catch_response=True,
+            ) as response:
+
+                if response.status_code == 200:
+                    QUEUE_CLEANUP_SUCCESSES += 1
+                    self.active_queue_station = None
+                    response.success()
+
+                elif response.status_code == 404:
+                    QUEUE_LEAVE_ALREADY_ABSENT += 1
+                    QUEUE_CLEANUP_SUCCESSES += 1
+                    self.active_queue_station = None
+                    response.success()
+
+                else:
+                    QUEUE_CLEANUP_FAILURES += 1
+                    response.failure(
+                        "Queue cleanup: unexpected HTTP "
+                        f"{response.status_code}"
+                    )
+
+        except Exception:
+            QUEUE_CLEANUP_FAILURES += 1
+            raise
 
     # -----------------------------------------------------
     # Expected conflict handling
@@ -213,16 +268,11 @@ class ChargeFlowUser(HttpUser):
         """
         Treat known HTTP 409 business conflicts as successful
         test outcomes, while counting them separately.
-
-        The real HTTP request remains in Locust statistics.
         """
 
         if response.status_code in EXPECTED_CONFLICTS:
-
             EXPECTED_CONFLICT_COUNTS[operation] += 1
-
             response.success()
-
             return True
 
         return False
@@ -235,7 +285,6 @@ class ChargeFlowUser(HttpUser):
         """Mark unexpected HTTP errors as Locust failures."""
 
         if response.status_code >= 400:
-
             response.failure(
                 f"{operation}: unexpected HTTP "
                 f"{response.status_code}"
@@ -269,7 +318,6 @@ class ChargeFlowUser(HttpUser):
 
     @task(40)
     def view_station_availability(self):
-
         station_id = random.choice(STATION_IDS)
 
         with self.client.get(
@@ -289,7 +337,6 @@ class ChargeFlowUser(HttpUser):
 
     @task(10)
     def view_reservation_status(self):
-
         with self.client.get(
             "/api/reservation/reservations",
             params={
@@ -307,7 +354,6 @@ class ChargeFlowUser(HttpUser):
 
     @task(10)
     def view_queue_status(self):
-
         station_id = random.choice(STATION_IDS)
 
         with self.client.get(
@@ -327,7 +373,6 @@ class ChargeFlowUser(HttpUser):
 
     @task(15)
     def create_reservation(self):
-
         station_id = random.choice(STATION_IDS)
 
         start_time, end_time = self.booking_window()
@@ -346,7 +391,6 @@ class ChargeFlowUser(HttpUser):
             catch_response=True,
         ) as response:
 
-            # Overlapping reservations are expected business conflicts.
             if self.expected_conflict(
                 response,
                 "Reservation creation",
@@ -354,13 +398,9 @@ class ChargeFlowUser(HttpUser):
                 return
 
             if response.status_code in (200, 201):
-
                 try:
                     reservation = response.json()
-
-                    reservation_id = reservation.get(
-                        "reservation_id"
-                    )
+                    reservation_id = reservation.get("reservation_id")
 
                     if reservation_id is not None:
                         self.created_reservations.append(
@@ -384,24 +424,18 @@ class ChargeFlowUser(HttpUser):
 
     @task(15)
     def manage_queue_membership(self):
-
         global QUEUE_LEAVE_ALREADY_ABSENT
 
-        # Join a queue when this virtual user has no active entry.
         if self.active_queue_station is None:
-
             station_id = random.choice(STATION_IDS)
 
             with self.client.post(
                 f"/api/queue/queues/{station_id}/join",
-                json={
-                    "user_id": self.user_id,
-                },
+                json={"user_id": self.user_id},
                 name="/api/queue/queues/[station_id]/join",
                 catch_response=True,
             ) as response:
 
-                # Duplicate waiting entries return HTTP 409.
                 if self.expected_conflict(
                     response,
                     "Queue join",
@@ -416,28 +450,20 @@ class ChargeFlowUser(HttpUser):
                     "Queue join",
                 )
 
-        # Leave the queue when this virtual user has an active entry.
         else:
-
             station_id = self.active_queue_station
 
             with self.client.delete(
                 f"/api/queue/queues/{station_id}/leave",
-                params={
-                    "user_id": self.user_id,
-                },
+                params={"user_id": self.user_id},
                 name="/api/queue/queues/[station_id]/leave",
                 catch_response=True,
             ) as response:
 
                 if response.status_code == 404:
-
                     QUEUE_LEAVE_ALREADY_ABSENT += 1
-
                     response.success()
-
                     self.active_queue_station = None
-
                     return
 
                 if response.status_code == 200:
@@ -454,7 +480,6 @@ class ChargeFlowUser(HttpUser):
 
     @task(5)
     def update_charger_status(self):
-
         charger_id = random.choice(CHARGER_IDS)
 
         status = random.choice([
@@ -462,9 +487,7 @@ class ChargeFlowUser(HttpUser):
             "charging",
         ])
 
-        payload = {
-            "status": status,
-        }
+        payload = {"status": status}
 
         with self.client.patch(
             f"/api/station/chargers/{charger_id}/status",
@@ -480,8 +503,6 @@ class ChargeFlowUser(HttpUser):
 
     @task(5)
     def update_reservation_status(self):
-
-        # No reservation to update yet.
         if not self.created_reservations:
             return
 
@@ -494,9 +515,7 @@ class ChargeFlowUser(HttpUser):
             "completed",
         ])
 
-        payload = {
-            "status": new_status,
-        }
+        payload = {"status": new_status}
 
         with self.client.patch(
             f"/api/reservation/reservations/{reservation_id}/status",
@@ -512,7 +531,6 @@ class ChargeFlowUser(HttpUser):
                 return
 
             if response.status_code == 200:
-
                 if reservation_id in self.created_reservations:
                     self.created_reservations.remove(
                         reservation_id
