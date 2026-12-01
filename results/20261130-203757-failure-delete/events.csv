@@ -1,0 +1,8 @@
+time,event,detail
+1796099877.864,load-start,users=20 booking_date=2033-10-01 replicas=2
+1796099997.908,inject,mode=delete pod=reservation-service-6868776f9-2rfkl
+1796099998.002,replica-lost,ready=1/2
+1796100003.996,recovered,ready=2/2
+1796100178.134,load-end,locust exit=0
+1796100180.551,queue-cleanup,left=0
+1796100180.734,data-check,overlapping_confirmed_pairs=0 duplicate_assignment_ids=0 confirmed_reservations=8244

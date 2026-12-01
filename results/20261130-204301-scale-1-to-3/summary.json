@@ -1,0 +1,102 @@
+{
+  "phases": {
+    "before": {
+      "seconds": 110.00399994850159,
+      "all": {
+        "requests": 38990,
+        "rps": 354.4416568329623,
+        "fails": 0,
+        "fail_pct": 0.0,
+        "conflicts": 4077,
+        "p50": 6.2,
+        "p99": 214.5,
+        "good": 38990,
+        "bad": 0
+      },
+      "reservation": {
+        "requests": 11677,
+        "rps": 106.15068547931523,
+        "fails": 0,
+        "fail_pct": 0.0,
+        "conflicts": 4077,
+        "p50": 50.2,
+        "p99": 265.4,
+        "good": 11677,
+        "bad": 0
+      },
+      "fail_statuses": {}
+    },
+    "during": {
+      "seconds": 16.44099998474121,
+      "all": {
+        "requests": 5883,
+        "rps": 357.8249501526656,
+        "fails": 0,
+        "fail_pct": 0.0,
+        "conflicts": 595,
+        "p50": 7.7,
+        "p99": 225.7,
+        "good": 5883,
+        "bad": 0
+      },
+      "reservation": {
+        "requests": 1779,
+        "rps": 108.20509711398813,
+        "fails": 0,
+        "fail_pct": 0.0,
+        "conflicts": 595,
+        "p50": 23.3,
+        "p99": 280.4,
+        "good": 1779,
+        "bad": 0
+      },
+      "fail_statuses": {}
+    },
+    "after": {
+      "seconds": 161.90700006484985,
+      "all": {
+        "requests": 60351,
+        "rps": 372.75102358654755,
+        "fails": 0,
+        "fail_pct": 0.0,
+        "conflicts": 6181,
+        "p50": 9.6,
+        "p99": 153.5,
+        "good": 60341,
+        "bad": 10
+      },
+      "reservation": {
+        "requests": 17764,
+        "rps": 109.71730680504764,
+        "fails": 0,
+        "fail_pct": 0.0,
+        "conflicts": 6181,
+        "p50": 13.8,
+        "p99": 172.1,
+        "good": 17760,
+        "bad": 4
+      },
+      "fail_statuses": {}
+    }
+  },
+  "slo": {
+    "requests": 31220,
+    "rps": 108.27044723187808,
+    "fails": 0,
+    "fail_pct": 0.0,
+    "conflicts": 10853,
+    "p50": 20.7,
+    "p99": 244.5,
+    "good": 31216,
+    "bad": 4,
+    "budget": 312,
+    "met": true,
+    "slo_ms": 500,
+    "target": 0.99
+  },
+  "data_check": {
+    "overlapping_confirmed_pairs": 0,
+    "duplicate_assignment_ids": 0,
+    "confirmed_reservations": 8471
+  }
+}

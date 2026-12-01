@@ -1,0 +1,10 @@
+# 2026-11-30 20:32:46 PST  commit 4508a4e
+connected as reservation_svc
+OK  read reservations: accepted
+OK  cancel a reservation (status only): accepted
+OK  delete reservations: refused (permission denied for table reservations)
+OK  rewrite reservation times: refused (permission denied for table reservations)
+OK  change a charger's status (Station owns chargers): refused (permission denied for table chargers)
+OK  read the queue (Queue owns it): refused (permission denied for table queue_entries)
+OK  read user emails: refused (permission denied for table users)
+OK  drop the reservations table: refused (must be owner of table reservations)
