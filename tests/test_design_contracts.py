@@ -262,6 +262,25 @@ def test_queue_preserves_reservation_business_errors(
     assert post.call_count == 1
 
 
+@pytest.mark.parametrize("status,payload,expected,calls",[
+    (200,{"eligible":False},409,1),
+    (200,{},502,1),
+    (200,{"eligible":"true"},502,1),
+    (503,{},503,3),
+])
+def test_queue_eligibility_fails_closed(services,monkeypatch,status,payload,expected,calls):
+    queue=services["queue"]
+    get=Mock(return_value=httpx.Response(status,json=payload))
+    monkeypatch.setattr(queue.httpx,"get",get)
+    monkeypatch.setattr(queue.time,"sleep",Mock())
+    start=datetime.now(timezone.utc)+timedelta(days=1)
+    with pytest.raises(HTTPException) as error:
+        queue.ensure_queue_eligible(1,queue.JoinQueueRequest(user_id=1,
+            start_time=start,end_time=start+timedelta(hours=1)))
+    assert error.value.status_code==expected
+    assert get.call_count==calls
+
+
 @pytest.mark.parametrize(
     "failure",
     ["timeout", "503", "invalid_json"]
@@ -414,6 +433,25 @@ def test_station_closes_connection_after_database_error(
         assert client.get("/stations").status_code == 503
 
     conn.close.assert_called_once()
+
+
+def test_idempotent_create_can_replay_after_original_start(services, monkeypatch):
+    import uuid
+    reservation = services["reservation"]
+    start = datetime.now(timezone.utc) - timedelta(minutes=5)
+    end = start + timedelta(hours=1)
+    key = uuid.uuid4()
+    existing = (21, 1, 1, start, end, "cancelled", 1)
+    monkeypatch.setattr(reservation, "get_reservation_by_assignment_id", lambda _: existing)
+    insert = Mock(side_effect=AssertionError("A replay must never create another booking"))
+    monkeypatch.setattr(reservation, "insert_reservation", insert)
+    with TestClient(reservation.app) as client:
+        response = client.post("/reservations", headers={"Idempotency-Key":str(key)}, json={
+            "user_id":1,"charger_id":1,"start_time":start.isoformat(),"end_time":end.isoformat()})
+    assert response.status_code == 201
+    assert response.json()["reservation_id"] == 21
+    assert response.json()["status"] == "cancelled"
+    insert.assert_not_called()
 
 
 def test_queue_delegates_charger_selection_to_reservation(

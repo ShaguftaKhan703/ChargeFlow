@@ -6,373 +6,421 @@
     <meta name="theme-color" content="#087f70" />
     <meta
       name="description"
-      content="Find EV charging stations, reserve a charger, and manage your place in the ChargeFlow waiting queue."
+      content="See charger schedules, manage bookings and follow automatic queue assignments."
     />
-    <title>ChargeFlow — Find your next charge.</title>
+    <title>ChargeFlow — Your charging plans</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="style.css" />
     <script src="app.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <svg
-      class="icon-library"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <symbol id="i-bolt" viewBox="0 0 24 24">
-        <path d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z" />
-      </symbol>
-      <symbol id="i-pin" viewBox="0 0 24 24">
-        <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
-        <circle cx="12" cy="10" r="2.5" />
-      </symbol>
-      <symbol id="i-plug" viewBox="0 0 24 24">
-        <path d="M8 3v5m8-5v5M5 8h14v3a7 7 0 0 1-14 0V8Zm7 10v4" />
-      </symbol>
-      <symbol id="i-refresh" viewBox="0 0 24 24">
-        <path d="M20 7a9 9 0 1 0 1 9M20 3v5h-5" />
-      </symbol>
-      <symbol id="i-check" viewBox="0 0 24 24">
-        <path d="m5 12 4 4L19 6" />
-      </symbol>
-      <symbol id="i-clock" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 7v5l3 2" />
-      </symbol>
-      <symbol id="i-people" viewBox="0 0 24 24">
-        <circle cx="9" cy="7" r="3" />
-        <path
-          d="M3 21v-3a6 6 0 0 1 12 0v3m1-17a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 4v3"
-        />
-      </symbol>
-    </svg>
-
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="#overview" aria-label="ChargeFlow home">
-          <span class="brand-mark">
-            <svg class="icon" aria-hidden="true"><use href="#i-bolt" /></svg>
-          </span>
+          <span class="brand-mark">ϟ</span>
           Charge
           <span>Flow</span>
         </a>
         <nav aria-label="Main navigation">
-          <a href="#overview">Overview</a>
           <a href="#stations">Stations</a>
-          <a href="#reserve">Reserve</a>
-          <a href="#queue">Waiting queue</a>
+          <a href="#bookings">My reservations</a>
+          <a href="#queue">Waiting list</a>
         </nav>
-        <span class="project-label">EV charging, made simple</span>
+        <span class="project-label">A clearer way to charge</span>
       </div>
     </header>
-
     <main id="main" class="container">
-      <section id="overview" class="hero" aria-labelledby="page-title">
-        <div>
-          <p class="eyebrow">A little less waiting. A little more going.</p>
-          <h1 id="page-title">Find your next charge.</h1>
-          <p class="hero-copy">
-            Explore nearby stations, book your charging time,
-            <br class="desktop-break" />
-            or find your place in the queue.
-          </p>
-        </div>
-        <button
-          id="refresh-dashboard"
-          class="button button-secondary"
-          type="button"
-        >
-          <svg class="icon" aria-hidden="true"><use href="#i-refresh" /></svg>
-          <span>Refresh availability</span>
-        </button>
-      </section>
-
-      <div
-        id="dashboard-message"
-        class="message"
-        role="status"
-        aria-live="polite"
-        hidden
-      ></div>
       <section
-        class="stats"
-        aria-label="Charging overview"
-        aria-busy="true"
-        id="stats"
+        id="auth-panel"
+        class="panel auth-panel"
+        aria-labelledby="auth-title"
       >
-        <article class="stat-card">
-          <span class="stat-icon">
-            <svg class="icon" aria-hidden="true"><use href="#i-pin" /></svg>
-          </span>
-          <div>
-            <p>Total stations</p>
-            <strong id="total-stations">—</strong>
-            <span class="stat-caption">Places to plug in</span>
-          </div>
-        </article>
-        <article class="stat-card">
-          <span class="stat-icon">
-            <svg class="icon" aria-hidden="true"><use href="#i-plug" /></svg>
-          </span>
-          <div>
-            <p>Total chargers</p>
-            <strong id="total-chargers">—</strong>
-            <span class="stat-caption" id="chargers-caption">
-              Across all stations
-            </span>
-          </div>
-        </article>
-        <article class="stat-card stat-available">
-          <span class="stat-icon">
-            <svg class="icon" aria-hidden="true"><use href="#i-bolt" /></svg>
-          </span>
-          <div>
-            <p>Available chargers</p>
-            <strong id="available-chargers">—</strong>
-            <span class="stat-caption">Current equipment status</span>
-          </div>
-        </article>
-      </section>
-
-      <section id="stations" class="section" aria-labelledby="stations-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">YOUR NEXT STOP</p>
-            <h2 id="stations-title">Charging stations</h2>
-          </div>
-          <p id="updated-at" class="muted">Loading station information…</p>
+        <p class="eyebrow">WELCOME TO CHARGEFLOW</p>
+        <h1 id="auth-title">Log in to plan your next charge.</h1>
+        <p class="muted">
+          Manage your reservations and follow your place in the queue.
+        </p>
+        <div class="auth-tabs" aria-label="Account options">
+          <button
+            id="login-tab"
+            class="button button-primary"
+            type="button"
+            aria-pressed="true"
+          >
+            Log in
+          </button>
+          <button
+            id="signup-tab"
+            class="button button-secondary"
+            type="button"
+            aria-pressed="false"
+          >
+            Create account
+          </button>
         </div>
-        <div
-          id="station-list"
-          class="station-grid"
+        <form id="auth-form">
+          <div id="auth-name-field" class="field" hidden>
+            <label for="auth-name">Full name</label>
+            <input
+              id="auth-name"
+              name="name"
+              autocomplete="name"
+              maxlength="100"
+            />
+          </div>
+          <div class="field">
+            <label for="auth-email">Email address</label>
+            <input
+              id="auth-email"
+              name="email"
+              type="email"
+              autocomplete="username"
+              maxlength="150"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="auth-password">Password</label>
+            <input
+              id="auth-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              maxlength="128"
+              required
+            />
+          </div>
+          <div id="auth-confirm-field" class="field" hidden>
+            <label for="auth-confirm-password">Confirm password</label>
+            <input
+              id="auth-confirm-password"
+              type="password"
+              autocomplete="new-password"
+              maxlength="128"
+            />
+          </div>
+          <p id="password-help" class="help-text" hidden>
+            Use at least 12 characters. Spaces and special characters are
+            welcome.
+          </p>
+          <button
+            id="auth-submit"
+            class="button button-primary full-width"
+            type="submit"
+          >
+            Log in
+          </button>
+        </form>
+        <p
+          id="auth-message"
+          class="message"
+          role="status"
           aria-live="polite"
-          aria-busy="true"
-        >
-          <p class="empty-state">Finding charging stations…</p>
-        </div>
-        <div class="panel station-detail">
+          hidden
+        ></p>
+      </section>
+      <div id="workspace" hidden>
+        <section id="overview" class="hero" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">PLAN YOUR NEXT STOP</p>
+            <h1 id="page-title">Find your next charge.</h1>
+            <p class="hero-copy">
+              See what's free, manage your bookings, and follow your place in
+              line.
+            </p>
+          </div>
+          <button
+            id="refresh-dashboard"
+            class="button button-secondary"
+            type="button"
+          >
+            Refresh everything
+          </button>
+        </section>
+        <section class="panel driver-bar" aria-label="Your account">
+          <div>
+            <strong id="driver-name"></strong>
+            <p id="account-email" class="help-text"></p>
+          </div>
+          <button
+            id="logout-button"
+            class="button button-secondary"
+            type="button"
+          >
+            Log out
+          </button>
+        </section>
+        <div
+          id="dashboard-message"
+          class="message"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></div>
+        <section class="panel time-panel" aria-labelledby="time-title">
           <div class="panel-heading">
             <div>
-              <h3 id="selected-station-title">Choose a station</h3>
-              <p id="selected-station-location" class="muted">
-                Select a station to explore its chargers.
-              </p>
+              <p class="eyebrow">YOUR CHARGING WINDOW</p>
+              <h2 id="time-title">When would you like to charge?</h2>
             </div>
-            <span class="small-label">CHARGER STATUS</span>
+            <button id="now-window" class="text-button" type="button">
+              Now, for 1 hour
+            </button>
           </div>
-          <div id="charger-list" class="charger-grid">
-            <p class="empty-state">Chargers will appear here.</p>
-          </div>
-          <p class="help-text">
-            Equipment status is a snapshot, not a booking calendar. Your
-            selected time is checked when you reserve.
+          <form id="availability-form" class="time-form">
+            <div class="field">
+              <label for="start-time">Start time</label>
+              <input id="start-time" type="datetime-local" required step="60" />
+            </div>
+            <div class="field">
+              <label for="end-time">End time</label>
+              <input id="end-time" type="datetime-local" required step="60" />
+            </div>
+            <button id="apply-time" class="button button-primary" type="submit">
+              Check availability
+            </button>
+          </form>
+          <p id="window-label" class="context-label">
+            Checking your selected time…
           </p>
-        </div>
-      </section>
-
-      <div class="actions-grid">
-        <section id="reserve" class="panel" aria-labelledby="reserve-title">
-          <div class="panel-heading">
-            <div class="heading-with-icon">
-              <span class="section-icon">
-                <svg class="icon" aria-hidden="true">
-                  <use href="#i-clock" />
-                </svg>
+          <p class="help-text">
+            Times use your device's timezone. Maximum booking length: 8 hours.
+            Availability below applies to this window.
+          </p>
+        </section>
+        <section
+          class="stats booking-stats"
+          aria-label="Charging overview"
+          id="stats"
+          aria-busy="true"
+        >
+          <article class="stat-card">
+            <div>
+              <p>Stations</p>
+              <strong id="total-stations">—</strong>
+              <span class="stat-caption">Choose your next stop</span>
+            </div>
+          </article>
+          <article class="stat-card">
+            <div>
+              <p>Chargers</p>
+              <strong id="total-chargers">—</strong>
+              <span id="chargers-caption" class="stat-caption">
+                Across all stations
               </span>
+            </div>
+          </article>
+          <article class="stat-card stat-available">
+            <div>
+              <p>Free for your time</p>
+              <strong id="available-chargers">—</strong>
+              <span class="stat-caption">Booking-aware availability</span>
+            </div>
+          </article>
+          <article class="stat-card">
+            <div>
+              <p>Your upcoming bookings</p>
+              <strong id="my-booking-count">—</strong>
+              <span class="stat-caption">For the loaded driver</span>
+            </div>
+          </article>
+        </section>
+        <section id="stations" class="section" aria-labelledby="stations-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">FIND YOUR CHARGER</p>
+              <h2 id="stations-title">Charging stations</h2>
+            </div>
+            <p id="updated-at" class="muted">Loading…</p>
+          </div>
+          <div id="station-list" class="station-grid">
+            <p class="empty-state">Finding charging stations…</p>
+          </div>
+          <section
+            class="panel station-detail"
+            aria-labelledby="selected-station-title"
+          >
+            <div class="panel-heading">
               <div>
-                <h2 id="reserve-title">Make time to recharge.</h2>
-                <p class="muted">Reserve a charger for your next stop.</p>
+                <h3 id="selected-station-title">Choose a station</h3>
+                <p id="selected-station-location" class="muted"></p>
+              </div>
+              <span class="small-label">BOOKINGS &amp; EQUIPMENT</span>
+            </div>
+            <div id="charger-list" class="schedule-grid"></div>
+            <p class="help-text">
+              A future reservation blocks its booked time. “Free now” and “free
+              for your selected time” can differ. Schedules cover 48 hours from
+              the selected start; equipment status is shown separately.
+            </p>
+          </section>
+        </section>
+        <div class="actions-grid">
+          <section id="reserve" class="panel" aria-labelledby="reserve-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">BOOK A TIME</p>
+                <h2 id="reserve-title">Reserve your charger</h2>
+                <p id="booker-label" class="muted"></p>
               </div>
             </div>
-          </div>
-          <form id="reservation-form">
-            <div class="form-row">
+            <form id="reservation-form">
               <div class="field">
-                <label for="reservation-user">User ID</label>
-                <input
-                  id="reservation-user"
-                  name="user_id"
-                  type="number"
-                  min="1"
-                  step="1"
-                  required
-                  placeholder="Your existing user ID"
-                  inputmode="numeric"
-                  aria-describedby="user-help"
-                />
-              </div>
-              <div class="field">
-                <label for="reservation-charger">Charger ID</label>
-                <select
-                  id="reservation-charger"
-                  name="charger_id"
-                  required
-                  disabled
-                >
+                <label for="reservation-charger">
+                  Charger for the selected time
+                </label>
+                <select id="reservation-charger" required disabled>
                   <option value="">Choose a station first</option>
                 </select>
               </div>
-            </div>
-            <p id="reservation-station" class="context-label">
-              No station selected
-            </p>
-            <div class="form-row">
-              <div class="field">
-                <label for="start-time">Start time</label>
-                <input
-                  id="start-time"
-                  name="start_time"
-                  type="datetime-local"
-                  required
-                  step="60"
-                />
-              </div>
-              <div class="field">
-                <label for="end-time">End time</label>
-                <input
-                  id="end-time"
-                  name="end_time"
-                  type="datetime-local"
-                  required
-                  step="60"
-                />
-              </div>
-            </div>
-            <p class="help-text">
-              Times use your device’s local timezone. Reservations can last up
-              to 8 hours.
-            </p>
-            <p id="user-help" class="help-text">
-              Use a user ID already provisioned by your team. This demo has no
-              sign-in or account creation.
-            </p>
-            <button
-              id="reserve-button"
-              class="button button-primary full-width"
-              type="submit"
-              disabled
-            >
-              Confirm reservation
-            </button>
-          </form>
-          <div
-            id="reservation-message"
-            class="message"
-            role="status"
-            aria-live="polite"
-            hidden
-          ></div>
-        </section>
-
-        <section id="queue" class="panel" aria-labelledby="queue-title">
-          <div class="panel-heading">
-            <div class="heading-with-icon">
-              <span class="section-icon">
-                <svg class="icon" aria-hidden="true">
-                  <use href="#i-people" />
-                </svg>
-              </span>
-              <div>
-                <h2 id="queue-title">Good things take a queue.</h2>
-                <p class="muted">Keep your place while a charger frees up.</p>
-              </div>
-            </div>
-          </div>
-          <form id="queue-form">
-            <div class="form-row">
-              <div class="field">
-                <label for="queue-user">User ID</label>
-                <input
-                  id="queue-user"
-                  name="user_id"
-                  type="number"
-                  min="1"
-                  step="1"
-                  required
-                  placeholder="Your existing user ID"
-                  inputmode="numeric"
-                />
-              </div>
-              <div class="field">
-                <label for="queue-station">Station</label>
-                <select id="queue-station" name="station_id" required disabled>
-                  <option value="">Loading stations…</option>
-                </select>
-              </div>
-            </div>
-            <div class="queue-buttons">
+              <p id="reservation-station" class="context-label"></p>
+              <p id="reservation-window" class="help-text"></p>
               <button
-                id="join-button"
-                class="button button-primary"
+                id="reserve-button"
+                class="button button-primary full-width"
                 type="submit"
                 disabled
               >
-                Join queue
+                Confirm reservation
               </button>
-              <button
-                id="check-queue-button"
-                class="button button-secondary"
-                type="button"
-                disabled
-              >
-                Check my status
-              </button>
-              <button
-                id="leave-button"
-                class="button button-text"
-                type="button"
-                disabled
-              >
-                Leave queue
+            </form>
+            <div
+              id="reservation-message"
+              class="message"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></div>
+            <a class="section-link" href="#bookings">See your reservations</a>
+          </section>
+          <section id="queue" class="panel" aria-labelledby="queue-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">LET A CHARGER COME TO YOU</p>
+                <h2 id="queue-title">Waiting list</h2>
+                <p class="muted">
+                  Request any charger at your station for the selected time.
+                </p>
+              </div>
+            </div>
+            <form id="queue-form">
+              <div class="field">
+                <label for="queue-station">Station</label>
+                <select id="queue-station" required disabled>
+                  <option value="">Loading stations…</option>
+                </select>
+              </div>
+              <p id="queue-window" class="help-text"></p>
+              <p
+                id="queue-eligibility"
+                class="help-text"
+                role="status"
+                aria-live="polite"
+              ></p>
+              <div class="queue-buttons">
+                <button
+                  id="join-button"
+                  class="button button-primary"
+                  type="submit"
+                  disabled
+                >
+                  Join waiting list
+                </button>
+                <button
+                  id="check-queue-button"
+                  class="button button-secondary"
+                  type="button"
+                >
+                  Check my status
+                </button>
+                <button
+                  id="leave-button"
+                  class="button button-text"
+                  type="button"
+                  disabled
+                >
+                  Leave queue
+                </button>
+              </div>
+            </form>
+            <p id="automation-status" class="help-text"></p>
+            <div
+              id="queue-message"
+              class="message"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></div>
+            <div
+              id="my-queue-status"
+              class="queue-progress"
+              role="status"
+              aria-live="polite"
+            >
+              Load a driver to see your request.
+            </div>
+            <div class="queue-heading">
+              <h3>Waiting at this station</h3>
+              <button id="refresh-queue" class="text-button" type="button">
+                Refresh queue
               </button>
             </div>
-          </form>
-          <div
-            id="queue-message"
-            class="message"
-            role="status"
-            aria-live="polite"
-            hidden
-          ></div>
-          <div class="queue-heading">
-            <h3>Waiting at this station</h3>
-            <button
-              id="refresh-queue"
-              class="text-button"
-              type="button"
-              disabled
-            >
-              Refresh queue
-            </button>
+            <p id="queue-summary" class="muted"></p>
+            <ol id="queue-list" class="queue-list"></ol>
+            <details class="queue-history">
+              <summary>Your recent queue activity</summary>
+              <div id="queue-history-list"></div>
+            </details>
+            <p class="help-text">
+              The earliest eligible request is offered a charger by Reservation
+              Service. Cancelling or finishing a booking frees its remaining
+              time for compatible requests. Older untimed entries need a
+              requested time before automatic assignment.
+            </p>
+          </section>
+        </div>
+        <section id="bookings" class="section" aria-labelledby="bookings-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">YOUR PLANS, IN ONE PLACE</p>
+              <h2 id="bookings-title">My reservations</h2>
+            </div>
+            <div class="field">
+              <label for="reservation-filter">Show</label>
+              <select id="reservation-filter">
+                <option value="upcoming">Upcoming &amp; charging</option>
+                <option value="all">All reservations</option>
+                <option value="cancelled">Cancelled</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
           </div>
-          <p id="queue-summary" class="muted">
-            Choose a station to see its waiting queue.
-          </p>
-          <ol id="queue-list" class="queue-list" aria-live="polite"></ol>
-          <p class="help-text">
-            Joining the queue does not create a reservation. Charger assignment
-            is handled by the Reservation Service through your team’s queue
-            workflow.
-          </p>
+          <div id="bookings-message" class="message" role="status" hidden></div>
+          <div id="my-reservations" class="reservation-list">
+            <p class="empty-state">Loading reservations…</p>
+          </div>
+          <button
+            id="load-more-bookings"
+            class="button button-secondary"
+            type="button"
+            hidden
+          >
+            Load more reservations
+          </button>
         </section>
+        <footer class="site-footer">
+          <a class="footer-brand" href="#overview">ChargeFlow</a>
+          <p>Distributed EV charging · San José State University</p>
+          <span id="refresh-status">Updates every 5 seconds while visible</span>
+        </footer>
       </div>
-      <footer class="site-footer">
-        <a class="footer-brand" href="#overview">ChargeFlow</a>
-        <p>Distributed EV charging · San José State University</p>
-        <span>Built to keep you moving.</span>
-      </footer>
     </main>
-
     <template id="station-template">
       <button type="button" class="station-card" aria-pressed="false">
         <span class="station-topline">
-          <span class="station-symbol">
-            <svg class="icon" aria-hidden="true">
-              <use href="#i-plug" />
-            </svg>
-          </span>
-          <span class="station-availability badge">Loading…</span>
+          <span class="station-availability badge">Checking…</span>
+          <span class="station-waiting muted"></span>
         </span>
         <strong class="station-name"></strong>
         <span class="station-location muted"></span>
@@ -381,13 +429,36 @@
           min="0"
           max="1"
           value="0"
-          aria-label="Available chargers"
+          aria-label="Chargers free for selected time"
         ></meter>
         <span class="station-bottom">
-          <span class="station-count muted">Loading chargers…</span>
-          <span class="station-action">View chargers</span>
+          <span class="station-count muted"></span>
+          <span class="station-action">View schedule</span>
         </span>
       </button>
     </template>
+    <dialog id="booking-dialog" aria-labelledby="dialog-title">
+      <h2 id="dialog-title">Cancel this reservation?</h2>
+      <p id="dialog-copy"></p>
+      <p class="help-text">
+        An eligible waiting driver may receive the freed time automatically.
+      </p>
+      <div class="dialog-actions">
+        <button
+          id="dismiss-booking-change"
+          class="button button-secondary"
+          type="button"
+        >
+          Keep booking
+        </button>
+        <button
+          id="confirm-booking-change"
+          class="button button-primary"
+          type="button"
+        >
+          Confirm cancellation
+        </button>
+      </div>
+    </dialog>
   </body>
 </html>

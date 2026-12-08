@@ -13,6 +13,7 @@ from fastapi import FastAPI, Header, HTTPException, Query
 from pydantic import BaseModel, model_validator
 
 import metrics
+import authentication
 
 app = FastAPI(title="ChargeFlow Reservation Service")
 metrics.install(app, "reservation")
@@ -86,6 +87,9 @@ def row_to_dict(row):
     }
 
 
+authentication.install(app, db_cursor)
+
+
 class ReservationCreate(BaseModel):
     user_id: int
     # Idempotency key: a retry with the same ID returns the original
@@ -109,8 +113,6 @@ class ReservationCreate(BaseModel):
             raise ValueError("end_time must be after start_time")
         if self.end_time - self.start_time > MAX_DURATION:
             raise ValueError("Reservation cannot exceed 8 hours")
-        if self.start_time < datetime.now(timezone.utc) - START_GRACE:
-            raise ValueError("start_time cannot be in the past")
         return self
 
 
@@ -180,7 +182,8 @@ def validate_existing_assignment(body, row):
         )
 
 
-def insert_reservation(user_id, charger_id, start_time, end_time, assignment_id=None):
+def insert_reservation(user_id, charger_id, start_time, end_time, assignment_id=None,
+                       prevent_user_overlap=False):
     """Insert a confirmed reservation.
 
     Double booking is prevented by the database exclusion constraint
@@ -191,6 +194,26 @@ def insert_reservation(user_id, charger_id, start_time, end_time, assignment_id=
     """
     try:
         with db_cursor() as cursor:
+            cursor.execute("SELECT station_id FROM chargers WHERE charger_id=%s", (charger_id,))
+            charger = cursor.fetchone()
+            if charger is None:
+                raise HTTPException(status_code=404, detail="Charger not found")
+            station_id = charger[0]
+            # Queue join/update takes the same user/station lock while checking
+            # eligibility over HTTP, so a committed booking cannot be missed.
+            cursor.execute("SELECT pg_advisory_xact_lock(%s)",
+                           ((user_id << 32) | station_id,))
+            if prevent_user_overlap:
+                cursor.execute("""SELECT r.reservation_id FROM reservations r
+                    JOIN chargers c USING(charger_id)
+                    WHERE r.user_id=%s AND c.station_id=%s AND r.status='confirmed'
+                      AND r.start_time<%s AND r.end_time>%s
+                      AND r.assignment_id IS DISTINCT FROM %s LIMIT 1""",
+                    (user_id, station_id, end_time, start_time,
+                     str(assignment_id) if assignment_id else None))
+                if cursor.fetchone() is not None:
+                    raise HTTPException(status_code=409,
+                        detail="You already have a confirmed reservation at this station for this time")
             cursor.execute(
                 f"""
                 INSERT INTO reservations
@@ -258,7 +281,19 @@ def create_reservation(
                 validate_existing_assignment(body, existing)
                 return row_to_dict(existing)
 
+        if body.start_time < datetime.now(timezone.utc) - START_GRACE:
+            raise HTTPException(status_code=422, detail="start_time cannot be in the past")
+
         if body.charger_id is not None:
+            with db_cursor() as cursor:
+                cursor.execute("SELECT status FROM chargers WHERE charger_id=%s", (body.charger_id,))
+                equipment = cursor.fetchone()
+            if equipment is None:
+                raise HTTPException(status_code=404, detail="Charger not found")
+            if equipment[0] in ("offline", "reserved"):
+                raise HTTPException(status_code=409, detail="Charger is not in service")
+            if equipment[0] == "charging" and body.start_time <= datetime.now(timezone.utc) + START_GRACE:
+                raise HTTPException(status_code=409,detail="Charger is physically charging now; choose a later time")
             row = insert_reservation(
                 body.user_id, body.charger_id, body.start_time, body.end_time,
                 body.assignment_id,
@@ -277,11 +312,14 @@ def create_reservation(
             raise HTTPException(status_code=404, detail="Station not found")
 
         for charger in chargers:
-            if charger["status"] == "offline":
+            if charger["status"] in ("offline", "reserved"):
+                continue
+            if charger["status"] == "charging" and body.start_time <= datetime.now(timezone.utc) + START_GRACE:
                 continue
             row = insert_reservation(
                 body.user_id, charger["charger_id"],
                 body.start_time, body.end_time, body.assignment_id,
+                prevent_user_overlap=body.assignment_id is not None,
             )
             if row is not None:
                 if len(row) > 6:
@@ -305,6 +343,10 @@ def list_reservations(
     charger_id: Optional[int] = None,
     status: Optional[str] = Query(None, pattern="^(confirmed|cancelled|completed)$"),
     limit: int = Query(100, ge=1, le=500),
+    offset: int = Query(0, ge=0),
+    end_after: Optional[datetime] = None,
+    order: str = Query("desc", pattern="^(asc|desc|recent)$"),
+    include_counts: bool = False,
 ):
     filters, params = [], []
     for column, value in (
@@ -314,6 +356,13 @@ def list_reservations(
             filters.append(f"{column} = %s")
             params.append(value)
     where = "WHERE " + " AND ".join(filters) if filters else ""
+    if end_after is not None:
+        if end_after.tzinfo is None:
+            raise HTTPException(status_code=422,detail="end_after must include a timezone")
+        filters.append("end_time > %s")
+        params.append(end_after)
+        where = "WHERE " + " AND ".join(filters)
+    ordering = "reservation_id DESC" if order == "recent" else "start_time " + order.upper() + ", reservation_id " + order.upper()
 
     try:
         with db_cursor() as cursor:
@@ -321,13 +370,17 @@ def list_reservations(
                 f"""
                 SELECT {COLUMNS} FROM reservations
                 {where}
-                ORDER BY start_time DESC
-                LIMIT %s
+                ORDER BY {ordering}
+                LIMIT %s OFFSET %s
                 """,
-                (*params, limit),
+                (*params, limit + 1, offset),
             )
             rows = cursor.fetchall()
-        return {"reservations": [row_to_dict(r) for r in rows]}
+            count = None
+            if include_counts:
+                cursor.execute("SELECT count(*) FROM reservations WHERE status='confirmed' AND end_time>now() AND (%s IS NULL OR user_id=%s)",(user_id,user_id))
+                count=cursor.fetchone()[0]
+        return {"reservations": [row_to_dict(r) for r in rows[:limit]], "has_more": len(rows)>limit, "upcoming_count":count}
     except psycopg2.Error:
         raise HTTPException(
             status_code=503,
@@ -410,3 +463,93 @@ def update_reservation_status(reservation_id: int, update: StatusUpdate):
             detail="Status must be 'cancelled' or 'completed'",
         )
     return transition(reservation_id, update.status)
+
+
+@app.get("/users/{user_id}")
+def get_user(user_id: int):
+    try:
+        with db_cursor() as cursor:
+            cursor.execute("SELECT user_id,name FROM users WHERE user_id=%s", (user_id,))
+            row = cursor.fetchone()
+        if row is None:
+            raise HTTPException(status_code=404, detail="User ID is not provisioned")
+        return {"user_id":row[0], "name":row[1]}
+    except psycopg2.Error:
+        raise HTTPException(status_code=503, detail="User information temporarily unavailable")
+
+
+@app.get("/queue-eligibility")
+def queue_eligibility(user_id: int, station_id: int, start_time: datetime, end_time: datetime):
+    if user_id < 1 or station_id < 1:
+        raise HTTPException(status_code=422, detail="User and station IDs must be positive")
+    if start_time.tzinfo is None or end_time.tzinfo is None:
+        raise HTTPException(status_code=422, detail="Times must include a timezone")
+    if not timedelta(0) < end_time-start_time <= MAX_DURATION:
+        raise HTTPException(status_code=422, detail="Choose a time window up to eight hours")
+    effective_start = max(start_time, datetime.now(timezone.utc))
+    try:
+        with db_cursor() as cursor:
+            cursor.execute("""SELECT r.reservation_id FROM reservations r
+                JOIN chargers c USING(charger_id)
+                WHERE r.user_id=%s AND c.station_id=%s AND r.status='confirmed'
+                  AND r.start_time<%s AND r.end_time>%s
+                ORDER BY r.start_time,r.reservation_id LIMIT 1""",
+                (user_id, station_id, end_time, effective_start))
+            conflict = cursor.fetchone() if effective_start < end_time else None
+        return {"eligible": conflict is None,
+                "conflicting_reservation_id": conflict[0] if conflict else None,
+                "reason": "You already have a confirmed reservation at this station for this time" if conflict else ""}
+    except psycopg2.Error:
+        raise HTTPException(status_code=503, detail="Queue eligibility temporarily unavailable")
+
+
+@app.get("/availability")
+def availability(start_time: datetime, end_time: datetime):
+    if start_time.tzinfo is None or end_time.tzinfo is None:
+        raise HTTPException(status_code=422, detail="Times must include a timezone")
+    if not timedelta(0) < end_time-start_time <= MAX_DURATION:
+        raise HTTPException(status_code=422, detail="Choose a time window between zero and eight hours")
+    now = datetime.now(timezone.utc)
+    horizon = start_time + timedelta(hours=48)
+    try:
+        with db_cursor() as cursor:
+            cursor.execute("""SELECT c.charger_id,c.station_id,c.status,
+                EXISTS(SELECT 1 FROM reservations r WHERE r.charger_id=c.charger_id
+                  AND r.status='confirmed' AND r.start_time<=%s AND r.end_time>%s)
+                FROM chargers c ORDER BY c.station_id,c.charger_id""", (now,now))
+            chargers = cursor.fetchall()
+            cursor.execute("""SELECT reservation_id,user_id,charger_id,start_time,end_time
+                FROM reservations WHERE status='confirmed' AND start_time<%s AND end_time>%s
+                ORDER BY charger_id,start_time""", (horizon,start_time))
+            bookings = cursor.fetchall()
+        by_charger = {}
+        for booking in bookings:
+            by_charger.setdefault(booking[2],[]).append(booking)
+        result = []
+        duration = end_time-start_time
+        for cid,sid,status,occupied_now in chargers:
+            schedule = by_charger.get(cid,[])
+            blocked = any(b[3]<end_time and b[4]>start_time for b in schedule)
+            in_service = status not in ("offline","reserved")
+            physically_busy = status == "charging" and start_time <= now + START_GRACE
+            def minute_ceiling(value):
+                floor = value.replace(second=0, microsecond=0)
+                return floor + timedelta(minutes=1) if value > floor else floor
+            candidate = minute_ceiling(max(start_time,now))
+            for b in schedule:
+                if b[4]<=candidate:
+                    continue
+                if candidate+duration<=b[3]:
+                    break
+                candidate=minute_ceiling(max(candidate,b[4]))
+            next_slot = None
+            if in_service and not physically_busy and candidate+duration<=horizon:
+                next_slot={"start_time":candidate.isoformat(),"end_time":(candidate+duration).isoformat()}
+            result.append({"charger_id":cid,"station_id":sid,"operational_status":status,
+                "occupied_now":occupied_now or status=="charging","available":in_service and not blocked and not physically_busy,
+                "next_slot":next_slot,
+                "bookings":[{"reservation_id":b[0],"user_id":b[1],"start_time":b[3].isoformat(),"end_time":b[4].isoformat()} for b in schedule]})
+        return {"start_time":start_time.isoformat(),"end_time":end_time.isoformat(),
+                "schedule_end":horizon.isoformat(),"as_of":now.isoformat(),"chargers":result}
+    except psycopg2.Error:
+        raise HTTPException(status_code=503, detail="Booking availability temporarily unavailable")

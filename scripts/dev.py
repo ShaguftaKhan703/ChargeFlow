@@ -118,6 +118,13 @@ def environment():
     if not password or password == "change_me":
         raise RuntimeError("Set DB_PASSWORD in the ignored .env (or environment) before setup.")
     SECRET_VALUES.append(password)
+    service_key = os.getenv("SERVICE_API_KEY", values.get("SERVICE_API_KEY", ""))
+    if not service_key:
+        service_key = secrets.token_hex(32)
+        with path.open("a", encoding="utf-8") as env_file:
+            env_file.write("\nSERVICE_API_KEY=" + service_key + "\n")
+    os.environ["SERVICE_API_KEY"] = service_key
+    SECRET_VALUES.append(service_key)
     return password
 
 
@@ -188,6 +195,7 @@ def up(target):
         return
     run("kubectl", "--context", CONTEXT, "apply", "-f", "kubernetes/namespace.yaml")
     ensure_secret("postgres-secret", "POSTGRES_PASSWORD", password)
+    ensure_secret("service-auth-secret", "SERVICE_API_KEY", os.environ["SERVICE_API_KEY"])
     files = {"01-init.sql": "init.sql", "02-seed.sql": "seed.sql", "verify_seed.sql": "verify_seed.sql"}
     apply({"apiVersion": "v1", "kind": "ConfigMap", "metadata": {"name": "postgres-init", "namespace": NAMESPACE}, "data": {key: (DATABASE / file).read_text() for key, file in files.items()}})
     for file in ("postgres-service.yaml", "postgres-statefulset.yaml"):
@@ -236,9 +244,11 @@ def tests(target, unit_only):
     command += ["-q", "-p", "no:cacheprovider"]
     if target == "docker":
         env = dict(os.environ, DB_PASSWORD="unit-test-only" if unit_only else environment())
+        key = os.getenv("SERVICE_API_KEY") or secrets.token_hex(32)
+        env.update(SERVICE_API_KEY=key, CHARGEFLOW_TEST_SERVICE_KEY=key)
         args = ["docker", "run", "--rm"]
         if not unit_only: args += ["--network", "chargeflow_default"]
-        args += ["-e", "DB_PASSWORD"]
+        args += ["-e", "DB_PASSWORD", "-e", "SERVICE_API_KEY", "-e", "CHARGEFLOW_TEST_SERVICE_KEY"]
         for name, value in {"STATION_URL": "http://station-service:8000", "RESERVATION_URL": "http://reservation-service:8000", "QUEUE_URL": "http://queue-service:8000", "DB_TEST_HOST": "postgres", "DB_TEST_PORT": "5432"}.items():
             args += ["-e", f"{name}={value}"]
         run(*args, image, *command, env=env)
@@ -247,6 +257,8 @@ def tests(target, unit_only):
     name = f"chargeflow-check-{secrets.token_hex(3)}"
     values = {"STATION_URL": "http://station-service:8000", "RESERVATION_URL": "http://reservation-service:8000", "QUEUE_URL": "http://queue-service:8000", "DB_TEST_HOST": "postgres", "DB_TEST_PORT": "5432"}
     container = {"name": "tests", "image": image, "imagePullPolicy": "Never", "command": command, "env": [{"name": name, "value": value} for name, value in values.items()] + [{"name": "DB_PASSWORD", "valueFrom": {"secretKeyRef": {"name": "postgres-secret", "key": "POSTGRES_PASSWORD"}}}]}
+    for variable in ("SERVICE_API_KEY", "CHARGEFLOW_TEST_SERVICE_KEY"):
+        container["env"].append({"name":variable,"valueFrom":{"secretKeyRef":{"name":"service-auth-secret","key":"SERVICE_API_KEY"}}})
     apply({"apiVersion": "batch/v1", "kind": "Job", "metadata": {"name": name, "namespace": NAMESPACE}, "spec": {"backoffLimit": 0, "activeDeadlineSeconds": 300, "ttlSecondsAfterFinished": 3600, "template": {"spec": {"restartPolicy": "Never", "containers": [container]}}}})
     deadline = time.monotonic() + 320
     while time.monotonic() < deadline:

@@ -2,10 +2,15 @@
 import os
 import csv
 import random
+import sys
+from pathlib import Path
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 
 from locust import HttpUser, between, events, task
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from service_access import internal_headers
 
 
 # ---------------------------------------------------------
@@ -206,6 +211,7 @@ class ChargeFlowUser(HttpUser):
     wait_time = between(0.01, 0.05)
 
     def on_start(self):
+        self.client.headers.update(internal_headers())
         # Assign a unique seeded database identity to this
         # virtual user within the current Locust process.
         try:

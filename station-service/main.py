@@ -1,8 +1,9 @@
 from pydantic import BaseModel
 from contextlib import closing
 import os
+import hmac
 import psycopg2
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, Header, HTTPException
 import metrics
 
 app = FastAPI(title="ChargeFlow Station Service")
@@ -104,8 +105,12 @@ def get_chargers(station_id: int):
 @app.patch("/chargers/{charger_id}/status")
 def update_charger_status(
     charger_id: int,
-    update: ChargerStatusUpdate
+    update: ChargerStatusUpdate,
+    x_service_key: str = Header(default=""),
 ):
+    expected = os.getenv("SERVICE_API_KEY", "")
+    if not expected or not hmac.compare_digest(expected.encode(), x_service_key.encode()):
+        raise HTTPException(403, "Equipment changes require a service credential")
     allowed_statuses = {
         "available", "charging", "offline"
     }

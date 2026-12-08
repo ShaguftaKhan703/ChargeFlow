@@ -12,6 +12,7 @@ services:
       retries: 3
       start_period: 15s
     environment:
+      SERVICE_API_KEY: ${SERVICE_API_KEY:?Run python scripts/dev.py up to generate the service credential}
       DB_HOST: postgres
       DB_NAME: chargeflow
       DB_USER: chargeflow
@@ -29,6 +30,7 @@ services:
     ports:
       - "127.0.0.1:${RESERVATION_PORT:-8002}:8000"
     environment:
+      SERVICE_API_KEY: ${SERVICE_API_KEY:?Run python scripts/dev.py up to generate the service credential}
       DB_HOST: postgres
       DB_NAME: chargeflow
       DB_USER: chargeflow
@@ -47,6 +49,8 @@ services:
     ports:
       - "127.0.0.1:${QUEUE_PORT:-8003}:8000"
     environment:
+      SERVICE_API_KEY: ${SERVICE_API_KEY:?Run python scripts/dev.py up to generate the service credential}
+      QUEUE_AUTO_ASSIGN: "true"
       STATION_SERVICE_URL: http://station-service:8000
       RESERVATION_SERVICE_URL: http://reservation-service:8000
       DB_HOST: postgres

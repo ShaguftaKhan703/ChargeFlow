@@ -3,7 +3,7 @@ import os
 import time
 import uuid
 import threading
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 from contextlib import contextmanager
 
 import httpx
@@ -12,7 +12,10 @@ from psycopg2 import pool
 from psycopg2.extras import RealDictCursor
 from psycopg2.errors import UniqueViolation
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, model_validator
+from typing import Optional
+import automation
+import identity
 
 import metrics
 
@@ -31,9 +34,28 @@ RESERVATION_SERVICE_URL = os.getenv(
     "http://reservation-service:8000"
 )
 
+identity.install(app, RESERVATION_SERVICE_URL)
+
 
 class JoinQueueRequest(BaseModel):
     user_id: int
+    start_time: Optional[datetime] = None
+    end_time: Optional[datetime] = None
+
+    @model_validator(mode="after")
+    def validate_window(self):
+        if self.user_id < 1:
+            raise ValueError("User ID must be positive")
+        if (self.start_time is None) != (self.end_time is None):
+            raise ValueError("Provide both start and end time")
+        if self.start_time is not None:
+            if self.start_time.tzinfo is None or self.end_time.tzinfo is None:
+                raise ValueError("Times must include a timezone")
+            if not timedelta(0) < self.end_time-self.start_time <= timedelta(hours=8):
+                raise ValueError("Choose a window up to eight hours")
+            if self.end_time <= datetime.now(timezone.utc):
+                raise ValueError("The requested end time has passed")
+        return self
 
 
 class AssignQueueRequest(BaseModel):
@@ -141,6 +163,38 @@ def call_station_service(path):
             time.sleep(0.2 * (attempt + 1))
 
 
+def ensure_queue_eligible(station_id, request):
+    """Reservation owns bookings; never treat its failure as eligibility."""
+    if request.start_time is None:
+        return  # Legacy untimed service requests cannot be auto-assigned.
+    params = {"user_id":request.user_id, "station_id":station_id,
+              "start_time":request.start_time.isoformat(), "end_time":request.end_time.isoformat()}
+    for attempt in range(3):
+        try:
+            response = httpx.get(RESERVATION_SERVICE_URL+"/queue-eligibility", params=params,
+                headers={"X-Service-Key":os.getenv("SERVICE_API_KEY", "")}, timeout=1.0)
+        except httpx.RequestError:
+            response = None
+        if response is not None and response.status_code == 200:
+            try:
+                eligible = response.json()["eligible"]
+                if not isinstance(eligible, bool):
+                    raise ValueError("Invalid eligibility")
+            except (ValueError, KeyError, TypeError):
+                raise HTTPException(status_code=502, detail="Invalid Reservation Service eligibility response")
+            if not eligible:
+                raise HTTPException(status_code=409,
+                    detail="You already have a confirmed reservation at this station for this time")
+            return
+        if response is not None and response.status_code not in (502,503,504):
+            if response.status_code == 422:
+                raise HTTPException(status_code=422, detail="Choose a valid charging time")
+            raise HTTPException(status_code=503, detail="Could not verify queue eligibility. Please try again")
+        if attempt < 2:
+            time.sleep(0.2*(attempt+1))
+    raise HTTPException(status_code=503, detail="Could not verify queue eligibility. Please try again")
+
+
 def call_reservation_service(payload):
     """Create a reservation with safe retries for temporary failures.
 
@@ -153,6 +207,7 @@ def call_reservation_service(payload):
             response = httpx.post(
                 f"{RESERVATION_SERVICE_URL}/reservations",
                 json=payload,
+                headers={"X-Service-Key": os.getenv("SERVICE_API_KEY", "")},
                 timeout=5.0,
             )
 
@@ -250,7 +305,8 @@ def get_queues():
                         u.name AS user_name,
                         q.station_id,
                         q.joined_at,
-                        q.status
+                        q.status, q.requested_start_time, q.requested_end_time,
+                        q.last_attempt_at, q.last_assignment_error
                     FROM queue_entries q
                     JOIN users u ON u.user_id = q.user_id
                     WHERE q.status = 'waiting'
@@ -311,11 +367,12 @@ def get_station_queue(station_id: int):
                         u.name AS user_name,
                         q.station_id,
                         q.joined_at,
-                        q.status
+                        q.status, q.requested_start_time, q.requested_end_time,
+                        q.last_attempt_at, q.last_assignment_error
                     FROM queue_entries q
                     JOIN users u ON u.user_id = q.user_id
                     WHERE q.station_id = %s
-                      AND q.status = 'waiting'
+                      AND q.status IN ('waiting','assigning')
                     ORDER BY q.joined_at, q.queue_id
                     """,
                     (station_id,),
@@ -325,6 +382,7 @@ def get_station_queue(station_id: int):
 
         return {
             "station_id": station_id,
+            "automatic_assignment": automation.ENABLED,
             "queue": [
                 {**dict(row), "position": index}
                 for index, row in enumerate(rows, start=1)
@@ -338,6 +396,54 @@ def get_station_queue(station_id: int):
             status_code=503,
             detail="Queue database temporarily unavailable",
         )
+
+
+@app.get("/queue-summary")
+def queue_summary():
+    try:
+        with managed_db_connection() as conn, conn.cursor(cursor_factory=RealDictCursor) as cur:
+            cur.execute("""SELECT station_id,count(*) FILTER(WHERE status='waiting') AS waiting,
+                count(*) FILTER(WHERE status='assigning') AS assigning FROM queue_entries
+                WHERE status IN ('waiting','assigning') GROUP BY station_id""")
+            rows=cur.fetchall()
+        return {"stations":[dict(r) for r in rows],"automatic_assignment":automation.ENABLED}
+    except psycopg2.Error:
+        raise HTTPException(status_code=503,detail="Queue summary unavailable")
+
+
+@app.get("/queues/{station_id}/history")
+def queue_history(station_id:int,user_id:int):
+    try:
+        with managed_db_connection() as conn,conn.cursor(cursor_factory=RealDictCursor) as cur:
+            cur.execute("""SELECT queue_id,user_id,station_id,joined_at,status,reservation_id,
+                requested_start_time,requested_end_time,assigned_at,last_attempt_at,last_assignment_error
+                FROM queue_entries WHERE station_id=%s AND user_id=%s
+                ORDER BY joined_at DESC,queue_id DESC LIMIT 50""",(station_id,user_id))
+            rows=cur.fetchall()
+        return {"entries":[dict(r) for r in rows],"automatic_assignment":automation.ENABLED}
+    except psycopg2.Error:
+        raise HTTPException(status_code=503,detail="Queue history unavailable")
+
+
+@app.patch("/queues/{station_id}/request")
+def update_queue_window(station_id:int,request:JoinQueueRequest):
+    if request.start_time is None:
+        raise HTTPException(status_code=422,detail="Choose a charging time")
+    try:
+        with managed_db_connection() as conn,conn.cursor(cursor_factory=RealDictCursor) as cur:
+            cur.execute("SELECT pg_advisory_xact_lock(%s)",
+                        ((request.user_id << 32) | station_id,))
+            ensure_queue_eligible(station_id, request)
+            cur.execute("""UPDATE queue_entries SET requested_start_time=%s,requested_end_time=%s,
+                last_assignment_error=NULL WHERE station_id=%s AND user_id=%s AND status='waiting'
+                RETURNING queue_id,user_id,station_id,status,requested_start_time,requested_end_time""",
+                (request.start_time,request.end_time,station_id,request.user_id))
+            row=cur.fetchone()
+        if row is None:
+            raise HTTPException(status_code=409,detail="Request is no longer waiting; refresh its status")
+        return {"queue_entry":dict(row)}
+    except psycopg2.Error:
+        raise HTTPException(status_code=503,detail="Queue request temporarily unavailable")
 
 
 @app.post("/queues/{station_id}/join", status_code=201)
@@ -368,13 +474,16 @@ def join_queue(station_id: int, request: JoinQueueRequest):
                         detail="User not found",
                     )
 
+                cursor.execute("SELECT pg_advisory_xact_lock(%s)",
+                               ((request.user_id << 32) | station_id,))
+                ensure_queue_eligible(station_id, request)
                 cursor.execute(
                     """
-                    INSERT INTO queue_entries (user_id, station_id)
-                    VALUES (%s, %s)
-                    RETURNING queue_id, user_id, station_id, joined_at, status
+                    INSERT INTO queue_entries (user_id, station_id, requested_start_time, requested_end_time)
+                    VALUES (%s, %s, %s, %s)
+                    RETURNING queue_id, user_id, station_id, joined_at, status, requested_start_time, requested_end_time
                     """,
-                    (request.user_id, station_id),
+                    (request.user_id, station_id, request.start_time, request.end_time),
                 )
 
                 entry = cursor.fetchone()
@@ -443,6 +552,10 @@ def assign_next_driver(
     station_id: int,
     request: AssignQueueRequest,
 ):
+    return _assign_next_driver(station_id, request)
+
+
+def _assign_next_driver(station_id, request, target_queue_id=None):
     """
     Assign the earliest queue entry to a charger.
 
@@ -517,11 +630,12 @@ def assign_next_driver(
                         FROM queue_entries
                         WHERE station_id = %s
                           AND status = 'waiting'
+                          AND (%s IS NULL OR queue_id=%s)
                         ORDER BY joined_at, queue_id
                         LIMIT 1
                         FOR UPDATE
                         """,
-                        (station_id,),
+                        (station_id, target_queue_id, target_queue_id),
                     )
 
                     waiting_entry = cursor.fetchone()
@@ -627,7 +741,7 @@ def assign_next_driver(
                     UPDATE queue_entries
                     SET
                         status = 'assigned',
-                        reservation_id = %s
+                        reservation_id = %s, assigned_at=now(), last_assignment_error=NULL
                     WHERE queue_id = %s
                       AND status = 'assigning'
                       AND assignment_id = %s
@@ -697,3 +811,10 @@ def assign_next_driver(
             status_code=503,
             detail="Queue database temporarily unavailable",
         )
+
+
+automation.install(app, managed_db_connection,
+    lambda station,start,end,entry: _assign_next_driver(station,
+        AssignQueueRequest(start_time=start,end_time=end),target_queue_id=entry),
+    lambda station,user,start,end: ensure_queue_eligible(station,
+        JoinQueueRequest(user_id=user,start_time=start,end_time=end)))

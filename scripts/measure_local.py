@@ -16,6 +16,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from service_access import internal_headers
 
 
 OUT = Path("results/shared-checks/baseline")
@@ -25,7 +26,7 @@ BASE = "http://127.0.0.1:18081"
 def api(path, method="GET", body=None):
     request = urllib.request.Request(BASE + path, method=method,
         data=None if body is None else json.dumps(body).encode(),
-        headers={"Content-Type": "application/json"})
+        headers={"Content-Type": "application/json", **internal_headers()})
     with urllib.request.urlopen(request, timeout=20) as response:
         return json.load(response)
 

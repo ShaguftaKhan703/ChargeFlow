@@ -9,6 +9,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY main.py .
 COPY metrics.py .
+COPY automation.py .
+COPY identity.py .
 
 EXPOSE 8000
 

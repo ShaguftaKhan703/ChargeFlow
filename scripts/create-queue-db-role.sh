@@ -64,11 +64,13 @@ GRANT SELECT (
     assignment_id,
     assignment_start_time,
     assignment_end_time,
-    reservation_id
+    reservation_id,
+    requested_start_time, requested_end_time, assigned_at,
+    last_attempt_at, last_assignment_error
 ) ON queue_entries TO queue_svc;
 
 -- Insert new queue entries.
-GRANT INSERT (user_id, station_id)
+GRANT INSERT (user_id, station_id, requested_start_time, requested_end_time)
     ON queue_entries TO queue_svc;
 
 -- Update queue status and persisted assignment information.
@@ -77,7 +79,9 @@ GRANT UPDATE (
     assignment_id,
     assignment_start_time,
     assignment_end_time,
-    reservation_id
+    reservation_id,
+    requested_start_time, requested_end_time, assigned_at,
+    last_attempt_at, last_assignment_error
 ) ON queue_entries TO queue_svc;
 
 -- Required for the SERIAL queue_id column.

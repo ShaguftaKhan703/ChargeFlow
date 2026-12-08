@@ -89,6 +89,11 @@ SELECT EXISTS (SELECT FROM schema_migrations WHERE version = '002_queue_assignme
 INSERT INTO schema_migrations (version) VALUES ('003_reservation_user_index')
 ON CONFLICT DO NOTHING;
 
+\ir migrations/004_queue_booking_windows.sql
+INSERT INTO schema_migrations(version) VALUES ('004_queue_booking_windows') ON CONFLICT DO NOTHING;
+
 \ir verify_seed.sql
+\ir migrations/005_authentication.sql
+INSERT INTO schema_migrations(version) VALUES ('005_authentication') ON CONFLICT DO NOTHING;
 SELECT version, adopted FROM schema_migrations ORDER BY version;
 SELECT pg_advisory_unlock(2182026);

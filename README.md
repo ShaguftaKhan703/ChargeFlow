@@ -191,130 +191,107 @@ docker compose down
 
 Build a distributed EV charging system that supports reliable reservations, prevents double booking, survives service failures, and scales under increased load.
 
-## Minimal Frontend
+## Frontend and booking management
 
-The `frontend` branch adds a responsive, buildless HTML/CSS/vanilla JavaScript interface, served by Nginx. It shows real station/charger totals and statuses, creates reservations through Reservation Service, and supports queue join, position lookup, and leave. No browser code connects to PostgreSQL or contains database credentials. Existing backend code, backend tests, and Kubernetes configurations are unchanged by the frontend work.
+The responsive HTML/CSS/JavaScript frontend is served by Nginx. Log in or create an account, then choose a station and charging window to see availability, reserve a charger, manage bookings, or follow a waiting request. Equipment status and booking availability are shown separately: a future booking blocks its overlapping time window without marking a charger occupied all day.
 
-```text
-frontend/
-├── index.html
-├── style.css
-├── app.js
-├── nginx.conf
-├── Dockerfile
-├── entrypoint.sh                    # Detect Docker/Kubernetes DNS resolver
-├── compose.yaml                     # Optional frontend-only Compose project
-├── load-image-docker-desktop.py      # Explicit node image import (Python stdlib)
-└── tests/
-    ├── requirements.txt             # Development tools only
-    └── test_browser.py
-kubernetes/frontend/
-├── frontend-deployment.yaml
-└── frontend-service.yaml
-```
+### Start the complete local system
 
-### Run the frontend locally with Docker
+With Docker Desktop and its Kubernetes cluster running, from the repository root:
 
-From the repository root, with Docker Desktop running and `.env` already configured for the backend:
+~~~powershell
+python scripts/dev.py up
+~~~
 
-```powershell
-git switch frontend
-docker compose up -d --wait
-docker compose -f frontend/compose.yaml up -d --build --wait
-```
+Open **http://127.0.0.1:18081**. This applies additive database migrations and service grants, builds current images, and deploys the combined backend and frontend. It preserves existing application records. Use **Ctrl+F5** after a frontend update.
 
-Open **http://localhost:18080**. Port 18080 avoids a Windows-reserved port range on the development machine. The optional UI project joins the existing `chargeflow_default` network and does not modify/recreate the backend services. If your backend uses a different Compose project name, set `$env:CHARGEFLOW_NETWORK='your-project_default'` before starting the UI.
+For the separate Docker Compose environment:
 
-Stop only the frontend with `docker compose -f frontend/compose.yaml down`. The backend and database volume are unaffected. A static file server or opening `index.html` directly cannot proxy the API; use Nginx.
+~~~powershell
+python scripts/dev.py up --target docker
+~~~
 
-### Browser-to-backend API routing
+Open **http://127.0.0.1:18080**. Docker and Kubernetes use separate databases; bookings made in one will not appear in the other. Opening index.html directly cannot proxy the APIs.
 
-| Relative browser prefix | Nginx destination by default | Existing backend operations used |
+### Login and signup
+
+The account screen supports full name/email/password signup, password confirmation, email/password login, session restoration after reload, and logout. Signup requires a password of 12–128 characters. A successful signup signs you in immediately. Users can only create, view, cancel or complete their own bookings and manage their own queue entries; both APIs enforce this independently of the interface. The per-driver leave button is enabled for the signed-in driver's waiting entry.
+
+To create the two explicit **local demo accounts**, after starting the system:
+
+~~~powershell
+python scripts/create_demo_accounts.py
+# For the separate Compose environment:
+python scripts/create_demo_accounts.py --url http://127.0.0.1:18080
+~~~
+
+| Name | Email | Demo password |
 | --- | --- | --- |
-| `/api/station/` | `station-service:8000` | `GET /stations`, `GET /stations/{id}/chargers` |
-| `/api/reservation/` | `reservation-service:8000` | `POST /reservations` |
-| `/api/queue/` | `queue-service:8000` | `GET /queues/{id}`, `POST /queues/{id}/join`, `DELETE /queues/{id}/leave?user_id=…` |
+| Shagufta Demo | shagufta.demo@example.com | ChargeFlowDemo!2026 |
+| Demo Driver | driver.demo@example.com | ChargeFlowDemo!2026 |
 
-Nginx removes only the service prefix and preserves the method, JSON body, and query string. Upstream host/port settings are server-side environment variables (`STATION_UPSTREAM`, `RESERVATION_UPSTREAM`, `QUEUE_UPSTREAM`); the browser always uses relative paths. The entrypoint reads `/etc/resolv.conf` so the same image works with Docker and Kubernetes DNS. Service names are resolved on requests, so a missing backend does not prevent frontend startup. `/healthz` checks Nginx itself, independently of backend health.
+These accounts are created only when you run that local helper. It never overwrites an existing password. Alternatively, choose **Create account** and use your own name, a new email and a password. Legacy seed drivers 1–20 keep their existing IDs and data but have no default login password; signup cannot claim one of their registered emails.
 
-The browser uses a 20-second request timeout; Nginx uses a 2-second upstream connection timeout and a 15-second read timeout. Neither automatically retries mutations. Timeouts are not proof that a write failed: check the backend outcome before submitting again. Backend 4xx details are displayed; unavailable services show errors, never simulated success. Nginx adds a same-origin content policy, disables API caching, and includes no cross-origin CORS dependency.
+Reservation Service owns users, salted PBKDF2-HMAC-SHA256 password hashes (600,000 iterations), login throttles and revocable eight-hour PostgreSQL sessions. Cookies are HttpOnly and SameSite=Strict; session tokens are stored as SHA-256 hashes in PostgreSQL. Passwords and session tokens are not stored in browser localStorage. Mutations require the same-origin custom request header; cross-origin CORS is not enabled. See the [OWASP password storage guidance](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) and [custom-header CSRF guidance](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html).
 
-### Deploy the frontend to local Kubernetes
+Queue validates browser sessions through Reservation's /auth/me and never reads password hashes. Its background assignment calls use a separate random SERVICE_API_KEY. Equipment status changes also require this service credential; ordinary driver accounts cannot perform maintenance changes. The setup helper generates that key in the ignored .env and creates service-auth-secret for Kubernetes. Workload scripts read the key from the environment or .env; it is never embedded in the frontend. Without a valid session or service key, private booking/queue APIs return 401. Health/readiness and station/booking availability remain readable for diagnostics.
 
-The manifests target the existing `chargeflow` namespace and use `chargeflow-frontend:v1` with `imagePullPolicy: Never`. The frontend has one replica, HTTP readiness/liveness probes, requests of 25m CPU / 16Mi RAM, and limits of 250m CPU / 64Mi RAM. It serves on container port 8080 behind a ClusterIP Service on port 80. No cloud services or backend configuration changes are required.
+Local HTTP uses cookies without Secure so localhost works. For HTTPS hosting, set AUTH_COOKIE_SECURE=true on Reservation Service. Password reset, email verification and administrator account management are not implemented.
 
-Build the image first:
+### Booking and waiting-list behavior
 
-```powershell
-docker build -t chargeflow-frontend:v1 ./frontend
-kubectl --context docker-desktop get nodes
-```
+- Log in with your email and password, or choose **Create account**. Bookings and queue actions use your signed-in identity.
+- Choose start/end times in your device timezone, up to eight hours apart. Station cards and charger selectors show availability for that exact window. Each charger expands into free/booked intervals for the next 48 hours and offers the next matching free window when one exists.
+- Confirm a booking, then use **My reservations** to see its ID, station, charger, dates and status. Filter upcoming, all, cancelled or completed records; load more records when needed. Upcoming totals come from Reservation Service.
+- **Cancel reservation** asks for confirmation and releases the time window. **Finish charging** is available during a current booking.
+- Join a station waiting list with the selected time. Follow your position, requested window, assignment progress and recent history; update your requested time or leave while waiting.
+- A confirmed reservation blocks joining or updating the same station's queue for any overlapping time. For example, a 2–3 PM booking blocks a 2:30–3:30 PM request; a request starting exactly at 3 PM is allowed. Cancelled/completed bookings do not block joining. The rule is enforced by the APIs as well as the button state, regardless of the reservation-list filter.
+- Queue asks Reservation Service to verify eligibility and refuses the write if it cannot verify it. Booking inserts and queue writes share a user/station transaction lock to avoid missing a concurrently committed booking. Automatic assignments also reject an existing overlapping booking for that driver. If a waiting driver subsequently makes a matching booking, the dispatcher retires the redundant waiting request and preserves its cancellation reason in history.
+- Queue Service runs a background dispatcher on each API replica. It checks durable requests every five seconds between passes, including after browsers close. Queue selects the earliest eligible request; Reservation selects the charger and creates the booking with the persisted assignment ID. PostgreSQL still prevents overlapping confirmed reservations.
+- Requests for different windows can advance when an earlier request has no compatible charger. For an already-started window, assignment starts when processed and retains the requested end time; requests expire when that end passes.
+- Cancelling or finishing a booking makes the released time available to compatible requests. The next queue pass attempts assignment; the page refreshes every five seconds while visible and not editing. This is polling, not a fixed assignment latency guarantee.
+- Waiting entries without times are preserved and never given an invented window. Their authenticated owner can choose a time and click **Update requested time**. Legacy seed identities remain available to trusted service test tools.
 
-**Docker Desktop with the kind provisioner (the current development setup):** explicitly import the image into every node's `k8s.io` containerd store, then deploy. This does not assume Docker Engine images are automatically visible to Kubernetes.
+### API routing and ownership
 
-```powershell
-python frontend/load-image-docker-desktop.py
-kubectl --context docker-desktop apply -f kubernetes/namespace.yaml
-kubectl --context docker-desktop apply -f kubernetes/frontend/
-kubectl --context docker-desktop -n chargeflow rollout status deployment/chargeflow-frontend --timeout=90s
-kubectl --context docker-desktop -n chargeflow get pods -l app=chargeflow-frontend
-kubectl --context docker-desktop -n chargeflow port-forward service/chargeflow-frontend 18081:80 --address 127.0.0.1
-```
-
-Keep port-forward running and open **http://localhost:18081**. The Python standard-library helper exports a temporary image archive, streams its bytes directly into each Docker-backed node's `ctr images import` command, verifies the image name, and removes its temporary file. It avoids Windows text-pipeline corruption and does not need PowerShell script execution enabled. It fails clearly if that node layout is unavailable; it does not reset the cluster or change its runtime settings.
-
-**Other local clusters:** load the image with the cluster's own supported mechanism, then use that context for the same apply/rollout/port-forward commands. For a cluster created with the kind CLI, use `kind load docker-image chargeflow-frontend:v1 --name YOUR_CLUSTER_NAME`; for minikube use `minikube image load chargeflow-frontend:v1 -p YOUR_PROFILE`. Do not run the Docker Desktop helper against unrelated clusters. See the [kind image-loading documentation](https://kind.sigs.k8s.io/docs/user/quick-start/#loading-an-image-into-your-cluster).
-
-For a multi-node cluster, load the image on **every** schedulable node. `ErrImageNeverPull` means the image/tag is missing from the selected node: import it there before retrying. For changes after v1, use a new version tag, update the frontend Deployment's image, load that version on the nodes (for example, `python frontend/load-image-docker-desktop.py --image chargeflow-frontend:v2`), and apply the frontend manifests. Avoid reusing a cached tag.
-
-Full functionality requires Kubernetes Services named `station-service`, `reservation-service`, and `queue-service` listening on port 8000 in `chargeflow`, with their database/schema configured. The frontend manifest uses fully qualified names such as `station-service.chargeflow.svc.cluster.local:8000` for Nginx DNS resolution. If your teammates use different names/ports or your cluster uses a different DNS domain, change only the upstream environment values in the **frontend** Deployment. All three backend manifests are now merged; `python scripts/dev.py up` prepares and deploys the combined system. Docker and Kubernetes run separate database instances; their records may differ.
-
-### Frontend verification
-
-Runtime code has no npm or Python dependencies. Optional development-only browser checks use pytest and Playwright with an installed Chrome browser (`BROWSER_CHANNEL=msedge` can select Edge):
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r frontend/tests/requirements.txt
-# Fixture-based UI checks. Start the Nginx frontend first.
-.\.venv\Scripts\python.exe -m pytest frontend/tests/test_browser.py -q -p no:cacheprovider
-# Also exercise the real backend through the browser, using synthetic user 20.
-# Requires seed data and an empty station 1 queue. Creates/cancels one booking
-# and joins/leaves one queue; do not run concurrently with other seed-data demos.
-$env:CHARGEFLOW_LIVE_UI='1'
-.\.venv\Scripts\python.exe -m pytest frontend/tests/test_browser.py -q -p no:cacheprovider
-Remove-Item Env:CHARGEFLOW_LIVE_UI
-# Existing backend checks, run separately from live browser mutations:
-python scripts/dev.py test --target docker
-```
-
-`FRONTEND_URL` overrides the browser test URL. The fixture-based tests explicitly intercept APIs to check loading/results/errors and do not represent live integration. The opt-in live test makes real requests through Nginx and compares dashboard values with actual API responses; it also leaves desktop/mobile screenshots in the system temp directory under `chargeflow-frontend-qa`. Cancelled booking and queue history remain in the demo database.
-
-With the Kubernetes port-forward running in another terminal, run the separate, read-only deployment check:
-
-```powershell
-$env:KUBERNETES_FRONTEND_URL='http://127.0.0.1:18081'
-.\.venv\Scripts\python.exe -m pytest frontend/tests/test_browser.py -k kubernetes -q -p no:cacheprovider
-Remove-Item Env:KUBERNETES_FRONTEND_URL
-```
-
-Verification on November 29, 2026:
-
-| Check | Observed result |
+| Browser prefix | Operations used |
 | --- | --- |
-| JavaScript syntax, Compose config, Nginx config | Passed. |
-| UI/browser checks with the real Docker integration enabled | 12 passed. Covers desktop, 390px and 320px layouts, API errors, partial/empty data, reservation confirmation/conflict, and queue operations. |
-| Visual inspection | Desktop and mobile screenshots reviewed using real backend data. |
-| Existing backend regression / live integration checks | 59 regression checks and 7 live integration tests passed. |
-| Kubernetes image availability | Explicitly imported and verified `docker.io/library/chargeflow-frontend:v1` in the node's `k8s.io` image store. |
-| Kubernetes Deployment and browser check | Frontend pod ready; real Station proxy and missing-service handling verified. Reservation and Queue were not deployed in that cluster; full successful write flows were tested against Docker instead. |
+| /api/station/ | GET /stations |
+| /api/reservation/auth/ | POST /signup; POST /login; GET /me; POST /logout |
+| /api/reservation/queue-eligibility | GET with user_id, station_id, start_time, end_time; available only for the signed-in user or trusted service clients |
+| /api/reservation/ | GET /users/{id}; GET /availability?start_time=…&end_time=…; GET/POST /reservations; GET/DELETE /reservations/{id}; PATCH /reservations/{id}/status |
+| /api/queue/ | GET /queue-summary; GET /queues/{station}; GET /queues/{station}/history?user_id=…; POST /queues/{station}/join; PATCH /queues/{station}/request; DELETE /queues/{station}/leave?user_id=… |
 
-These are functional checks, not load or failure-injection measurements. Backend source, existing tests, and existing Kubernetes/Compose configuration files were unchanged.
+Nginx proxies relative same-origin paths to the three internal services; the browser has no database access or credentials. Reservation owns user/profile reads and all charger assignments. Queue stores requested windows and assignment progress, and creates bookings only through Reservation's idempotent HTTP API. The browser never calls the assignment endpoint.
 
-### Frontend limitations
+The browser uses a 20-second timeout; Nginx uses a two-second connection timeout and 15-second read timeout. Neither automatically replays mutations. Booking retries reuse an Idempotency-Key for an unchanged pending request. An uncertain response tells the driver to check the outcome. Unavailable APIs show unknown state rather than invented availability or success.
 
-- User IDs must already exist. There is no authentication, registration, map, geolocation, or automatic station distance sorting. Keep this prototype local; entering an ID is not authentication.
-- Dashboard figures show current equipment status, not time-window availability. Reservation Service remains authoritative for bookings. Future reservations do not change the displayed current status.
-- Data refresh is manual. A partial charger fetch displays unknown totals rather than an incorrect zero or partial total.
-- Queue status shows current waiting entries only. The backend exposes no user-specific assigned/cancelled history endpoint. Joining a queue does not create a booking, and this frontend does not call assignment or choose chargers for queued drivers.
-- The existing queue concurrency/recovery limitations remain unchanged. No backend ownership, consistency, schema, load-test, or redundancy behavior is altered by this UI.
-- Kubernetes probes check Nginx, so the page stays usable for diagnostics when a backend is down. Healthy frontend probes do not imply all backend features are available.
+Migration 004 adds queue request/attempt fields and the expired state. Migration 005 adds nullable password hashes, case-insensitive email uniqueness, sessions and login throttles. Existing records remain intact. Reservation's database role owns account creation and authentication tables; Queue can read user IDs/names but cannot read password hashes or sessions. Automatic dispatch is enabled in the supplied Docker and Kubernetes configurations via QUEUE_AUTO_ASSIGN=true; QUEUE_DISPATCH_SECONDS defaults to 5. Standalone launches must configure a shared SERVICE_API_KEY and enable dispatch explicitly.
+
+### Verification
+
+Install optional development browser tools in your virtual environment:
+
+~~~powershell
+.\.venv\Scripts\python.exe -m pip install -r frontend/tests/requirements.txt
+~~~
+
+Fixture browser checks start their own static server and intercept APIs:
+
+~~~powershell
+.\.venv\Scripts\python.exe -m pytest frontend/tests/test_browser.py -q -p no:cacheprovider
+~~~
+
+For the complete backend and real-browser flow on disposable data:
+
+~~~powershell
+.\.venv\Scripts\python.exe scripts/check_combined.py --browser
+~~~
+
+The combined helper builds a private Docker network, fresh temporary PostgreSQL and current APIs/frontend. It exercises booking availability, cancellation, ordered handoff, and a waiting driver whose browser closes before assignment. It then removes only its own containers/network. Existing Docker/Kubernetes demo stores are not used. Desktop/mobile screenshots are written to results/shared-checks/frontend-v2. Browser checks use installed Chrome; BROWSER_CHANNEL=msedge selects Edge.
+
+### Prototype limits
+
+Map/distance search, payments and station opening-hour calendars are not implemented. Displayed time availability reflects equipment and confirmed bookings; no opening hours are invented. Equipment marked offline/reserved is not bookable; charging equipment is unavailable for an immediate start. A future booking does not guarantee physical equipment recovery.
+
+Updates use polling. A failed service or pending assignment can delay handoff; durable assignment IDs are retained on uncertain failures. Nginx health checks show that the UI server is alive and do not guarantee backend availability. These functional checks do not establish the project's performance SLO.

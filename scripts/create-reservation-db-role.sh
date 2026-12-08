@@ -12,7 +12,8 @@
 #   - read reservations and chargers (chargers: to find an assignment's station)
 #   - insert reservations
 #   - change a reservation's status (cancel / complete)
-# It cannot delete reservations, change chargers, or touch users or queues.
+#   - own user credentials, account creation, sessions and login throttles
+# It cannot delete reservations, change chargers, or touch queues.
 set -euo pipefail
 
 NS=chargeflow
@@ -42,6 +43,11 @@ GRANT CONNECT ON DATABASE chargeflow TO reservation_svc;
 GRANT USAGE ON SCHEMA public TO reservation_svc;
 
 GRANT SELECT ON reservations, chargers TO reservation_svc;
+GRANT SELECT (user_id, name, email, password_hash) ON users TO reservation_svc;
+GRANT INSERT (name, email, password_hash) ON users TO reservation_svc;
+GRANT USAGE ON SEQUENCE users_user_id_seq TO reservation_svc;
+GRANT SELECT, INSERT, DELETE ON user_sessions TO reservation_svc;
+GRANT SELECT, INSERT, UPDATE, DELETE ON auth_attempts TO reservation_svc;
 GRANT INSERT (user_id, charger_id, start_time, end_time, status, assignment_id)
     ON reservations TO reservation_svc;
 GRANT UPDATE (status) ON reservations TO reservation_svc;

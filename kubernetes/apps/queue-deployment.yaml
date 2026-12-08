@@ -27,6 +27,13 @@ spec:
           ports:
             - containerPort: 8000
           env:
+            - name: SERVICE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: service-auth-secret
+                  key: SERVICE_API_KEY
+            - name: QUEUE_AUTO_ASSIGN
+              value: "true"
             - name: DB_HOST
               value: postgres
             - name: DB_NAME

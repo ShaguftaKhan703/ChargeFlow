@@ -35,6 +35,7 @@ import threading
 import time
 import urllib.error
 import urllib.request
+from service_access import internal_headers
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
@@ -165,6 +166,7 @@ class Sampler(threading.Thread):
 
 def start_load(args, out, duration):
     env = dict(os.environ)
+    env["SERVICE_API_KEY"] = internal_headers()["X-Service-Key"]
     # A fresh booking date per run, so earlier runs' bookings do not turn
     # every creation into a conflict.
     date = f"{random.randint(2028, 2036)}-{random.randint(1, 12):02d}-{random.randint(1, 28):02d}"
@@ -219,7 +221,8 @@ def leave_queues(url, users, stations=(1, 2, 3)):
     for user in range(1, users + 1):
         for station in stations:
             request = urllib.request.Request(
-                f"{url}/api/queue/queues/{station}/leave?user_id={user}", method="DELETE")
+                f"{url}/api/queue/queues/{station}/leave?user_id={user}", method="DELETE",
+                headers=internal_headers())
             try:
                 urllib.request.urlopen(request, timeout=5)
                 left += 1
