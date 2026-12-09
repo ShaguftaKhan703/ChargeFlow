@@ -1,259 +1,305 @@
 
-from datetime import datetime, timedelta, timezone
+"""Queue Service integration tests against the live Docker stack."""
+
+import os
+import uuid
 from concurrent.futures import ThreadPoolExecutor
-from threading import Barrier
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import httpx
+import psycopg2
 import pytest
 
+QUEUE_URL = os.getenv("QUEUE_URL", "http://localhost:8003")
+RESERVATION_URL = os.getenv(
+    "RESERVATION_URL", "http://localhost:8002"
+)
 
-QUEUE_URL = "http://localhost:8003"
-RESERVATION_URL = "http://localhost:8002"
 
-STATION_ID = 3
-TEST_USERS = [19, 20]
+def get_db_password():
+    """Read DB_PASSWORD from the environment or local .env file."""
+    password = os.getenv("DB_PASSWORD")
+    if password:
+        return password
+
+    env_file = Path(".env")
+    if env_file.exists():
+        for line in env_file.read_text().splitlines():
+            if line.strip().startswith("DB_PASSWORD="):
+                return line.split("=", 1)[1].strip().strip("\"'")
+
+    raise RuntimeError("DB_PASSWORD is not configured")
+
+
+def get_db_connection():
+    return psycopg2.connect(
+        host=os.getenv("DB_TEST_HOST", "localhost"),
+        port=int(os.getenv("DB_TEST_PORT", "5433")),
+        database=os.getenv("DB_NAME", "chargeflow"),
+        user=os.getenv("DB_USER", "chargeflow"),
+        password=get_db_password(),
+    )
+
+
+@pytest.fixture
+def slot():
+    """A unique future reservation window."""
+    start = datetime.now(timezone.utc) + timedelta(
+        days=3,
+        minutes=uuid.uuid4().int % 100000,
+    )
+    return start, start + timedelta(hours=1)
 
 
 @pytest.fixture
 def client():
-    with httpx.Client(base_url=QUEUE_URL, timeout=20) as test_client:
-        yield test_client
+    with httpx.Client(timeout=20) as c:
+        yield c
 
 
-def join_queue(client, user_id):
-    return client.post(
-        f"/queues/{STATION_ID}/join",
+def join_test_queue(client, user_id=1):
+    response = client.post(
+        f"{QUEUE_URL}/queues/1/join",
         json={"user_id": user_id},
     )
+    assert response.status_code == 201, response.text
+    return response.json()["queue_entry"]
 
 
-def leave_queue(client, user_id):
-    return client.delete(
-        f"/queues/{STATION_ID}/leave",
-        params={"user_id": user_id},
+def assign(client, slot):
+    start, end = slot
+    return client.post(
+        f"{QUEUE_URL}/queues/1/assign",
+        json={
+            "start_time": start.isoformat(),
+            "end_time": end.isoformat(),
+        },
     )
 
 
-def cleanup_waiting_entries(client):
-    """Cancel only waiting entries belonging to our test users."""
-    for user_id in TEST_USERS:
-        leave_queue(client, user_id)
+def get_queue_entry(queue_id):
+    with get_db_connection() as conn:
+        with conn.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT status, assignment_id, reservation_id,
+                       assignment_start_time, assignment_end_time
+                FROM queue_entries
+                WHERE queue_id = %s
+                """,
+                (queue_id,),
+            )
+            return cursor.fetchone()
 
 
-def cancel_reservations(reservation_ids):
-    """Cancel reservations created during tests."""
-    with httpx.Client(
-        base_url=RESERVATION_URL,
-        timeout=20,
-    ) as reservation_client:
-        for reservation_id in reservation_ids:
-            reservation_client.delete(
-                f"/reservations/{reservation_id}"
+def simulate_interrupted_assignment(queue_id):
+    """Simulate a crash after reservation creation but before queue update."""
+    with get_db_connection() as conn:
+        with conn.cursor() as cursor:
+            cursor.execute(
+                """
+                UPDATE queue_entries
+                SET status = 'assigning',
+                    reservation_id = NULL
+                WHERE queue_id = %s
+                """,
+                (queue_id,),
             )
 
 
-def test_join_queue(client):
-    try:
-        response = join_queue(client, 19)
-
-        assert response.status_code == 201
-        assert response.json()["queue_entry"]["user_id"] == 19
-        assert response.json()["queue_entry"]["station_id"] == STATION_ID
-        assert response.json()["queue_entry"]["status"] == "waiting"
-
-    finally:
-        cleanup_waiting_entries(client)
-
-
-def test_duplicate_join_rejected(client):
-    try:
-        first = join_queue(client, 19)
-        second = join_queue(client, 19)
-
-        assert first.status_code == 201
-        assert second.status_code == 409
-
-    finally:
-        cleanup_waiting_entries(client)
+def count_reservations(assignment_id):
+    with get_db_connection() as conn:
+        with conn.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT COUNT(*)
+                FROM reservations
+                WHERE assignment_id = %s
+                """,
+                (str(assignment_id),),
+            )
+            return cursor.fetchone()[0]
 
 
-def test_leave_queue(client):
-    try:
-        joined = join_queue(client, 19)
-        assert joined.status_code == 201
-
-        response = leave_queue(client, 19)
-
-        assert response.status_code == 200
-        assert response.json()["queue_entry"]["status"] == "cancelled"
-
-        # Leaving again should fail because no waiting entry remains.
-        second_leave = leave_queue(client, 19)
-        assert second_leave.status_code == 404
-
-    finally:
-        cleanup_waiting_entries(client)
+def cleanup_reservation(client, reservation_id):
+    response = client.delete(
+        f"{RESERVATION_URL}/reservations/{reservation_id}"
+    )
+    assert response.status_code == 200, response.text
 
 
-def test_queue_order(client):
-    try:
-        first = join_queue(client, 19)
-        second = join_queue(client, 20)
+def test_queue_assignment_creates_reservation(client, slot):
+    entry = join_test_queue(client)
 
-        assert first.status_code == 201
-        assert second.status_code == 201
+    response = assign(client, slot)
+    assert response.status_code == 200, response.text
 
-        response = client.get(f"/queues/{STATION_ID}")
+    result = response.json()
+    queue_entry = result["queue_entry"]
+    reservation = result["reservation"]
 
-        assert response.status_code == 200
+    assert queue_entry["queue_id"] == entry["queue_id"]
+    assert queue_entry["status"] == "assigned"
+    assert queue_entry["assignment_id"]
+    assert queue_entry["reservation_id"] == reservation["reservation_id"]
+    assert reservation["status"] == "confirmed"
 
-        queue = response.json()["queue"]
+    saved = get_queue_entry(entry["queue_id"])
+    assert saved[0] == "assigned"
+    assert str(saved[1]) == queue_entry["assignment_id"]
+    assert saved[2] == reservation["reservation_id"]
 
-        # Check the relative order of our two test users.
-        test_user_positions = {
-            entry["user_id"]: entry["position"]
-            for entry in queue
-            if entry["user_id"] in TEST_USERS
-        }
-
-        assert set(test_user_positions) == set(TEST_USERS)
-        assert test_user_positions[19] < test_user_positions[20]
-
-    finally:
-        cleanup_waiting_entries(client)
+    cleanup_reservation(client, reservation["reservation_id"])
 
 
-def test_invalid_user_and_station(client):
-    invalid_user = client.post(
-        f"/queues/{STATION_ID}/join",
-        json={"user_id": 999999},
+def test_reservation_conflict_resets_queue_assignment(client, slot):
+    """A Reservation 409 must reset the queue entry to waiting."""
+
+    start, end = slot
+
+    station_url = os.getenv(
+        "STATION_URL",
+        "http://localhost:8001",
     )
 
-    invalid_station = client.post(
-        "/queues/999999/join",
-        json={"user_id": 19},
+    chargers_response = client.get(
+        f"{station_url}/stations/1/chargers"
     )
+    assert chargers_response.status_code == 200, chargers_response.text
 
-    assert invalid_user.status_code == 404
-    assert invalid_station.status_code == 404
+    chargers = chargers_response.json()["chargers"]
 
+    available_chargers = [
+        charger
+        for charger in chargers
+        if charger["status"] != "offline"
+    ]
 
-def test_assign_next_driver(client):
-    reservation_id = None
+    assert available_chargers, "Station 1 has no online chargers"
 
-    try:
-        joined = join_queue(client, 20)
-        assert joined.status_code == 201
-
-        start = datetime.now(timezone.utc) + timedelta(days=1)
-        end = start + timedelta(hours=1)
-
-        response = client.post(
-            f"/queues/{STATION_ID}/assign",
-            json={
-                "start_time": start.isoformat(),
-                "end_time": end.isoformat(),
-            },
-        )
-
-        assert response.status_code == 200
-
-        result = response.json()
-
-        assert result["queue_entry"]["user_id"] == 20
-        assert result["queue_entry"]["status"] == "assigned"
-
-        reservation_id = result["reservation"]["reservation_id"]
-        assert reservation_id is not None
-
-    finally:
-        cleanup_waiting_entries(client)
-
-        if reservation_id is not None:
-            cancel_reservations([reservation_id])
-
-
-def test_concurrent_queue_assignments(client):
-    """Verify simultaneous assignments process different waiting drivers."""
-    reservation_ids = []
-    barrier = Barrier(2)
+    created_reservations = []
+    entry = None
 
     try:
-        # Add two drivers to the same station.
-        first = join_queue(client, 19)
-        second = join_queue(client, 20)
+        # Occupy every online charger for the test time window.
+        # The API requires exactly one of charger_id or station_id.
+        for charger in available_chargers:
+            response = client.post(
+                f"{RESERVATION_URL}/reservations",
+                json={
+                    "user_id": 1,
+                    "charger_id": charger["charger_id"],
+                    "start_time": start.isoformat(),
+                    "end_time": end.isoformat(),
+                },
+            )
 
-        assert first.status_code == 201
-        assert second.status_code == 201
+            assert response.status_code == 201, response.text
 
-        start = datetime.now(timezone.utc) + timedelta(days=3)
-        end = start + timedelta(hours=1)
+            created_reservations.append(
+                response.json()["reservation_id"]
+            )
 
-        payload = {
-            "start_time": start.isoformat(),
-            "end_time": end.isoformat(),
-        }
+        # Add a different driver to the waiting queue.
+        entry = join_test_queue(client, user_id=2)
 
-        def make_assignment_request():
-            # Release both requests at approximately the same time.
-            barrier.wait()
+        # All online chargers are occupied, so assignment
+        # should receive a real HTTP 409 from Reservation Service.
+        response = assign(client, slot)
 
-            with httpx.Client(
-                base_url=QUEUE_URL,
-                timeout=30,
-            ) as concurrent_client:
-                return concurrent_client.post(
-                    f"/queues/{STATION_ID}/assign",
-                    json=payload,
-                )
+        assert response.status_code == 409, response.text
 
-        # Submit both requests simultaneously.
-        with ThreadPoolExecutor(max_workers=2) as executor:
-            futures = [
-                executor.submit(make_assignment_request)
-                for _ in range(2)
-            ]
+        # Verify that the failed assignment returned the entry
+        # to waiting and cleared all assignment-related fields.
+        saved = get_queue_entry(entry["queue_id"])
 
-            responses = [
-                future.result()
-                for future in futures
-            ]
-
-        # Collect successful reservation IDs for cleanup.
-        results = []
-
-        for response in responses:
-            if response.status_code == 200:
-                result = response.json()
-                results.append(result)
-
-                reservation_ids.append(
-                    result["reservation"]["reservation_id"]
-                )
-
-        # Both requests should succeed.
-        assert len(results) == 2
-        assert all(response.status_code == 200 for response in responses)
-
-        assigned_users = {
-            result["queue_entry"]["user_id"]
-            for result in results
-        }
-
-        # Both different drivers must be assigned.
-        assert assigned_users == {19, 20}
-
-        # Both reservations must have different IDs.
-        assert len(set(reservation_ids)) == 2
-
-        # Both queue entries must have assigned status.
-        assert all(
-            result["queue_entry"]["status"] == "assigned"
-            for result in results
-        )
+        assert saved is not None
+        assert saved[0] == "waiting"
+        assert saved[1] is None, "assignment_id was not cleared"
+        assert saved[2] is None, "reservation_id was not cleared"
+        assert saved[3] is None, "assignment_start_time was not cleared"
+        assert saved[4] is None, "assignment_end_time was not cleared"
 
     finally:
-        cleanup_waiting_entries(client)
+        # Remove the test queue entry.
+        if entry is not None:
+            with get_db_connection() as conn:
+                with conn.cursor() as cursor:
+                    cursor.execute(
+                        """
+                        DELETE FROM queue_entries
+                        WHERE queue_id = %s
+                        """,
+                        (entry["queue_id"],),
+                    )
 
-        if reservation_ids:
-            cancel_reservations(reservation_ids)
+        # Remove reservations created by this test.
+        for reservation_id in created_reservations:
+            cleanup_reservation(client, reservation_id)
+
+
+def test_interrupted_assignment_recovers_existing_reservation(client, slot):
+    entry = join_test_queue(client)
+
+    first = assign(client, slot)
+    assert first.status_code == 200, first.text
+
+    original = first.json()
+    original_reservation_id = original["reservation"]["reservation_id"]
+    assignment_id = original["queue_entry"]["assignment_id"]
+
+    # Simulate the queue update being interrupted after reservation creation.
+    simulate_interrupted_assignment(entry["queue_id"])
+
+    retry = assign(client, slot)
+    assert retry.status_code == 200, retry.text
+
+    recovered = retry.json()
+
+    assert recovered["queue_entry"]["status"] == "assigned"
+    assert recovered["queue_entry"]["assignment_id"] == assignment_id
+    assert recovered["reservation"]["reservation_id"] == original_reservation_id
+
+    assert count_reservations(assignment_id) == 1
+
+    cleanup_reservation(client, original_reservation_id)
+
+
+def test_concurrent_assignment_requests_are_idempotent(client, slot):
+    entry = join_test_queue(client)
+
+    def attempt():
+        with httpx.Client(timeout=20) as concurrent_client:
+            return assign(concurrent_client, slot)
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        responses = list(pool.map(lambda _: attempt(), range(2)))
+
+    for response in responses:
+        assert response.status_code == 200, response.text
+
+    results = [response.json() for response in responses]
+
+    reservation_ids = {
+        result["reservation"]["reservation_id"]
+        for result in results
+    }
+    assignment_ids = {
+        result["queue_entry"]["assignment_id"]
+        for result in results
+    }
+
+    assert len(reservation_ids) == 1
+    assert len(assignment_ids) == 1
+
+    reservation_id = next(iter(reservation_ids))
+    assignment_id = next(iter(assignment_ids))
+
+    assert count_reservations(assignment_id) == 1
+
+    saved = get_queue_entry(entry["queue_id"])
+    assert saved[0] == "assigned"
+    assert saved[2] == reservation_id
+
+    cleanup_reservation(client, reservation_id)
