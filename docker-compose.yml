@@ -1,8 +1,16 @@
+name: chargeflow
 services:
   station-service:
     build: ./station-service
+    restart: unless-stopped
     ports:
-      - "8001:8000"
+      - "127.0.0.1:${STATION_PORT:-8001}:8000"
+    healthcheck: &api-healthcheck
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/ready', timeout=10)"]
+      interval: 10s
+      timeout: 12s
+      retries: 3
+      start_period: 15s
     environment:
       DB_HOST: postgres
       DB_NAME: chargeflow
@@ -11,11 +19,15 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
 
   reservation-service:
     build: ./reservation-service
+    restart: unless-stopped
+    healthcheck: *api-healthcheck
     ports:
-      - "8002:8000"
+      - "127.0.0.1:${RESERVATION_PORT:-8002}:8000"
     environment:
       DB_HOST: postgres
       DB_NAME: chargeflow
@@ -25,11 +37,15 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
 
   queue-service:
     build: ./queue-service
+    restart: unless-stopped
+    healthcheck: *api-healthcheck
     ports:
-      - "8003:8000"
+      - "127.0.0.1:${QUEUE_PORT:-8003}:8000"
     environment:
       STATION_SERVICE_URL: http://station-service:8000
       RESERVATION_SERVICE_URL: http://reservation-service:8000
@@ -40,13 +56,31 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
       station-service:
-        condition: service_started
+        condition: service_healthy
       reservation-service:
-        condition: service_started
+        condition: service_healthy
+
+  migrate:
+    image: postgres:16
+    restart: "no"
+    environment:
+      PGHOST: postgres
+      PGUSER: chargeflow
+      PGDATABASE: chargeflow
+      PGPASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ./database:/bootstrap:ro
+    entrypoint: ["psql", "-v", "ON_ERROR_STOP=1", "-f", "/bootstrap/bootstrap.sql"]
+    depends_on:
+      postgres:
+        condition: service_healthy
 
   postgres:
     image: postgres:16
+    restart: unless-stopped
     environment:
       POSTGRES_USER: chargeflow
       POSTGRES_PASSWORD: ${DB_PASSWORD}
@@ -57,6 +91,7 @@ services:
       - postgres_data:/var/lib/postgresql/data
       - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
       - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+      - ./database/verify_seed.sql:/docker-entrypoint-initdb.d/verify_seed.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U chargeflow -d chargeflow"]
       interval: 5s

@@ -1,0 +1,17 @@
+*
+!Dockerfile.tests
+!station-service/
+!station-service/**
+!reservation-service/
+!reservation-service/**
+!queue-service/
+!queue-service/**
+!tests/
+!tests/**
+!scripts/
+!scripts/**
+!database/
+!database/**
+**/__pycache__
+**/*.pyc
+**/.env
