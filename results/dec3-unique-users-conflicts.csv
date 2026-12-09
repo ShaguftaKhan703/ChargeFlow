@@ -1,0 +1,5 @@
+Operation,Count,Classification
+Queue join,217,Expected HTTP 409 business conflict
+Reservation creation,136,Expected HTTP 409 business conflict
+Total expected conflicts,353,Expected business outcomes
+Queue leave - entry already absent,0,Expected queue-entry-already-absent outcome
