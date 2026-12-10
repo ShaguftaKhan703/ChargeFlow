@@ -1,0 +1,41 @@
+{
+  "captured_at_utc": "2026-12-09T22:11:44.254519+00:00",
+  "scope": "Disposable follow-up validation, not the original in-class demo",
+  "source_commit": "f0e62a3e2ed748b7651ccdfb6f614985fcdfb854",
+  "source_status": [
+    " M SLO.md",
+    " M frontend/tests/test_browser.py",
+    " M kubernetes/apps/queue-deployment.yaml",
+    " M queue-service/Dockerfile",
+    " M scripts/check_combined.py",
+    " M scripts/dev.py",
+    "?? kubernetes/maintenance/",
+    "?? scripts/recovery_check.py",
+    "?? tests/test_recovery_safety.py"
+  ],
+  "host": {
+    "system": "Windows",
+    "machine": "AMD64",
+    "logical_cpus": 12
+  },
+  "api_database_identities": {
+    "station": "station_svc",
+    "reservation": "reservation_svc",
+    "queue": "queue_svc"
+  },
+  "images": {
+    "station": {
+      "tag": "chargeflow-station:dev-3ce1ae03471b",
+      "sha256": "sha256:690a20a5199ef4b007b79fa5a45cc0b1b2694af4860001787f65807cf5619b4b"
+    },
+    "reservation": {
+      "tag": "chargeflow-reservation:dev-fc99a7dbdc4c",
+      "sha256": "sha256:420c91e0d0259655ed5e22f98becd07a07043d6deebef54ad892c280d99d6d69"
+    },
+    "queue": {
+      "tag": "chargeflow-queue:dev-df55f3aadf93",
+      "sha256": "sha256:fb9feab499a50c360d94b06d9809314b39b099ffbccc6ca84701541ae9a13ef4"
+    }
+  },
+  "passed": true
+}

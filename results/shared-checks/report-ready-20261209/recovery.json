@@ -1,0 +1,248 @@
+{
+  "scope": "Follow-up validation on disposable Docker data, not the in-class demo or live Kubernetes RTO",
+  "captured_at_utc": "2026-12-09T22:13:11.143562+00:00",
+  "network": "chargeflow-isolated-c720a19d09",
+  "images": {
+    "station": "chargeflow-station:dev-3ce1ae03471b",
+    "reservation": "chargeflow-reservation:dev-fc99a7dbdc4c",
+    "queue": "chargeflow-queue:dev-df55f3aadf93"
+  },
+  "queue_shutdown": {
+    "method": "Docker SIGTERM; in-flight Queue write observed blocked on DB lock before signal",
+    "request_http_status": 201,
+    "queue_id": 15,
+    "stored_copies": 1,
+    "signal_to_response_seconds": 0.3605201244354248,
+    "scope": "Direct SIGTERM drain; Kubernetes preStop/endpoint routing is not exercised"
+  },
+  "service_role_checks_before": [
+    {
+      "role": "station_svc",
+      "operations": [
+        {
+          "operation": "station lookup",
+          "accepted": true,
+          "expected": true,
+          "sqlstate": null
+        },
+        {
+          "operation": "read password hashes",
+          "accepted": false,
+          "expected": false,
+          "sqlstate": "42501"
+        }
+      ]
+    },
+    {
+      "role": "reservation_svc",
+      "operations": [
+        {
+          "operation": "read own user table",
+          "accepted": true,
+          "expected": true,
+          "sqlstate": null
+        },
+        {
+          "operation": "change equipment",
+          "accepted": false,
+          "expected": false,
+          "sqlstate": "42501"
+        }
+      ]
+    },
+    {
+      "role": "queue_svc",
+      "operations": [
+        {
+          "operation": "read display identity",
+          "accepted": true,
+          "expected": true,
+          "sqlstate": null
+        },
+        {
+          "operation": "read password hashes",
+          "accepted": false,
+          "expected": false,
+          "sqlstate": "42501"
+        },
+        {
+          "operation": "read sessions",
+          "accepted": false,
+          "expected": false,
+          "sqlstate": "42501"
+        }
+      ]
+    }
+  ],
+  "idempotency": {
+    "operation_id_not_auth_secret": "0b071b74-62ec-4d5e-a8fd-ebc1d9ff0599",
+    "first_reservation_id": 100,
+    "replay_reservation_id": 100,
+    "stored_copies": 1
+  },
+  "service_role_checks_after": [
+    {
+      "role": "station_svc",
+      "operations": [
+        {
+          "operation": "station lookup",
+          "accepted": true,
+          "expected": true,
+          "sqlstate": null
+        },
+        {
+          "operation": "read password hashes",
+          "accepted": false,
+          "expected": false,
+          "sqlstate": "42501"
+        }
+      ]
+    },
+    {
+      "role": "reservation_svc",
+      "operations": [
+        {
+          "operation": "read own user table",
+          "accepted": true,
+          "expected": true,
+          "sqlstate": null
+        },
+        {
+          "operation": "change equipment",
+          "accepted": false,
+          "expected": false,
+          "sqlstate": "42501"
+        }
+      ]
+    },
+    {
+      "role": "queue_svc",
+      "operations": [
+        {
+          "operation": "read display identity",
+          "accepted": true,
+          "expected": true,
+          "sqlstate": null
+        },
+        {
+          "operation": "read password hashes",
+          "accepted": false,
+          "expected": false,
+          "sqlstate": "42501"
+        },
+        {
+          "operation": "read sessions",
+          "accepted": false,
+          "expected": false,
+          "sqlstate": "42501"
+        }
+      ]
+    }
+  ],
+  "backup": {
+    "file": "backups\\chargeflow-isolated-c720a19d09.dump",
+    "bytes": 34999,
+    "sha256": "f5b73fb7953f982ee5b510227d42e7e3823b9523855449ffdfb3a21b547d2ce6",
+    "usable_copy_seconds": 0.8969180583953857,
+    "format_validated": true
+  },
+  "recovery": {
+    "rto_seconds": 16.763320922851562,
+    "restore_command_seconds": 0.48815202713012695,
+    "starts": "before stopping the source PostgreSQL store",
+    "ends": "after full table digest, record, session, all-service HTTP and permission verification",
+    "manual_actions": "replace blank store, recreate login roles, pg_restore, restart APIs, verify data",
+    "outage_read_http_status": 503,
+    "post_restore_http_status": 200,
+    "pre_backup_tables": {
+      "users": {
+        "rows": 24,
+        "sha256": "bc465935f6cf5fc7de58c4e26934eb979829913e6f6a47dcf4bd4228da8936b6"
+      },
+      "stations": {
+        "rows": 3,
+        "sha256": "ae372e74b8480a70bcff07cb1e9dbfc2891306964a27151e6a71930ec3df8b5b"
+      },
+      "chargers": {
+        "rows": 6,
+        "sha256": "f5ac239cbd92e86ce7f42a1180e82a87fb4afe1f10f8d997f4bc5c92cc250d6d"
+      },
+      "reservations": {
+        "rows": 42,
+        "sha256": "199b2efea13b9c68b49a495c1f091c3524ee35db9be7a2d4e6d875705f33a919"
+      },
+      "queue_entries": {
+        "rows": 13,
+        "sha256": "e4dd70bfa428f626b687ecd1d9f79f20bd7eb005b6de4abe64d999f9821cde4a"
+      },
+      "schema_migrations": {
+        "rows": 5,
+        "sha256": "d1a2e3b62fba2c94cb7ef8329b5406cb18092cc32e68908d4ba4f1841412fc7b"
+      },
+      "user_sessions": {
+        "rows": 17,
+        "sha256": "b87701f4f8f35962a0e6daa1d19861c3459f538e16ebc1136d178e705a1134d3"
+      },
+      "auth_attempts": {
+        "rows": 3,
+        "sha256": "f93ca7554e289427e1b6ea71cbdebdc699d4fe88e4212b02060907ef660c5887"
+      }
+    },
+    "restored_tables": {
+      "users": {
+        "rows": 24,
+        "sha256": "bc465935f6cf5fc7de58c4e26934eb979829913e6f6a47dcf4bd4228da8936b6"
+      },
+      "stations": {
+        "rows": 3,
+        "sha256": "ae372e74b8480a70bcff07cb1e9dbfc2891306964a27151e6a71930ec3df8b5b"
+      },
+      "chargers": {
+        "rows": 6,
+        "sha256": "f5ac239cbd92e86ce7f42a1180e82a87fb4afe1f10f8d997f4bc5c92cc250d6d"
+      },
+      "reservations": {
+        "rows": 42,
+        "sha256": "199b2efea13b9c68b49a495c1f091c3524ee35db9be7a2d4e6d875705f33a919"
+      },
+      "queue_entries": {
+        "rows": 13,
+        "sha256": "e4dd70bfa428f626b687ecd1d9f79f20bd7eb005b6de4abe64d999f9821cde4a"
+      },
+      "schema_migrations": {
+        "rows": 5,
+        "sha256": "d1a2e3b62fba2c94cb7ef8329b5406cb18092cc32e68908d4ba4f1841412fc7b"
+      },
+      "user_sessions": {
+        "rows": 17,
+        "sha256": "b87701f4f8f35962a0e6daa1d19861c3459f538e16ebc1136d178e705a1134d3"
+      },
+      "auth_attempts": {
+        "rows": 3,
+        "sha256": "f93ca7554e289427e1b6ea71cbdebdc699d4fe88e4212b02060907ef660c5887"
+      }
+    },
+    "all_table_digests_match": true,
+    "overlapping_confirmed_reservations": 0
+  },
+  "recovery_point": {
+    "acknowledged_writes_lost": 2,
+    "lost_write_markers": [
+      {
+        "reservation_id": 101,
+        "acknowledged_at_epoch": 1796854402.6125593
+      },
+      {
+        "reservation_id": 102,
+        "acknowledged_at_epoch": 1796854402.6309788
+      }
+    ],
+    "last_recovered_marker_ack_epoch": 1796854398.912903,
+    "failure_epoch": 1796854402.6309788,
+    "snapshot_age_seconds_lower_bound": 0.036782264709472656,
+    "snapshot_age_seconds_upper_bound": 0.9337003231048584,
+    "policy": "This experiment takes one manual snapshot; deployed scheduled-backup interval is measured separately",
+    "guaranteed_rpo": false
+  },
+  "passed": true
+}

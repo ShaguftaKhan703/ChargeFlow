@@ -1,0 +1,350 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 384B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:78387bc3881b8273120a12ebe6c1ab22b018ccc2c9adf565ae1ac9b536e184ea
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/5] FROM docker.io/library/python:3.12-slim@sha256:78387bc3881b8273120a12ebe6c1ab22b018ccc2c9adf565ae1ac9b536e184ea
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 94B done
+#5 DONE 0.0s
+
+#6 [2/5] WORKDIR /app
+#6 CACHED
+
+#7 [3/5] COPY requirements.txt .
+#7 CACHED
+
+#8 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+
+#9 [5/5] COPY main.py metrics.py .
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 writing image sha256:690a20a5199ef4b007b79fa5a45cc0b1b2694af4860001787f65807cf5619b4b
+#10 writing image sha256:690a20a5199ef4b007b79fa5a45cc0b1b2694af4860001787f65807cf5619b4b 0.0s done
+#10 naming to docker.io/library/chargeflow-station:dev-3ce1ae03471b done
+#10 DONE 0.0s
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 370B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:78387bc3881b8273120a12ebe6c1ab22b018ccc2c9adf565ae1ac9b536e184ea
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/5] FROM docker.io/library/python:3.12-slim@sha256:78387bc3881b8273120a12ebe6c1ab22b018ccc2c9adf565ae1ac9b536e184ea
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 132B done
+#5 DONE 0.0s
+
+#6 [2/5] WORKDIR /app
+#6 CACHED
+
+#7 [3/5] COPY requirements.txt .
+#7 CACHED
+
+#8 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+
+#9 [5/5] COPY *.py .
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 writing image sha256:420c91e0d0259655ed5e22f98becd07a07043d6deebef54ad892c280d99d6d69 done
+#10 naming to docker.io/library/chargeflow-reservation:dev-fc99a7dbdc4c done
+#10 DONE 0.0s
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 434B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:78387bc3881b8273120a12ebe6c1ab22b018ccc2c9adf565ae1ac9b536e184ea
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/8] FROM docker.io/library/python:3.12-slim@sha256:78387bc3881b8273120a12ebe6c1ab22b018ccc2c9adf565ae1ac9b536e184ea
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 159B done
+#5 DONE 0.0s
+
+#6 [5/8] COPY main.py .
+#6 CACHED
+
+#7 [6/8] COPY metrics.py .
+#7 CACHED
+
+#8 [7/8] COPY automation.py .
+#8 CACHED
+
+#9 [2/8] WORKDIR /app
+#9 CACHED
+
+#10 [3/8] COPY requirements.txt .
+#10 CACHED
+
+#11 [4/8] RUN pip install --no-cache-dir -r requirements.txt
+#11 CACHED
+
+#12 [8/8] COPY identity.py .
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 writing image sha256:fb9feab499a50c360d94b06d9809314b39b099ffbccc6ca84701541ae9a13ef4 done
+#13 naming to docker.io/library/chargeflow-queue:dev-df55f3aadf93 0.0s done
+#13 DONE 0.1s
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.tests
+#1 transferring dockerfile: 552B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:78387bc3881b8273120a12ebe6c1ab22b018ccc2c9adf565ae1ac9b536e184ea
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 276B 0.0s done
+#3 DONE 0.0s
+
+#4 [ 1/10] FROM docker.io/library/python:3.12-slim@sha256:78387bc3881b8273120a12ebe6c1ab22b018ccc2c9adf565ae1ac9b536e184ea
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 42.79kB 0.0s done
+#5 DONE 0.1s
+
+#6 [ 4/10] RUN pip install --no-cache-dir -r /tmp/requirements.txt pytest==9.2.0
+#6 CACHED
+
+#7 [ 5/10] COPY station-service/ station-service/
+#7 CACHED
+
+#8 [ 3/10] COPY reservation-service/requirements.txt /tmp/requirements.txt
+#8 CACHED
+
+#9 [ 2/10] WORKDIR /workspace
+#9 CACHED
+
+#10 [ 6/10] COPY reservation-service/ reservation-service/
+#10 CACHED
+
+#11 [ 7/10] COPY queue-service/ queue-service/
+#11 DONE 0.1s
+
+#12 [ 8/10] COPY tests/ tests/
+#12 DONE 0.1s
+
+#13 [ 9/10] COPY scripts/ scripts/
+#13 DONE 0.1s
+
+#14 [10/10] COPY database/ database/
+#14 DONE 0.1s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 0.2s done
+#15 writing image sha256:e618fce2eecb87f5b0466eec0dd1779364601a2928839861c827b0b376942e73 done
+#15 naming to docker.io/library/chargeflow-isolated-tests:c720a19d09 0.0s done
+#15 DONE 0.3s
+f58bea688e8663c3ecd3ee9e3189756c5a371b04a368f13cd2e3454686496bae
+d2eeca9d22c47149a20210d60d3e2101df79c8c2360458f41a15910f1dcb92ba
+ pg_advisory_lock
+------------------
+
+(1 row)
+
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE EXTENSION
+ALTER TABLE
+INSERT 0 3
+INSERT 0 6
+INSERT 0 20
+DO
+                        result
+------------------------------------------------------
+ demo seed verified: 3 stations, 6 chargers, 20 users
+(1 row)
+
+DO
+CREATE TABLE
+BEGIN
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE INDEX
+CREATE INDEX
+DROP INDEX
+CREATE INDEX
+COMMIT
+INSERT 0 1
+BEGIN
+ALTER TABLE
+COMMIT
+INSERT 0 1
+CREATE INDEX
+INSERT 0 1
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE INDEX
+INSERT 0 1
+DO
+                        result
+------------------------------------------------------
+ demo seed verified: 3 stations, 6 chargers, 20 users
+(1 row)
+
+ALTER TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+INSERT 0 1
+              version              | adopted
+-----------------------------------+---------
+ 001_queue_reservation_reliability | f
+ 002_queue_assignment_times        | f
+ 003_reservation_user_index        | f
+ 004_queue_booking_windows         | f
+ 005_authentication                | f
+(5 rows)
+
+ pg_advisory_unlock
+--------------------
+ t
+(1 row)
+
+BEGIN
+CREATE ROLE
+ALTER ROLE
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+COMMIT
+BEGIN
+CREATE ROLE
+ALTER ROLE
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+COMMIT
+BEGIN
+CREATE ROLE
+ALTER ROLE
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+COMMIT
+c67d76e753d6987751c75ff10e102015c76f076160e513573f7839ded2bd5589
+ebffb5c37248a79260348a5eb5fa9fb1c35c4f71e901bfb3869e299a1fa66788
+3f1d77662331547a78f7a5a6091154173d13003604b82eaccdeddbd4f6bd5bd0
+5fd9c6f208c9c6293785d2a72151162922d12f82d9f215153e044eabb8664da1
+........................................................................ [ 63%]
+..........................................                               [100%]
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/starlette/testclient.py:37
+  /usr/local/lib/python3.12/site-packages/starlette/testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+114 passed, 1 warning in 17.50s
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 920B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/nginx:1.28.0-alpine@sha256:30f1c0d78e0ad60901648be663a710bdadf19e4c10ac6782c235200619158284
+#2 DONE 1.8s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 119B 0.0s done
+#3 DONE 0.0s
+
+#4 [1/5] FROM docker.io/library/nginx:1.28.0-alpine@sha256:30f1c0d78e0ad60901648be663a710bdadf19e4c10ac6782c235200619158284
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 153B done
+#5 DONE 0.0s
+
+#6 [2/5] COPY nginx.conf /etc/nginx/templates/default.conf.template
+#6 CACHED
+
+#7 [3/5] COPY index.html style.css app.js /usr/share/nginx/html/
+#7 CACHED
+
+#8 [4/5] COPY entrypoint.sh /opt/chargeflow-entrypoint.sh
+#8 CACHED
+
+#9 [5/5] RUN sed -i 's/\r$//' /opt/chargeflow-entrypoint.sh
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 writing image sha256:121748b86794d37eee044f4a313abd2ffc3ac74707719941de7b7fb0f2d4f796 done
+#10 naming to docker.io/library/chargeflow-frontend:dev-c5d926b409e9 done
+#10 DONE 0.0s
+4beaf6cceefb7348e5b8de0772a6227ac2490024afde186ce5bc1ecc3018d228
+......................                                                   [100%]
+
+22 passed in 32.82s
+
+{"recovery_passed": true, "rto_seconds": 16.763320922851562, "restore_command_seconds": 0.48815202713012695, "acknowledged_writes_lost": 2, "all_table_digests_match": true}

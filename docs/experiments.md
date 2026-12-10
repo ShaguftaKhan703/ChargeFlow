@@ -139,7 +139,14 @@ Each run writes `results/<timestamp>-<kind>/`. The files are:
 Do not run experiments while another load test, scaling step or restore is
 running on the same cluster.
 
-## 4. Results (final runs, 2026-11-30, commit `4508a4e`)
+## 4. Results (saved demo-preparation runs, 2026-11-30, commit `4508a4e`)
+
+These saved results predate authentication, autonomous timed dispatch, queue
+eligibility checks, and the later backup schedule. Retain their original
+settings/image identities in the report. They demonstrate the measured earlier
+build; they do not establish the later build's latency or availability SLO.
+December follow-up functional/recovery evidence is indexed separately in
+`docs/report-readiness.md`. No new in-class demonstration is claimed.
 
 The runs used the same images, recorded in each run's `settings.json`. The working
 tree was dirty only because of the `experiment.py` change that records this
@@ -256,7 +263,7 @@ periods.
 | Prediction | Held? |
 |---|---|
 | Each replica gets about a third (±15%) | Yes: 33.0 / 33.9 / 33.0% |
-| The single pod is near its limit and throttled in over 10% of periods; with 3 pods there is no throttling | Yes: 0.49 cores and 84% throttled before; 0.18 cores and 0.5–1.6% after |
+| The single pod is near its limit and throttled in over 10% of periods; with 3 pods there is no throttling | Partly: 0.49 cores and 84% throttled before; 0.18 cores and near-zero, but nonzero, 0.5–1.6% throttling after. |
 | Reservation p50 drops | Yes: 50 → 14 ms (p99 265 → 172 ms) |
 | Total throughput rises by less than 20% | Yes: +5% (354 → 373 req/s) |
 | PostgreSQL at its limit before and after | Partly. Before, it was at 0.85 cores, and the single Reservation pod was the first limit. After scaling, PostgreSQL was at its 1-core limit and throttled in 94% of periods. |

@@ -1,0 +1,74 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-backups
+  namespace: chargeflow
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: postgres-backup
+  namespace: chargeflow
+spec:
+  schedule: "*/5 * * * *"
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 60
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      activeDeadlineSeconds: 240
+      backoffLimit: 1
+      template:
+        metadata:
+          labels:
+            app: postgres-backup
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: backup
+              image: postgres:16@sha256:9e2cf6287f25c3151f4c9421ccce2b17f3e60061c111a29165e0d2cdd9ff0a97
+              env:
+                - name: PGHOST
+                  value: postgres
+                - name: PGUSER
+                  value: chargeflow
+                - name: PGDATABASE
+                  value: chargeflow
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: postgres-secret
+                      key: POSTGRES_PASSWORD
+              command: ["/bin/sh", "-ec"]
+              args:
+                - |
+                  started=$(date +%s%N)
+                  stamp=$(date -u +%Y%m%dT%H%M%SZ)
+                  target="/backups/chargeflow_${stamp}_${HOSTNAME}.dump"
+                  pg_dump -Fc > "${target}.partial"
+                  pg_restore --list "${target}.partial" >/dev/null
+                  sync "${target}.partial"
+                  mv "${target}.partial" "$target"
+                  finished=$(date +%s%N)
+                  duration=$(awk "BEGIN {printf \"%.6f\", ($finished-$started)/1000000000}")
+                  bytes=$(wc -c < "$target" | tr -d ' ')
+                  digest=$(sha256sum "$target" | cut -d ' ' -f 1)
+                  printf '{"file":"%s","started_epoch_ns":"%s","finished_epoch_ns":"%s","duration_seconds":%s,"bytes":%s,"sha256":"%s","validated":true}\n' "$target" "$started" "$finished" "$duration" "$bytes" "$digest"
+                  # Only completed files in this dedicated backup volume expire.
+                  find /backups -maxdepth 1 -type f -name 'chargeflow_*.dump' -mmin +1440 -delete
+              volumeMounts:
+                - name: backups
+                  mountPath: /backups
+              resources:
+                requests: {cpu: 50m, memory: 64Mi}
+                limits: {cpu: 250m, memory: 256Mi}
+          volumes:
+            - name: backups
+              persistentVolumeClaim:
+                claimName: postgres-backups

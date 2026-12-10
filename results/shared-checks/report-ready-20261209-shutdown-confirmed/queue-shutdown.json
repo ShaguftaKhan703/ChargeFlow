@@ -1,0 +1,11 @@
+{
+  "method": "Docker SIGTERM; in-flight Queue write observed blocked on DB lock before signal",
+  "request_http_status": 201,
+  "queue_id": 14,
+  "stored_copies": 1,
+  "signal_to_response_seconds": 0.11348247528076172,
+  "signal_confirmed_before_lock_release": true,
+  "confirmed_signal_to_response_seconds": 0.021464109420776367,
+  "process_exit_code": 0,
+  "scope": "Direct SIGTERM drain; Kubernetes preStop/endpoint routing is not exercised"
+}

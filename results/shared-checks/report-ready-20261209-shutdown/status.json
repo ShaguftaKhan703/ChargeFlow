@@ -1,0 +1,6 @@
+{
+  "passed": false,
+  "phase": "shutdown-only follow-up",
+  "finding": "In-flight lock was not observed; no shutdown success is claimed from this attempt. Backend regression suite passed.",
+  "next_attempt": "report-ready-20261209-shutdown-confirmed"
+}

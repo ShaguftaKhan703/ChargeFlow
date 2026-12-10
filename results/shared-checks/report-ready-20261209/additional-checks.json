@@ -1,0 +1,10 @@
+{
+  "host_setup_and_recovery_safety_tests": {
+    "passed": 14,
+    "scope": "subset of the full suite, not additional unique tests"
+  },
+  "demo_helper_private_password_check": {
+    "passed": true,
+    "method": "mocked local signup; provided synthetic password absent from captured stdout; existing real passwords not modified"
+  }
+}

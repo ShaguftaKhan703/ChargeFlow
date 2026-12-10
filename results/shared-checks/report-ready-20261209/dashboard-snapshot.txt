@@ -1,0 +1,14 @@
+ARCHIVED VIEW: source results/shared-checks/baseline/dashboard.txt (December 1 capture)
+Not a fresh December 9 performance measurement.
+
+ChargeFlow per-instance metrics   00:24:09   (rolling window, errors = 5xx)
+
+SERVICE      POD                                    READY RST    COUNT   ERRS     RPS   ERR%   P50ms   P99ms   CPU%    MEM NET KB/s
+queue        queue-service-5d7484c787-2pdpj         yes     0      397      0     5.9    0.0   146.5   615.9    8.9    53M    18/18
+queue        queue-service-5d7484c787-rfswd         yes     0      406      0     6.2    0.0   198.9   852.4    9.7    53M    19/18
+
+reservation  reservation-service-cbcb87b49-65s8p    yes     0      475      0     6.1    0.0   399.6  1577.5   22.1    73M    24/23
+reservation  reservation-service-cbcb87b49-rrfhl    yes     0      491      0     6.4    0.0   655.4  1791.3   14.2    77M    22/21
+
+station      station-service-7f4c57b4fb-z7cdv       yes     0      994      0    12.9    0.0   248.1   685.5   16.3    51M    38/31
+station      station-service-7f4c57b4fb-zwwzg       yes     0     1027      0    14.7    0.0   238.5   626.6   19.5    51M    44/35

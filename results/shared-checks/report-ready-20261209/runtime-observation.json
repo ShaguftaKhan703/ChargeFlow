@@ -1,0 +1,66 @@
+{
+  "captured_at_utc": "2026-12-09T22:47:07.356617+00:00",
+  "namespace": "chargeflow",
+  "deployments": [
+    {
+      "name": "chargeflow-frontend",
+      "replicas": 1,
+      "ready_replicas": 1,
+      "image": "chargeflow-frontend:dev-c5d926b409e9"
+    },
+    {
+      "name": "queue-service",
+      "replicas": 2,
+      "ready_replicas": 2,
+      "image": "chargeflow-queue:dev-df55f3aadf93"
+    },
+    {
+      "name": "reservation-service",
+      "replicas": 2,
+      "ready_replicas": 2,
+      "image": "chargeflow-reservation:dev-fc99a7dbdc4c"
+    },
+    {
+      "name": "station-service",
+      "replicas": 2,
+      "ready_replicas": 2,
+      "image": "chargeflow-station:dev-3ce1ae03471b"
+    },
+    {
+      "name": "postgres",
+      "replicas": 1,
+      "ready_replicas": 1,
+      "image": "postgres:16@sha256:9e2cf6287f25c3151f4c9421ccce2b17f3e60061c111a29165e0d2cdd9ff0a97"
+    }
+  ],
+  "queue_grace_seconds": 60,
+  "queue_pre_stop": {
+    "preStop": {
+      "exec": {
+        "command": [
+          "sleep",
+          "5"
+        ]
+      }
+    }
+  },
+  "expected_current_queue_image": "chargeflow-queue:dev-df55f3aadf93",
+  "queue_image_command": [
+    "uvicorn",
+    "main:app",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8000",
+    "--timeout-graceful-shutdown",
+    "20"
+  ],
+  "docker_environment": {
+    "NCPU": 12,
+    "MemTotal": 5864919040,
+    "OSType": "linux",
+    "OperatingSystem": "Docker Desktop",
+    "ServerVersion": "29.7.2"
+  },
+  "recovery_resource_scope": "Disposable Docker test containers had no Kubernetes per-container resource limits"
+}

@@ -205,6 +205,7 @@ def up(target):
     for service in SERVICES:
         password = ensure_secret(f"{service}-db-secret", "DB_PASSWORD", secrets.token_hex(24))
         psql(role_sql(service, password))
+    k("apply", "-f", "kubernetes/maintenance/postgres-backup.yaml")
     for service in (*SERVICES, "frontend"):
         image = image_tag(service)
         context = f"{service}-service" if service in SERVICES else "frontend"

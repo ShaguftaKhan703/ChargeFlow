@@ -1,0 +1,39 @@
+History reachable from measured source base f0e62a3 before the report-preparation commit. Unmerged branch commits are not included; no credit is inferred from line counts.
+
+f0e62a3 2026-12-07 shagufta khan | Add authenticated booking management and automatic queue handoff
+7e8e52c 2026-12-01 shagufta khan | Harden shared setup and record integration and resource evidence
+930f652 2026-11-30 Evan Kandell | Record final Reservation failure, scaling and SLO results
+f022016 2026-11-30 Keerthy Pillalamarri | Document measured backup recovery and retain load test results
+0dd3a44 2026-11-30 Keerthy Pillalamarri | Test queue recovery after reservation conflicts
+6c4d0b6 2026-11-30 Keerthy Pillalamarri | Fix Locust test users and queue cleanup
+179cedb 2026-11-30 Keerthy Pillalamarri | Add queue database connection pooling
+df03db2 2026-11-30 Keerthy Pillalamarri | Add queue permissions and backup recovery scripts
+707bb45 2026-11-30 Evan Kandell | Add Reservation experiments, SLO check, and user-lookup index
+f66ab5a 2026-11-30 shagufta khan | Format frontend HTML and preserve consistent indentation
+dccb44b 2026-11-30 Keerthy Pillalamarri | Add queue metrics and configurable Locust load testing
+3f13363 2026-11-30 shagufta khan | Prepare shared local baseline and Station observability
+16d2b2c 2026-11-30 Keerthy Pillalamarri | test: record Kubernetes reservation failure recovery
+face626 2026-11-30 Keerthy Pillalamarri | feat: add queue service Kubernetes manifests and database role
+d7e9382 2026-11-29 Keerthy Pillalamarri | fix: recover queue assignments on reservation conflicts
+af2196c 2026-11-29 Keerthy Pillalamarri | fix: retry transient reservation service failures
+ba45e72 2026-11-29 shagufta khan | Add minimal ChargeFlow frontend with Nginx and Kubernetes support
+e4f7ca4 2026-11-29 Evan Kandell | Add reservation failure, scaling, privilege, and rollout scripts
+fedc49d 2026-11-29 Evan Kandell | Deploy Reservation Service on Kubernetes with idempotency and metrics
+d7e7c3b 2026-11-29 shagufta khan | added gitignore
+1060d6f 2026-11-29 shagufta khan | Add Kubernetes PostgreSQL and Station Service deployment
+025aec6 2026-11-28 shagufta khan | Configure Kubernetes namespace and PostgreSQL
+54dae5c 2026-11-28 shagufta khan | Preserve ChargeFlow implementation before Kubernetes migration
+33b351c 2026-11-26 Keerthy Pillalamarri | chore: make postgres host port configurable
+63c86df 2026-11-26 Keerthy Pillalamarri | test: add reservation idempotency coverage
+568a3f0 2026-11-26 Keerthy Pillalamarri | test: add queue assignment reliability tests
+87b4ee8 2026-11-26 Keerthy Pillalamarri | feat: make queue assignments recoverable and idempotent
+1d2951a 2026-11-26 Keerthy Pillalamarri | feat: make reservation creation idempotent
+42a46e1 2026-11-26 Keerthy Pillalamarri | feat: add queue reservation reliability migrations
+a8f7360 2026-10-28 keerthy pillalamarri | Integrate queue assignment with reservation service
+53a9af2 2026-10-28 Evan Kandell | Document reservation API, placeholder DB password, ignore .DS_Store
+0381d60 2026-10-28 Evan Kandell | Implement Reservation Service
+297d7a5 2026-10-28 keerthy pillalamarri | Implement queue management endpoints
+abc8a3b 2026-10-28 keerthy pillalamarri | Configure queue service database connection
+af09423 2026-10-28 keerthy pillalamarri | Add PostgreSQL dependency to queue service
+0f4fda0 2026-10-27 Shaggy | Update README.md
+7d11313 2026-10-27 shagufta khan | Initial ChargeFlow services and Docker setup

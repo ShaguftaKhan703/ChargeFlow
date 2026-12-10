@@ -11,8 +11,11 @@ those the load generator sends through the frontend (`/api/reservation/*` on
 
 **Target.** 99% good.
 
-**Window.** One experiment run, excluding the first 10 seconds of load
-(warm-up). The recorded runs have 300 s of load, so the window is 290 s.
+**Window.** From the recorded `load-start + 10s` through `load-end - 2s`.
+The first ten seconds are warm-up; the final two seconds are excluded by the
+analyzer to avoid a partial tail. An exactly 300-second event interval gives
+a 288-second window. Use each run's actual event timestamps, not a rounded
+duration, when reproducing its request count and error budget.
 
 **Error budget.** 1% of the Reservation requests in the window. For
 example, a run with 25,000 Reservation requests may have at most 250 bad ones.
@@ -25,13 +28,16 @@ Each report gives:
 ## How expected conflicts (409) are treated
 
 A 409 counts as **good**, because it is the correct answer to the request.
-Reservation returns 409 in only four documented cases:
+Reservation returns 409 for documented business conflicts, including:
 
 - The charger is already booked for that time.
 - No charger at the station is free for that time.
 - An `assignment_id` / `Idempotency-Key` was reused with different details.
 - A status change is not allowed (for example, cancelling a completed
   reservation).
+- A keyed automatic assignment would duplicate the driver's confirmed
+  reservation at the same station and overlapping time (added after the
+  November 30 experiments).
 
 Each 409 means the request was handled and the database refused an invalid
 change. That is the system doing its job, not failing. If 409s were counted as

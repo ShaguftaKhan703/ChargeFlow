@@ -1,6 +1,11 @@
 # Shared integration verification ? December 1, 2026
 
-Working tree based on commit d90a89e9b3aa1cd1d360ef6bf7994ba8a01f87cd; fixes and configuration are not yet committed.
+Historical snapshot: the statements below describe December 1, not the later
+application. Current evidence and the status of previously pending work are
+indexed in docs/report-readiness.md. Retain the measurements below with their
+original version, machine and scope.
+
+Working tree at that time was based on commit d90a89e9b3aa1cd1d360ef6bf7994ba8a01f87cd; fixes and configuration were not yet committed.
 
 - Full backend suite on disposable Docker services and tmpfs PostgreSQL: **90 passed**. See `isolated-integration.txt`. This uses the development shared DB identity, not proof of Kubernetes role isolation.
 - Pinned-image Kubernetes startup succeeded; all three migrations recorded, synthetic identities verified, two replicas per API and one frontend/PostgreSQL. See `startup-probes.txt` and baseline/images.json.

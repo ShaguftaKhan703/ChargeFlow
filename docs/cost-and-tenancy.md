@@ -9,9 +9,10 @@ implementation choices, not the delivery model received by the driver. This
 local demo has no cloud invoice; electricity/depreciation were not measured.
 
 The current tenant is one charging-network operator, containing stations and
-drivers. A driver is a user within that tenant. User IDs are not authentication
-or tenant isolation. No tenant columns, scoped authorization or row-level
-tenant isolation exist. A second operator needs authenticated tenant identity,
+drivers. A driver is a user within that tenant. Email/password sessions and
+user-ownership checks now authenticate individual drivers, but do not provide
+operator-level tenant isolation. No tenant columns or row-level operator
+isolation exist. A second operator needs authenticated tenant identity,
 tenant ownership across all domain tables, scoped queries/constraints and
 cross-tenant refusal tests. Separate databases/deployments per operator are
 another option, with higher overhead. Neither is implemented here.
@@ -31,6 +32,12 @@ time. Memory is the mean of two cgroup snapshots, including cache, not a peak
 or an RSS average. Interface bytes exclude loopback but include internal calls
 and monitoring. Summing pod bytes counts multiple service hops, not internet
 egress. The generated per-instance table is in `results/shared-checks/baseline/cost.md`.
+
+This is the saved December 1 resource capture of the older application. The
+later login/session checks, timed dispatcher, eligibility calls and backup job
+are additional work not priced by that capture. Do not label this number as a
+fresh benchmark of the final authenticated application. The restore validation
+is a separate synthetic experiment and supplies no replacement cost figure.
 
 ## Dated prices and models
 

@@ -19,7 +19,8 @@ spec:
       labels:
         app: queue-service
     spec:
-      terminationGracePeriodSeconds: 30
+      # preStop 5s + request drain 20s + dispatcher join up to 20s.
+      terminationGracePeriodSeconds: 60
       containers:
         - name: queue-service
           image: docker.io/library/chargeflow-queue:v1
@@ -49,6 +50,10 @@ spec:
               value: http://station-service:8000
             - name: RESERVATION_SERVICE_URL
               value: http://reservation-service:8000
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sleep", "5"]
           readinessProbe:
             timeoutSeconds: 5
             httpGet:

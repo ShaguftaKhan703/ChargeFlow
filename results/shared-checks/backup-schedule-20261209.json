@@ -1,0 +1,44 @@
+{
+  "captured_at_utc": "2026-12-09T22:12:24.912312+00:00",
+  "namespace": "chargeflow",
+  "trigger": "Manually triggered from the installed CronJob template",
+  "job": "report-backup-20261209221212",
+  "started_at": "2026-12-09T22:12:12Z",
+  "completed_at": "2026-12-09T22:12:24Z",
+  "schedule": "*/5 * * * *",
+  "interval_seconds": 300,
+  "starting_deadline_seconds": 60,
+  "concurrency_policy": "Forbid",
+  "backup": {
+    "file": "/backups/chargeflow_20261209T221219Z_report-backup-20261209221212-58mn9.dump",
+    "started_epoch_ns": "1796854339625558979",
+    "finished_epoch_ns": "1796854341220403287",
+    "duration_seconds": 1.594844,
+    "bytes": 80076,
+    "sha256": "5b526d2089b0104a12e76ec9f2a68c48e7706de7c10e6163e411f860e102a27d",
+    "validated": true
+  },
+  "last_automatic_schedule_at_capture": null,
+  "nominal_interval_plus_observed_copy_seconds": 301.594844,
+  "scope": "Nominal recovery-point target when jobs succeed. Delayed/failed jobs increase the age of the latest usable backup; same-laptop storage is not off-site protection.",
+  "passed": true,
+  "automatic_scheduler_observation": {
+    "at_utc": "2026-12-09T22:22:27.557348+00:00",
+    "last_schedule_time": "2026-12-09T22:20:00Z",
+    "last_successful_time": "2026-12-09T22:20:05Z",
+    "jobs": [
+      {
+        "name": "postgres-backup-29947575",
+        "started_at": "2026-12-09T22:15:00Z",
+        "completed_at": "2026-12-09T22:15:05Z",
+        "succeeded": 1
+      },
+      {
+        "name": "postgres-backup-29947580",
+        "started_at": "2026-12-09T22:20:00Z",
+        "completed_at": "2026-12-09T22:20:05Z",
+        "succeeded": 1
+      }
+    ]
+  }
+}

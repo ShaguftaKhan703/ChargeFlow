@@ -180,6 +180,11 @@ rerunning setup is safe, but it does not erase conflicting data to hide errors.
 
 ## Verified baseline: November 30, 2026
 
+The table below is historical. Current authentication, timed queue dispatch,
+restricted-role checks, backup scheduling and measured recovery are indexed in
+[report-readiness.md](report-readiness.md); do not treat the older test counts
+or migration count as the current application state.
+
 Tested on Windows/Python 3.12.6 with Docker Desktop's local kind cluster. The
 starting revision was `8c99854`; these results cover the Station/shared-setup
 changes in this baseline. They are functional checks, not load measurements.

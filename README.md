@@ -42,6 +42,10 @@ Each service has its own `main.py`, `requirements.txt`, and `Dockerfile`.
 For the current merged deployment, see the [current architecture](docs/architecture-current.md),
 [demo runbook](docs/demo-runbook.md), [security evidence](docs/security-current.md),
 [recorded experiments](docs/experiments.md), and [SLO](SLO.md).
+
+For the final report, start with the [evidence index and limitations](docs/report-readiness.md).
+It separates the saved demo-preparation measurements from later functional,
+security and complete store-loss recovery validation.
 The [cost and tenancy notes](docs/cost-and-tenancy.md) distinguish measured local
 resources from an illustrative cloud pricing comparison.
 
@@ -205,6 +209,10 @@ python scripts/dev.py up
 
 Open **http://127.0.0.1:18081**. This applies additive database migrations and service grants, builds current images, and deploys the combined backend and frontend. It preserves existing application records. Use **Ctrl+F5** after a frontend update.
 
+Kubernetes setup also installs five-minute PostgreSQL backups on a separate
+backup PVC. See [backup policy and measured recovery](BACKUP_RESTORE.md) for
+the loss window, copy timing, retention and same-host limitations.
+
 For the separate Docker Compose environment:
 
 ~~~powershell
@@ -225,10 +233,15 @@ python scripts/create_demo_accounts.py
 python scripts/create_demo_accounts.py --url http://127.0.0.1:18080
 ~~~
 
-| Name | Email | Demo password |
-| --- | --- | --- |
-| Shagufta Demo | shagufta.demo@example.com | ChargeFlowDemo!2026 |
-| Demo Driver | driver.demo@example.com | ChargeFlowDemo!2026 |
+| Name | Email |
+| --- | --- |
+| Shagufta Demo | shagufta.demo@example.com |
+| Demo Driver | driver.demo@example.com |
+
+The helper asks for a password privately (or reads CHARGEFLOW_DEMO_PASSWORD
+from the process environment) and never prints it. It has no hardcoded account
+password. Existing demo passwords are unchanged; this is not a password reset.
+Do not include credentials in the report or its screenshots.
 
 These accounts are created only when you run that local helper. It never overwrites an existing password. Alternatively, choose **Create account** and use your own name, a new email and a password. Legacy seed drivers 1–20 keep their existing IDs and data but have no default login password; signup cannot claim one of their registered emails.
 
@@ -289,6 +302,12 @@ For the complete backend and real-browser flow on disposable data:
 ~~~
 
 The combined helper builds a private Docker network, fresh temporary PostgreSQL and current APIs/frontend. It exercises booking availability, cancellation, ordered handoff, and a waiting driver whose browser closes before assignment. It then removes only its own containers/network. Existing Docker/Kubernetes demo stores are not used. Desktop/mobile screenshots are written to results/shared-checks/frontend-v2. Browser checks use installed Chrome; BROWSER_CHANNEL=msedge selects Edge.
+
+Add `--recovery --evidence-dir results/shared-checks/NEW_UNIQUE_DIRECTORY` to
+measure complete disposable-store loss/restore, acknowledged data loss,
+service-role isolation and an in-flight Queue write during SIGTERM. Dumps
+remain under ignored backups/; counts/digests/timings and test output are saved
+as report evidence. APIs in this checker now use distinct restricted DB roles.
 
 ### Prototype limits
 
